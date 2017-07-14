@@ -1,0 +1,1 @@
+A section on calibrating the SenseGlove
