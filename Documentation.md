@@ -14,11 +14,19 @@ A Prefab Handmodel that shows you the results of the kinematic equations.
 
 A grab-script based on colliders rather than buttons or gestures.
 
+### SenseGlove_Interactable
+
+An object that can be interacted with using the SenseGlove. Is extended to create Buttons, Pickups and Doors.
+
 ## Utility Scripts
 
 ### SenseGlove_Util
 
 Contains a number of helpful wrapper functions to convert between coordinate systems.
+
+### SenseGlove_Touch
+
+Attached to the grab-script Colliders, remembers the last SenseGlove_Interactable object it touched.
 
 ### SenseGlove_Keybinds
 
