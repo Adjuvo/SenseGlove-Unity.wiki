@@ -1,0 +1,1 @@
+THis page will contain documentation on the different scripts in the SenseGlove SDK
