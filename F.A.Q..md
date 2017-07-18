@@ -36,7 +36,7 @@ If you require glove-related variables for initialization, you can subscribe to 
 
 **Q: Why is the keyword ‘this’ used so frequently in your code?**
 
-A: Unity Scripts contain a lot of global variables (class attributes), which are used together with local or temporary variables. We use the ‘this’ keyword in to make a clear distinction between a global variable and local variables.
+A: Unity Scripts contain a lot of global variables (class attributes), which are used together with local or temporary variables. We use the ‘this’ keyword to make a clear distinction between a global variable and local variables.
 
 **Q: Why did you use a right-handed coordinate system if Unity uses a left-handed coordinate system?**
 
