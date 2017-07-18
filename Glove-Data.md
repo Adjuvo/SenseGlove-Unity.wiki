@@ -1,0 +1,1 @@
+A page on all data you can retrieve from the SenseGlove
