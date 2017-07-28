@@ -21,6 +21,12 @@ Prototypes 12 and onward will have this hardware correction built into their fir
 
 A: Your SenseGlove is fine. The first prototypes do not have force feedback yet. 
 
+**Q: How fast does the SenseGlove update its variables?**
+
+A: The SenseGlove sends its latest sensor data every 10ms, (100 times per second or 100Hz). However, it only performs calculations when the Update() function is called, so the actual update rate is dependent on your framerate. In doing so, slower computers will automatically run fewer calculations, while faster computers will run them more often. It is possible to give the SenseGlove a fixed update rate by updating your SenseGlove_Object in Unity’s FixedUpdate() instead.
+Both the HTC Vive and Occulus Rift use refresh rates of up to 90Hz, which means that the SenseGlove, with its 100Hz, will always have access to ‘fresh’ sensor data when the Update() function is called. 
+
+
 ## Software Development
 
 **Q: Why do I have to wait before the DeviceScanner has identified my SenseGlove(s)? Can you not just give me a list of all connected SenseGloves?**
@@ -38,6 +44,7 @@ If you require glove-related variables for initialization, you can subscribe to 
 
 A: Unity Scripts contain a lot of global variables (class attributes), which are used together with local or temporary variables. We use the ‘this’ keyword to make a clear distinction between a global variable and local variables.
 
-**Q: Why did you use a right-handed coordinate system if Unity uses a left-handed coordinate system?**
+**Q: Why are the SenseGlove’s Quaternion rotations all relative to a common origin?**
 
-A: Because the mathematics behind the SenseGlove were not initially designed with Unity in mind. The coordinate system was chosen to be intuitive from a physiotherapy point of view. 
+A: It makes it easier to calculate the inverse kinematics of the hand. If you require a quaternion rotation relative to the previous joint, use the handAngles variable instead. This array contains the output from the inverse kinematics: Euler angles relative to the previous joint. These can then be converted into a quaternion using the Quaternion.Euler(Vector3) method.
+
