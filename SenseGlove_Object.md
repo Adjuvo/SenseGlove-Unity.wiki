@@ -20,19 +20,19 @@ Drag this script into your scene, and you can access a single SenseGlove’s dat
 |Disconnect()|Disconnect the glove and stop updating until the RetryConnection is called. This allows a developer to change the communication variables before calling the RetryConnection method.|
 |RetryConnection()|Disconnect and retry the connecting to the SenseGlove, such as when a different glove is connected or when the (manual) connection is lost. |
 |GloveReady()|Check if this glove's setup is completed. A.k.a. The glove is loaded.|
-|GetGloveData|Retrieve the unconverted (raw) GloveData of this SenseGlove|
+|GetGloveData()|Retrieve the unconverted (raw) GloveData of this SenseGlove|
 |GloveData()|Retrieve the GloveData of this SenseGlove, which has been converted to Unity Variables.|
 |GetSenseGlove()|Retrieve the SenseGlove Object, which can be used for calibration or connection purposes.|
 |SetupWrist()|Manually assign IMU Correction for old firmware versions.|
-|StartCalibration()|Initialize Calibration of the chosen fingers and the chosen complexity|
-|NextCalibrationStep()|Perform the next calibration step of the fingers. If we are not already calibrating, start the calibration!|
+|StartCalibration(bool[], bool, bool, bool)|Initialize Calibration of the chosen fingers and the chosen complexity|
+|NextCalibrationStep(KeyCode)|Perform the next calibration step of the fingers. If we are not already calibrating, start the calibration!|
 |CancelCalibration()|Reset the Calibration of the glove if, for instance, something went wrong.|
 |GetFingerLengths()| Retrieve the finger lengths used by this SenseGlove. Returns a 5x3 array which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order. Returns an empty array if unsuccesful.|
-|SetFingerLengths()| Set the finger lengths used by this sense glove as a 5x3 array, which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order.|
+|SetFingerLengths(float[][])| Set the finger lengths used by this sense glove as a 5x3 array, which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order.|
 |GetStartJointPositions()|Get the positions of the starting finger joints, the CMC or MCP joints.|
-|SetStartJointPositions()|Set the positions of the starting finger joints, the CMC or MCP joints.|
-|CalibrateWrist| Calibrate the Wrist, based on the orientation of the foreArm property.|
-|HasFunction()|Verify if this SenseGlove has a particular functionality (buzz motors, haptic feedback, etc)|
+|SetStartJointPositions(Vector3[])|Set the positions of the starting finger joints, the CMC or MCP joints.|
+|CalibrateWrist()| Calibrate the Wrist, based on the orientation of the foreArm property.|
+|HasFunction(GloveFunction)|Verify if this SenseGlove has a particular functionality (buzz motors, haptic feedback, etc)|
 
 ## Events
 | Name | Description |
