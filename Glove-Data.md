@@ -65,11 +65,13 @@ The lengths [xyz] of each segment of the glove, in mm. Some of these lengths can
 Wrist angles are stored as quaternions, though one can also access their Euler notation through the eulerAngles property. 
 
 #### absoluteWrist - Quaternion
+The absolute Quaternion rotation of the wrist, compensated with the IMU’s orientation on the hand and glove.
 
 #### relativeWrist - Quaternion
+The wrist orientation relative to the GameObject designated as the foreArm.
 
 #### absoluteCalibratedWrist - Quaternion
-
+The absolute Quaternion rotation of the wrist, calibrated to move relative to the forearm.
 
 
 ## Sensor Data
