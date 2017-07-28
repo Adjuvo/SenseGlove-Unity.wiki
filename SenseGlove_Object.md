@@ -31,10 +31,8 @@ Drag this script into your scene, and you can access a single SenseGlove’s dat
 |SetFingerLengths()| Set the finger lengths used by this sense glove as a 5x3 array, which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order.|
 |GetStartJointPositions()|Get the positions of the starting finger joints, the CMC or MCP joints.|
 |SetStartJointPositions()|Set the positions of the starting finger joints, the CMC or MCP joints.|
-|CalibrateWrist|d|
-|HasFunction()|d|
-|n()|d|
-
+|CalibrateWrist| Calibrate the Wrist, based on the orientation of the foreArm property.|
+|HasFunction()|Verify if this SenseGlove has a particular functionality (buzz motors, haptic feedback, etc)|
 
 ## Events
 | Name | Description |
