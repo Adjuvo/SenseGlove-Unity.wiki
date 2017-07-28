@@ -1,4 +1,4 @@
-A page on all data you can retrieve from the SenseGlove
+All data you can retrieve from the SenseGlove
 
 ## General Data
 Any data that tells you something about the SenseGlove before making any of the calculations. This data lends itself well for initialization, debugging or UI purposes.
@@ -21,34 +21,48 @@ The firmware version running on the glove Microcontroller. Version 2.19, for exa
 
 
 ## SenseGlove Data
+All there is to know about the kinematic model of the fingers and thumb.
 
 #### gloveRelPos - Vector3
+The absolute Quaternion rotation of the wrist, compensated with the IMU’s orientation on the hand and glove.
 
 #### gloveRelOrient - Quaternion
+The wrist orientation relative to the GameObject designated as the foreArm.
+
+#### absoluteCalibratedWrist - Quaternion
+The absolute Quaternion rotation of the wrist, calibrated to move relative to the forearm.
 
 ### Hand
 
 #### handAngles - Vector3[][]
+The Euler angles relative to the previous link / phalange. [pronation, flexion, abduction]
 
 #### handPositions - Vector3[][]
+The x,y,z position, in mm, of the finger joints relative to the common origin. Includes the fingertip.
 
 #### handRotations - Quaternion[][]
+The quaternion rotations of the finger, relative to the common origin. Includes that of the fingertip.
 
 #### handLengths - Vector3[][]
+The lengths of the finger phalanges. Of these, the x-coordinate is most relevant.
 
 ### Glove
 
 #### gloveAngles - Vector3[][]
+The Euler angles relative to the previous link / phalange. [pronation, flexion, abduction]
 
 #### glovePositions - Vector3[][]
+The x,y,z position in mm of each glove joint, relative to the common origin.
 
 #### gloveRotations - Quaternion[][]
+The quaternion rotations of the glove joints, relative to the common origin.
 
 #### gloveLengths - Vector3[][]
-
+The lengths [xyz] of each segment of the glove, in mm. Some of these lengths can be negative.
 
 
 ## Wrist Data
+Wrist angles are stored as quaternions, though one can also access their Euler notation through the eulerAngles property. 
 
 #### absoluteWrist - Quaternion
 
