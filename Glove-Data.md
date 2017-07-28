@@ -1,63 +1,71 @@
 A page on all data you can retrieve from the SenseGlove
 
 ## General Data
+Any data that tells you something about the SenseGlove before making any of the calculations. This data lends itself well for initialization, debugging or UI purposes.
 
-#### dataLoaded
+#### dataLoaded - bool
+Indicates if all glove-related data has been loaded from the device, and that the kinematic model is ready.
 
-#### isRight
+#### isRight - bool
+Indicates if this is a right- or left handed Sense Glove.
 
-#### deviceId
+#### deviceId - string
+Unique identifier for this SenseGlove.
 
-#### gloveVersion
+#### gloveVersion - string
+The hardware (sub)version of the glove. Most prototype versions are Mk12.03.
 
-#### firmwareVersion
-
+#### firmwareVersion - string
+The firmware version running on the glove Microcontroller. Version 2.19, for example.
 
 
 
 ## SenseGlove Data
 
-#### gloveRelPos
+#### gloveRelPos - Vector3
 
-#### gloveRelOrient
+#### gloveRelOrient - Quaternion
 
 ### Hand
 
-#### handAngles
+#### handAngles - Vector3[][]
 
-#### handPositions
+#### handPositions - Vector3[][]
 
-#### handRotations
+#### handRotations - Quaternion[][]
 
-#### handLengths
+#### handLengths - Vector3[][]
 
 ### Glove
 
-#### gloveAngles
+#### gloveAngles - Vector3[][]
 
-#### glovePositions
+#### glovePositions - Vector3[][]
 
-#### gloveRotations
+#### gloveRotations - Quaternion[][]
 
-#### gloveLengths
+#### gloveLengths - Vector3[][]
 
 
 
 ## Wrist Data
 
-#### absoluteWrist
+#### absoluteWrist - Quaternion
 
-#### relativeWrist
+#### relativeWrist - Quaternion
 
-#### absoluteCalibratedWrist
+#### absoluteCalibratedWrist - Quaternion
 
 
 
 ## Sensor Data
+(Raw) sensor values that are streamed form the SenseGlove to the PC.
 
-#### packetsPerSecond
+#### gloveValues - float[][]
+The angles, in radians, between the glove sections as recieved from the Sense Glove. Sorted per finger, from proximal to distal. Basically the gloveAngles but not yet assigned to the correct axes.
 
-#### gloveValues
+#### imuValues - float[] 
+The raw xyzw values of the SenseGlove’s Inertial Measurement Unit.
 
-#### imuValues
-
+#### packetsPerSecond - int
+The number of sensor packets received from the SenseGlove per second. Should be between 99-101.
