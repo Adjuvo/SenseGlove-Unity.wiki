@@ -1,4 +1,5 @@
-All data you can retrieve from the SenseGlove
+All of the data you can retrieve from the SenseGlove. 
+Most developers will make use of a combination of the [isRight](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Glove-Data#isright---bool), [handAngles](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Glove-Data#handangles---vector3), and [relativeWrist](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Glove-Data#relativewrist---quaternion) variables.
 
 ## General Data
 Any data that tells you something about the SenseGlove before making any of the calculations. This data lends itself well for initialization, debugging or UI purposes.
