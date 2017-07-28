@@ -17,12 +17,24 @@ Drag this script into your scene, and you can access a single SenseGlove’s dat
 ## Methods
 || Name | Description |
 |---| --- | --- |
-|+|n|d|
-|+|n|d|
-|+|n|d|
-|+|n|d|
-|+|n|d|
-|+|n|d|
+|+|Disconnect()|Disconnect the glove and stop updating until the RetryConnection is called. This allows a developer to change the communication variables before calling the RetryConnection method.|
+|+|RetryConnection()|d|
+|+|GloveReady()|d|
+|+|GloveData()|d|
+|+|GetSenseGlove()|d|
+|+|SetupWrist()|d|
+|+|StartCalibration()|d|
+|+|NextCalibrationStep()|d|
+|+|CancelCalibration()|d|
+|+|NextCalibrationStep|d|
+|+|GetFingerLengths()|d|
+|+|SetFingerLengths()|d|
+|+|GetStartJointPositions()|d|
+|+|SetStartJointPositions()|d|
+|+|CalibrateWrist|d|
+|+|HasFunction()|d|
+|+|n()|d|
+
 
 ## Events
 || Name | Description |
