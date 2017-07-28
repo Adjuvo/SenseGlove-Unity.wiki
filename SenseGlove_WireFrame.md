@@ -19,14 +19,14 @@
 |---|---|---|
 ||StartTracking(GameObject)|Attach the Wireframe model, in its current position, to another GameObject.|
 ||SetupComplete()|Check whether or not this glove has completed its setup.|
-||RescaleHand(float[][][])|d|
-||RescaleHand(float[][])|d|
-||UpdateGlove(SenseGlove_Data)|d|
-||UpdateHand(SenseGlove_Data)|d|
-||UpdateWrist(SenseGlove_Data)|d|
-||CalibrateWrist()|d|
-||GetTrackingOffset()|d|
-||GetTrackingRotation()|d|
-||SetAnchor(Vector3, Quaternion)|d|
-||SetGlove(bool)|d|
-||SetHand(bool)|d|
+||RescaleHand(float[][][])|Rescale the hand lengths after the last Calibration step, using the raw GloveData from the DLL.|
+||RescaleHand(float[][])|Resize the hand using new fingerLengths, as retrieved from a FingerCalibrationFinished event.|
+||UpdateGlove(SenseGlove_Data)|Update all glove positions based on the latest data taken from the trackedGlove, but only if the gloveGroup is active in the heirarchy.|
+||UpdateHand(SenseGlove_Data)|Update all hand positions based on the latest data taken from the trackedGlove, but only if the handGroup is active in the heirarchy.|
+||UpdateWrist(SenseGlove_Data)|pdate the Wrist with the latest data from the trackedGlove. Includes conversion from Right- handed coordinate system to the Unity left handed coordinate system.|
+||CalibrateWrist()|Align the wrist with the orientation of the foreArm.|
+||GetTrackingOffset()|Access the offset between the trackedObject and this wireframe.|
+||GetTrackingRotation()|Access the difference in rotation between the trackedobject and this wireframe.|
+||SetAnchor(Vector3, Quaternion)|Set the anchor position and -rotation of the Wireframe relative to the trackedObject.|
+||SetGlove(bool)|Enable / Disable the rendering of the Glove. |
+||SetHand(bool)|Enable / Disable the rendering of the Hand Model.|
