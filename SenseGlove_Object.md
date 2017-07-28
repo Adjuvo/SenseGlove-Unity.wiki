@@ -27,10 +27,10 @@ Drag this script into your scene, and you can access a single SenseGlove’s dat
 |StartCalibration()|Initialize Calibration of the chosen fingers and the chosen complexity|
 |NextCalibrationStep()|Perform the next calibration step of the fingers. If we are not already calibrating, start the calibration!|
 |CancelCalibration()|Reset the Calibration of the glove if, for instance, something went wrong.|
-|GetFingerLengths()| Retrive the finger lengths used by this SenseGlove. Returns a 5x3 array which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order. Returns an empty array if unsuccesfull.|
+|GetFingerLengths()| Retrieve the finger lengths used by this SenseGlove. Returns a 5x3 array which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order. Returns an empty array if unsuccesful.|
 |SetFingerLengths()| Set the finger lengths used by this sense glove as a 5x3 array, which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order.|
 |GetStartJointPositions()|Get the positions of the starting finger joints, the CMC or MCP joints.|
-|SetStartJointPositions()|d|
+|SetStartJointPositions()|Set the positions of the starting finger joints, the CMC or MCP joints.|
 |CalibrateWrist|d|
 |HasFunction()|d|
 |n()|d|
