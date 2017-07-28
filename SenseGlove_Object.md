@@ -13,13 +13,13 @@ Drag this script into your scene, and you can access a single SenseGlove’s dat
 |+|foreArm|(Optional) The GameObject representing a foreArm. The wrist can be calibrated to align with its X-axis.|
 |+|limitFingers|Determines whether the fingers are contrained within natural limits.|
 |+|limitWrist|Determine wheter or not the relative wrist orientation is constained to natural limits.|
-|+|n|d|
-|+|n|d|
-|+|n|d|
-|+|n|d|
-|+|n|d|
-|+|n|d|
-|+|n|d|
+|-|checkGestures|NOT YET IMPLEMENTED - Gesture recognition|
+|-|glove|The SenseGlove object through which we retrieve data and send commands.|
+|-|gloveData|A 'Briefcase' representing all of the Data that can be obtained from this SenseGlove.|
+|-|convertedGloveData|GloveData converted to Unity variables.|
+|-|calibratedWrist|Determines whether or not the wrist has been calibrated on startup.|
+|-|n|d|
+|-|n|d|
 
 
 ## Methods
