@@ -1,0 +1,11 @@
+The SenseGlove_Wireframe model will suffice for testing purposes, but eventually you might want to control you own hand model with the SenseGlove. To do this, you only require an active SenseGlove_Object script in your scene. Your model must have reference to this script in order to access its SenseGlove_Data.  You can use the SenseGlove_WireFrame script as an example on how to access the data form a SenseGlove_Object and how to use it in you model.
+
+As mentioned before, the SenseGlove needs a few milliseconds after connecting to gather glove-specific data from the device. If your model depends on the GloveData for initialization, do not use Unity’s Start() method. Instead, you should subscribe to the SenseGlove_Object.OnGloveLoaded event, which fires just after all GloveData has been loaded from the SenseGlove, and the kinematic model is ready. If you are only interested in the hand model, this information does not apply.
+
+With the variables in the SenseGlove_Data object, it is possible to create a fully articulated hand model. The handAngles and relativeWrist , combined with the isRight property, are the most important ones to achieve this.
+
+As you can read in the “Working with Glove Data” section, the SenseGlove’s handRotations are given relative to a common origin, and not to the previous joint. However, most available hand models for Unity use a tree structure, where a joint’s rotation must be relative to the previous one. For these type of hand models, one should use the handAngles variable, which can easily be converted into quaternions using Unity’s Quaternion.Euler(Vector3) method. 
+
+If your model is not relying on handRotations or handPositions, you can save yourself calculation time by setting your SenseGlove_Object.updateTo variable to UpdateLevel.HandAngles. Doing so will still give you access to the latest handAngles. You can find out how to do this in the SenseGlove_Object section.
+
+You could choose to let your model re-size its finger lengths to match that of the user, after they complete the calibration of their fingers. Doing so increases the accuracy of the on-screen model. You can subscribe to the SenseGlove_Object.OnCalibrationFinished event, which fires just after the new finger lengths are determined. It comes with finger calibration arguments that include the new finger lengths and new joint positions.
