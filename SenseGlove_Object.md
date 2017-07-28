@@ -4,26 +4,28 @@ Drag this script into your scene, and you can access a single SenseGlove’s dat
 ## Properties
 || Name | Description |
 |---| --- | --- |
-|+|connectOnStartUp|Determines if this SenseGlove_Object will attempt to connect on startup, or wait until the RetryConnection method is called.|
-|+|connectionMethod|The logic used to connect to this SenseGlove. Its default value is FindNextGlove, which will have the SenseGlove_Object connect to the first unconnected glove, if any are available.|
-|+|address|The address of this glove (as found in the Device Manager) to which this SenseGlove is connected. It is always set to the correct value during each Update().|
-|+| isRight | Determines if the glove connected to this SenseGlove_Object is a left or right hand. It is always set to the correct value during each Update().|
-|+|updateTo|Determines up to which level the Kinematic Model is updated. Setting it to a lower level increases performance.|
-|+|updateWrist|Determines whether or not the wrist should be updated.|
-|+|foreArm|(Optional) The GameObject representing a foreArm. The wrist can be calibrated to align with its X-axis.|
-|+|limitFingers|Determines whether the fingers are contrained within natural limits.|
-|+|limitWrist|Determine wheter or not the relative wrist orientation is constained to natural limits.|
-|-|checkGestures|NOT YET IMPLEMENTED - Gesture recognition|
-|-|glove|The SenseGlove object through which we retrieve data and send commands.|
-|-|gloveData|A 'Briefcase' representing all of the Data that can be obtained from this SenseGlove.|
-|-|convertedGloveData|GloveData converted to Unity variables.|
-|-|calibratedWrist|Determines whether or not the wrist has been calibrated on startup.|
-|-|n|d|
-|-|n|d|
-
+|+bool|connectOnStartUp|Determines if this SenseGlove_Object will attempt to connect on startup, or wait until the RetryConnection method is called.|
+|+ConnectionMethod|connectionMethod|The logic used to connect to this SenseGlove. Its default value is FindNextGlove, which will have the SenseGlove_Object connect to the first unconnected glove, if any are available.|
+|+string|address|The address of this glove (as found in the Device Manager) to which this SenseGlove is connected. It is always set to the correct value during each Update().|
+|+bool| isRight | Determines if the glove connected to this SenseGlove_Object is a left or right hand. It is always set to the correct value during each Update().|
+|+UpdateLevel|updateTo|Determines up to which level the Kinematic Model is updated. Setting it to a lower level increases performance.|
+|+bool|updateWrist|Determines whether or not the wrist should be updated.|
+|+GameObject|foreArm|(Optional) The GameObject representing a foreArm. The wrist can be calibrated to align with its X-axis.|
+|+bool|limitFingers|Determines whether the fingers are contrained within natural limits.|
+|+bool|limitWrist|Determine wheter or not the relative wrist orientation is constained to natural limits.|
 
 ## Methods
+|| Name | Description |
+|---| --- | --- |
+|+|n|d|
+|+|n|d|
+|+|n|d|
+|+|n|d|
+|+|n|d|
+|+|n|d|
 
 ## Events
-
-|+|n|d|
+|| Name | Description |
+|---| --- | --- |
+|+|OnGloveLoaded|Occurs when the SenseGlove_Object has connected to the Sense Glove, and all glove-related data has been retrieved from the device.|
+|+|OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the new finger length and joint positions as arguments.|
