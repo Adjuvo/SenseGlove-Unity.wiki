@@ -1,5 +1,4 @@
 Represents an object that a SenseGlove Grabscript can interact with.
-It extends a few of Unity's Monobehaviour functions.
 
 ## Properties
 ||Name|Description|
@@ -13,6 +12,13 @@ It extends a few of Unity's Monobehaviour functions.
 |(a)|FollowInteraction()|Called just after the GrabScript has updated. Ensures that this object always uses the latest reference.|
 |(a)|EndInteraction(SenseGlove_PhysGrab)|(Manually) End the interaction with this GrabScript.|
 |(a)|ResetObject()|Reset this object to its original state.|
+
+## Monobehaviour Extensions
+These (protected) methods can be extended by a sub-class of the SenseGlove_Interactable to create its desired behaviour.
+They are called from the SenseGlove_Interactable script after minor checks, and are optional extensions because they are virtual.
+
+||Name|Description|
+|---|---|---|
 |(v)|HandleAwake()|Awake runs before all objects have been setup.|
 |(v)|HandleStart()|Use this for initialization.|
 |(v)|HandleUpdate()|Update is called once per frame.|
