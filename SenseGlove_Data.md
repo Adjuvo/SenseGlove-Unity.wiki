@@ -1,5 +1,5 @@
 All of the data you can retrieve from the SenseGlove. 
-Most developers will make use of a combination of the isRight, handAngles, and relativeWrist variables.
+Most developers will make use of a combination of the isRight, handAngles, and relativeWrist variables. Check the [Creating your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model) section for more information on how to use GloveData in your own hand model.
 
 ## General Data
 Any data that tells you something about the SenseGlove before making any of the calculations. This data lends itself well for initialization, debugging or UI purposes.
