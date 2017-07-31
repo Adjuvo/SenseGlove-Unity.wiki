@@ -1,4 +1,4 @@
-Extends the SenseGlove_Interactable. Represents an object that can be picked up and thrown.
+Extends the [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable). Represents an object that can be picked up and thrown.
 
 ## Properties
 ||Name|Description|
