@@ -1,8 +1,10 @@
 Welcome to the SenseGlove Unity wiki!
-Here, you can find [Code documentation on our SenseGlove scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation), as well as tutorials to help you make the most out of your SenseGlove.
+Here, you can find [code documentation on our SenseGlove scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation), as well as tutorials to help you make the most out of your SenseGlove.
 
 
 ## Tutorials
+
+To increase the accuraccy of your SenseGlove, you must first calibrate it. [Check out this guide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Calibration) to find out how.
 
 Want to integrate the SenseGlove with your own project? Check out [this section on how to create your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model).
 
