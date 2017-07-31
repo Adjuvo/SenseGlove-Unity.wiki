@@ -2,15 +2,15 @@ All SenseGlove-related scripts will have the prefix "SenseGlove_", which makes t
 
 ## Main Scripts
 
-### SenseGlove_Object
+### [SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object)
 
 Contains functionality to connect to and get data from your SenseGlove.
 
-### SenseGlove_WireFrame
+### [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
 
 A Prefab Handmodel that shows you the results of the kinematic equations.
 
-### SenseGlove_PhysGrab
+### [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab)
 
 A grab-script based on colliders rather than buttons or gestures.
 
@@ -20,14 +20,22 @@ An object that can be interacted with using the SenseGlove. Is extended to creat
 
 ## Utility Scripts
 
-### SenseGlove_Util
+### [SenseGlove_Util](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Util)
 
 Contains a number of helpful wrapper functions to convert between coordinate systems.
 
-### SenseGlove_Touch
+### [SenseGlove_Manager](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Manager)
+
+Helps managing all SenseGloves.
+
+### [SenseGlove_Debugger](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Debugger)
+
+Allows developers to recieve debug messages from the SenseGlove SDK, or turn them off.
+
+### [SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch)
 
 Attached to the grab-script Colliders, remembers the last SenseGlove_Interactable object it touched.
 
-### SenseGlove_Keybinds
+### [SenseGlove_Keybinds](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_KeyBinds)
 
 Add this to a SenseGlove_Object to access its calibration functions via the keyboard. Useful for debugging.
