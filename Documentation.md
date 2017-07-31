@@ -1,4 +1,4 @@
-All SenseGlove-related scripts will have the prefix "SenseGlove_", which makes them easy to discern from other third party components.
+All SenseGlove-related scripts will have the prefix "SenseGlove_", which makes them easy to discern from other third party components. Check the [Changelog](https://github.com/Adjuvo/SenseGlove-Unity/wiki/ChangeLog) for the latest updates.
 
 ## Main Scripts
 
