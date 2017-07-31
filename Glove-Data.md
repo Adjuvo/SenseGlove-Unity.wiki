@@ -4,7 +4,7 @@ Most developers will make use of a combination of the isRight, handAngles, and r
 ## General Data
 Any data that tells you something about the SenseGlove before making any of the calculations. This data lends itself well for initialization, debugging or UI purposes.
 
-||Name|Decription|
+|Type|Name|Decription|
 |---|---|---|
 |bool|dataLoaded|Indicates if all glove-related data has been loaded from the device, and that the kinematic model is ready.|
 |bool|isRight|Indicates if this is a right- or left handed Sense Glove.|
@@ -15,7 +15,7 @@ Any data that tells you something about the SenseGlove before making any of the 
 ## SenseGlove Data
 All there is to know about the kinematic model of the fingers and thumb.
 
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |Vector3|gloveRelPos|The absolute Quaternion rotation of the wrist, compensated with the IMU’s orientation on the hand and glove.|
 |Quaternion|gloveRelOrient|The wrist orientation relative to the GameObject designated as the foreArm.|
@@ -31,7 +31,7 @@ All there is to know about the kinematic model of the fingers and thumb.
 ## Wrist Data
 Wrist angles are stored as quaternions, though one can also access their Euler notation through the eulerAngles property. 
 
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |Quaternion|absoluteWrist|The absolute Quaternion rotation of the wrist, compensated with the IMU’s orientation on the hand and glove.|
 |Quaternion|absoluteCalibratedWrist|The absolute Quaternion rotation of the wrist, calibrated to move relative to the forearm.|
@@ -41,7 +41,7 @@ Wrist angles are stored as quaternions, though one can also access their Euler n
 ## Sensor Data
 (Raw) sensor values that are streamed form the SenseGlove to the PC.
 
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |float[][]|gloveValues|The angles, in radians, between the glove sections as recieved from the Sense Glove. Sorted per finger, from proximal to distal. Basically the gloveAngles but not yet assigned to the correct axes.|
 |float[]|imuValues|The raw xyzw values of the SenseGlove’s Inertial Measurement Unit.|
