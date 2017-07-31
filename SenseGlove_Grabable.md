@@ -9,7 +9,7 @@ Extends the SenseGlove_Interactable. Represents an object that can be picked up 
 ## Methods
 ||Name|Description|
 |---|---|---|
-||BeginInteraction(SenseGlove_PhysGrab)|Pick up this GameObject using the specified GrabScript.|
+||BeginInteraction(SenseGlove_PhysGrab)|Pick up this GameObject using the specified GrabScript. This object will retain its relative orientation and position to the grabReference of the specified GrabScript.|
 ||FollowInteraction()|Called by the SenseGlove_PhysGrab just after it has updated. Ensures that this object always uses the latest reference.|
 ||EndInteraction(SenseGlove_PhysGrab)|(Manually) Drop this object and return its isKinematic and useGravity properties to before it was picked up.|
 ||ResetObject()|Reset this object to its original position and orientation.|
