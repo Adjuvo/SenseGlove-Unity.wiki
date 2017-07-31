@@ -18,9 +18,13 @@ A Prefab Handmodel that shows you the results of the kinematic equations.
 
 A grab-script based on colliders rather than buttons or gestures.
 
-### SenseGlove_Interactable
+### [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable)
 
 An object that can be interacted with using the SenseGlove. Is extended to create Buttons, Pickups and Doors.
+
+#### [SenseGlove_Grabable](SenseGlove_Grabable)
+
+An object that can be picked up by a SenseGlove_PhysGrab script.
 
 ## Utility Scripts
 
