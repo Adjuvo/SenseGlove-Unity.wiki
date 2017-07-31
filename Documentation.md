@@ -6,6 +6,10 @@ All SenseGlove-related scripts will have the prefix "SenseGlove_", which makes t
 
 Contains functionality to connect to and get data from your SenseGlove.
 
+### [SenseGlove_Data](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Data)
+
+A 'snapshot' that contains all fully implemented data that one can recieve from a SenseGlove.
+
 ### [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
 
 A Prefab Handmodel that shows you the results of the kinematic equations.
