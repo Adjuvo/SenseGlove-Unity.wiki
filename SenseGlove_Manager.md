@@ -1,4 +1,4 @@
-Another utility class, this one keeps track of all your connected SenseGlove(s). In the next iterations, it can give one a list of all connected SenseGloves.
+Another utility class, this one keeps track of all your connected SenseGlove(s). In the next iterations, it will also be a wrapper to the DeviceScanner, with events such as NewGloveDetected, which will allow developers to control when thir SenseGlove_Objects are active in their scene.
 
 ## Methods
 
