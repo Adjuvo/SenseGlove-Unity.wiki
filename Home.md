@@ -1,5 +1,11 @@
 Welcome to the SenseGlove Unity wiki!
+Here, you can find [Code documentation on our SenseGlove scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation), as well as tutorials to help you make the most out of your SenseGlove.
+
+
+## Tutorials
 
 Want to integrate the SenseGlove with your own project? Check out [this section on how to create your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model).
+
+## F.A.Q.
 
 Having problems with your SenseGlove? Check out our [Frequently Asked Questions](https://github.com/Adjuvo/SenseGlove-Unity/wiki/F.A.Q.) section.
