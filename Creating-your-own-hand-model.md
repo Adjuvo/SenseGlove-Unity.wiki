@@ -2,7 +2,7 @@ The SenseGlove_Wireframe model will suffice for testing purposes, but eventually
 
 As mentioned before, the SenseGlove needs a few milliseconds after connecting to gather glove-specific data from the device. If your model depends on the GloveData for initialization, do not use Unity’s Start() method. Instead, you should subscribe to the SenseGlove_Object.OnGloveLoaded event, which fires just after all GloveData has been loaded from the SenseGlove, and the kinematic model is ready. If you are only interested in the hand model, this information does not apply.
 
-With the variables in the SenseGlove_Data object, it is possible to create a fully articulated hand model. The [handAngles](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Glove-Data#handangles---vector3) and [relativeWrist](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Glove-Data#relativewrist---quaternion), combined with the [isRight](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Glove-Data#isright---bool) property, are the most important ones to achieve this.
+With the variables in the SenseGlove_Data object, it is possible to create a fully articulated hand model. The handAngles and relativeWrist, combined with the isRight property, are the most important ones to achieve this.
 
 As you can read in the “Working with Glove Data” section, the SenseGlove’s handRotations are given relative to a common origin, and not to the previous joint. However, most available hand models for Unity use a tree structure, where a joint’s rotation must be relative to the previous one. For these type of hand models, one should use the handAngles variable, which can easily be converted into quaternions using Unity’s Quaternion.Euler(Vector3) method. 
 
