@@ -15,7 +15,7 @@ Represents an object that a SenseGlove Grabscript can interact with.
 
 ## Monobehaviour Extensions
 These (protected) methods can be extended by a sub-class of the SenseGlove_Interactable to create its desired behaviour.
-They are called from the SenseGlove_Interactable script after minor checks, and are optional extensions because they are virtual.
+They are called from the SenseGlove_Interactable script after minor checks.
 
 ||Name|Description|
 |---|---|---|
