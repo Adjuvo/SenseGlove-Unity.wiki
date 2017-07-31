@@ -1,4 +1,4 @@
-Another utility class, this one keeps track of all your connected SenseGlove(s). In future installments, it will be responisble for detected all available SenseGloves.
+Another utility class, this one keeps track of all your connected SenseGlove(s). In the next iterations, it can give one a list of all connected SenseGloves.
 
 ## Methods
 
