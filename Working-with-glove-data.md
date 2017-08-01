@@ -1,6 +1,5 @@
-Section explaining (visually) the coordinate system and variables related to the SenseGlove.
+The SenseGlove_Object allows access to its GloveData, which can be seen as a ‘snapshot’ of all of the SenseGlove’s values for this particular frame. This GloveData is updated with every Update() event in Unity and converted into a [SenseGlove_Data](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Data) object. The SenseGlove_Data, which contains the GloveData converted into Unity-friendly variables, can be accessed by other scripts using the GloveData() method. 
 
-The SenseGlove_Object allows access to its GloveData, which can be seen as a ‘snapshot’ of all of the SenseGlove’s values for this particular frame. This GloveData is updated with every Update() event in Unity and converted into a SenseGlove_Data object. The SenseGlove_Data, which contains the GloveData converted into Unity-friendly variables, can be accessed by other scripts using the GloveData() method. 
 Note that both GloveData and SenseGlove_Data are copies from the GloveData contained within the DLL, and that any changes made to these objects will not be passed back to the SenseGlove object. If you wish to change any of the values within the SenseGlove (which you shouldn’t unless you know what you are doing), use the wrapper functions provided through the SenseGlove_Object script.
 
 ## Initialization
@@ -17,13 +16,12 @@ When dealing with 2-dimensional (N x M) arrays, the first index (N) is used to i
 ## Coordinate System
 The SenseGlove_Data uses Unity’s left-handed coordinate system. This coordinate system is the same for both the left- and right hand. Currently, the common origin is placed in the index finger link of the glove, where it meets the main body of the glove.
 
-
-•	The x-axis is aligned along the metacarpal bone of the middle finger.
-•	The y-axis runs perpendicular to the hand palm, going up from the dorsal side of the hand.
-•	The z-axis points towards the thumb of the right hand, and towards the pinky of the left hand.
+-    The x-axis is aligned along the metacarpal bone of the middle finger.
+-    The y-axis runs perpendicular to the hand palm, going up from the dorsal side of the hand.
+-    The z-axis points towards the thumb of the right hand, and towards the pinky of the left hand.
 
 When working with joint angles, note that pronation/supination and abduction/adduction have opposite signs (+/-) for a left- and right hand due to them being opposite sides of the body. 
 
-•	Pronation / Supination, a.k.a. the twist of the finger, is the angle around the x-axis (roll).
-•	Abduction / Adduction, a.k.a. the spreading of the fingers, is the angle around the y-axis (yaw).
-•	Flexion / Extension of the finger is the angle around the z-axis (pitch)
+-    Pronation / Supination, a.k.a. the twist of the finger, is the angle around the x-axis (roll).
+-    Abduction / Adduction, a.k.a. the spreading of the fingers, is the angle around the y-axis (yaw).
+-    Flexion / Extension of the finger is the angle around the z-axis (pitch)
