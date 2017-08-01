@@ -1,7 +1,9 @@
 All of the data you can retrieve from the SenseGlove. 
 Most developers will make use of a combination of the isRight, handAngles, and relativeWrist variables. Check the [Creating your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model) section for more information on how to use GloveData in your own hand model.
 
-## General Data
+## Properties
+
+### General Data
 Any data that tells you something about the SenseGlove before making any of the calculations. This data lends itself well for initialization, debugging or UI purposes.
 
 |Type|Name|Decription|
@@ -12,7 +14,7 @@ Any data that tells you something about the SenseGlove before making any of the 
 |string|gloveVersion|The hardware (sub)version of the glove. Most prototype versions are Mk12.03.|
 |string|firmwareVersion|The firmware version running on the glove Microcontroller. Version 2.19, for example.|
 
-## SenseGlove Data
+### SenseGlove Data
 All there is to know about the kinematic model of the fingers and thumb.
 
 |Type|Name|Description|
@@ -28,7 +30,7 @@ All there is to know about the kinematic model of the fingers and thumb.
 |Quaternion[][]|gloveRotations|The quaternion rotations of the glove joints, relative to the common origin.|
 |Vector3[][]|gloveLengths|The lengths [xyz] of each segment of the glove, in mm. Some of these lengths can be negative.|
 
-## Wrist Data
+### Wrist Data
 Wrist angles are stored as quaternions, though one can also access their Euler notation through the eulerAngles property. 
 
 |Type|Name|Description|
@@ -38,7 +40,7 @@ Wrist angles are stored as quaternions, though one can also access their Euler n
 |Quaternion|relativeWrist|The wrist orientation relative to the GameObject designated as the foreArm.|
 
 
-## Sensor Data
+### Sensor Data
 (Raw) sensor values that are streamed form the SenseGlove to the PC.
 
 |Type|Name|Description|
@@ -46,3 +48,31 @@ Wrist angles are stored as quaternions, though one can also access their Euler n
 |float[][]|gloveValues|The angles, in radians, between the glove sections as recieved from the Sense Glove. Sorted per finger, from proximal to distal. Basically the gloveAngles but not yet assigned to the correct axes.|
 |float[]|imuValues|The raw xyzw values of the SenseGlove’s Inertial Measurement Unit.|
 |int|packetsPerSecond|The number of sensor packets received from the SenseGlove per second. Should be between 99-101.|
+
+## Working with SenseGlove_Data
+
+Note that both GloveData and SenseGlove_Data are copies from the GloveData contained within the DLL, and that any changes made to these objects will not be passed back to the SenseGlove object. If you wish to change any of the values within the SenseGlove (which you shouldn’t unless you know what you are doing), use the wrapper functions provided through the SenseGlove_Object script.
+
+## Initialization
+Upon connecting, the DLL will begin to load glove-specific data from the SenseGlove, referred to as ‘constants’, which takes a few milliseconds. These constants include the lengths and number of segments in the glove, as well as other data that is required before it can begin calculations. It is therefore advised to subscribe scripts that are dependent on glove-specific data for their initialization to the OnGloveLoaded event of the SenseGlove_Object. This event fires just after the constants have been received and parsed.
+
+## Format & Notation
+The SenseGlove_Data follows anatomical terms; always working from thumb to pinky, from proximal (closest to the body) to distal (furthest from the body).
+All Euler angles in the DLL are given in degrees, while all positions are given in millimeters, relative to a common origin. Both the hand and the glove positions are relative to this common origin. Quaternion rotations are also given relative to the common origin. 
+
+## Multidimensional Arrays
+Within the SenseGlove_Data, you will find a number of multidimensional arrays. These are used to separate the different types of data for each joint in the hand and the glove. Because one can iterate over these arrays, it keeps the models flexible.
+When dealing with 2-dimensional (N x M) arrays, the first index (N) is used to indicate the fingers, from the thumb (0) to the pinky (4). The second index (M) is used to access a specific point / joint in that array, from proximal to distal.
+ 
+## Coordinate System
+The SenseGlove_Data uses Unity’s left-handed coordinate system. This coordinate system is the same for both the left- and right hand. Currently, the common origin is placed in the index finger link of the glove, where it meets the main body of the glove.
+
+-    The x-axis is aligned along the metacarpal bone of the middle finger.
+-    The y-axis runs perpendicular to the hand palm, going up from the dorsal side of the hand.
+-    The z-axis points towards the thumb of the right hand, and towards the pinky of the left hand.
+
+When working with joint angles, note that pronation/supination and abduction/adduction have opposite signs (+/-) for a left- and right hand due to them being opposite sides of the body. 
+
+-    Pronation / Supination, a.k.a. the twist of the finger, is the angle around the x-axis (roll).
+-    Abduction / Adduction, a.k.a. the spreading of the fingers, is the angle around the y-axis (yaw).
+-    Flexion / Extension of the finger is the angle around the z-axis (pitch)
