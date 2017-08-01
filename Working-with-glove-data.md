@@ -1,0 +1,1 @@
+Section explaining (visually) the coordinate system and variables related to the SenseGlove.
