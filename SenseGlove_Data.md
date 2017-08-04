@@ -67,6 +67,8 @@ When dealing with 2-dimensional (N x M) arrays, the first index (N) is used to i
 ## Coordinate System
 The SenseGlove_Data uses Unity’s left-handed coordinate system. This coordinate system is the same for both the left- and right hand. Currently, the common origin is placed in the index finger link of the glove, where it meets the main body of the glove.
 
+![SenseGlove's Unity Coordinate System](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/Unity%20Coordinate%20System.png?raw=true)
+
 -    The x-axis is aligned along the metacarpal bone of the middle finger.
 -    The y-axis runs perpendicular to the hand palm, going up from the dorsal side of the hand.
 -    The z-axis points towards the thumb of the right hand, and towards the pinky of the left hand.
