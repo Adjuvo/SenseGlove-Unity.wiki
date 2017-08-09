@@ -1,5 +1,7 @@
 The SenseGlove GrabScript uses a series of colliders to determine when an object can be interacted with, and when this interaction should end. 
 Currently, the SenseGlove can interact with an object if it is being touched by the thumb collider(s) or the hand palm, and at least one other finger collider. These settings can be changed through the [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab) script.
+
+![The basic grabscript colliders](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/GrabColliders.png?raw=true)
  
 The SenseGlove's grab script will only interact with a GameObject that has a [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable) script attached to it. The object itself determines which type of interaction it provides. That way, the glove will not unintentionally pick up any GameObject that is part of the background. 
 
