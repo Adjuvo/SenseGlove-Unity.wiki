@@ -9,7 +9,7 @@ Finger Precision and Bug Fixing
 
 ### Changed
 -	The Kinematic models now take into account the distal transversal arches of the MCP joints and the hand.
--	The twist of the thumb is now dependant on an experimentally determined function, rather than liner interpolation.
+-	The twist of the thumb is now dependant on an experimentally determined function, rather than linear interpolation.
 -	SenseGlove_Touch now has a reference to its grabscript.
 
 ### Fixed
