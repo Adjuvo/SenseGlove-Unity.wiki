@@ -2,21 +2,48 @@ When a new SenseGlove object is created, a default hand model is used. To get th
 
 ## Fingers
 
-The SenseGlove team has developed an algorithm to determine the wearer’s finger lengths and MCP joint positions, based on three positions shown below, which is wrapped in the _SenseGlove_Object.NextCalibrationStep()_ method. 
+The SenseGlove team has developed an algorithm to determine the wearer’s finger lengths and MCP joint positions based on three 'snapshots', like the three shown below. The algorithm determines the radius and origin of a circle, based on 3 points. In this situation, the MCP joint is the origin, and the total finger length is the radius. By multiplying the total finger length with a set of ratio’s, it determines the individual lengths. For this algorithm, any three points will do in any order, but the further apart the three calibration points are, the more accurate the result.  
 
 ![Three Calibration Points.](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/Finger%20Calibration.jpg?raw=true)
 
-The algorithm determined the radius and origin of a circle, based on 3 points. In this situation, the MCP joint is the origin, and the total finger length is the radius. By multiplying the total finger length with a set of ratio’s, it determines the individual lengths. For this algorithm, any three points will do in any order, but the further apart the three calibration points are, the more accurate the result.  
+The thumb is calibrated in the same manner, using thumb abduction in place of finger flexion as seen in the figure below.
 
-The first time the _NextCalibrationStep()_ is called, no position is stored, but a (debug) message is printed. 
-By calling the NextCalibrationStep() method three more times for each of the steps, you can complete the calibration, receiving new instructions with each step. Once the last calibration step completes, the _SenseGlove_Object_ fires the _OnCalibrationFinished_ event, which can be used to rescale your hand model.
+![Three Calibration Points.](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/Thumb%20Calibration.jpg?raw=true)
 
-## Thumb
-An experimental method to calculate the thumb length and CMC position is available through the _SenseGlove_Object.CalibrateThumb()_ method. This method uses the thimble of the index finger as a 'feeler' or 'probe' to estimate the CMC joint position.
+## Calibration Methods
 
-To perform this calibration, enusre that your are wearing the glove on at least your thumb. Next, remove the glove from your index finger, and place its thimble on your CMC joint. Then, call the _CalibrateThumb()_ function. The SenseGlove should now have an estimation of your CMC joint position, which it uses to calculate the total length of the thumb.
+The SenseGlove SDK offers three ways to perform finger calibration: Manual, Semi-Automatic and Automatic calibration, shown in the figure below. These methods are each called using SenseGlove_Object methods: `StartManualCalibration()`, `StartSemiAutoCalibration()` and `StartAutoCalibration()`. 
 
-![Using the thimble as a feeler.](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/CMC%20Probing.png?raw=true)
+Each of these methods impact your application in different ways; one uses more computational power, another requires more memory and yet another requires more effort from the developer and/or user. 
+
+![Manual, Semi-Automatic and Automatic calibration](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/CalibrationMethods.png?raw=true)
+
+### Manual Calibration
+Through Manual Calibration, the developer has full control of which three points are used for calibration, after calling the `StartManualCalibration()` method. Calling this method allows one to specify certain options, such as which fingers to calibrate. For easy implementation, the start function is already wrapped in the `NextCalibrationStep(Keycode)`.
+
+When the developer decides to add a snapshot to the calibration sequence they call the `NextCalibrationStep(Keycode)` function. The Keycode variable is used to send a debug message to the developer via the console. It is possible to link this function to a key press, which is implemented in the [SenseGlove_Keybinds ](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Keybinds) script.
+
+#### Options
+|Name | Description |
+| --- | --- |
+|calculateAsync|Determine whether or not to run the calculations in a background thread.|
+
+### Semi-Automatic Calibration
+
+#### Options
+|Name | Description |
+| --- | --- |
+|calculateAsync|Determine whether or not to run the calculations in a background thread.|
+
+### Automatic Calibration
+Another way to calibrate the finger lengths, which records a set of snapshots, then chooses which ones to use. This calibration function can run in the background, and does not require the user to take on a set of positions. However, the amount of snapshots it requires can take up a large amount of memory. To limit this, the Automatic calibration comes with a set of options, to limit the amount of memory it consumes.
+
+Automatic calibration is started by calling the `StartAutoCalibration()` method. Through (optional) paramters, one can specify how many snapshots one wishes to collect, and/or how long the calibration takes. 
+
+#### Options
+|Name | Description |
+| --- | --- |
+|processAsync|Determine whether or not to run the calculations in a background thread.|
 
 ## Creating your own calibration
 You might decide to try your hand at making your own calibration algorithm, or maybe you want to load or save a calibration profile. The _SenseGlove_Object_ offers two wrapper functions to interact with the finger lengths used in the DLL: The _GetFingerLengths()_ and _SetFingerLengths()_ methods. 
