@@ -35,7 +35,7 @@ This calibration method gathers snapshots if the user holds their hand (a.k.a. t
 |Name | Description |
 | --- | --- |
 | calculateAsync |Determine whether or not to run the calculations in a background thread.|
-| distinctionDistance | The minimal distance, in mm, the current snapshot must be before it can be added to the collection. |
+| distinctionDistance | The minimal distance, in mm, the current snapshot must be from the others before it can be added to the collection. |
 | steadyTime | The time the glove must remain 'steady' for before we can add its current position to the collection. |
 | steadyDistance | The glove is considered 'steady' if all thimble positions remain within this distance, in mm, from its previous point(s). |
 
