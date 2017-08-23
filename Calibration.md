@@ -14,7 +14,7 @@ The thumb is calibrated in the same manner, using thumb abduction in place of fi
 
 The SenseGlove SDK offers three ways to perform finger calibration: Manual, Semi-Automatic and Automatic calibration, shown in the figure below. These methods are each called using SenseGlove_Object methods: `StartManualCalibration()`, `StartSemiAutoCalibration()` and `StartAutoCalibration()`. 
 
-Each of these methods impact your application in different ways; one uses more computational power, another requires more memory and yet another requires more effort from the developer and/or user. 
+Each of these methods impact your application in different ways; one uses more computational power, another requires more memory and yet another requires more effort from the developer and/or user. Each of them causes the `SenseGlove_Object.OnCalibrationFinished` event to fire. 
 
 ![Manual, Semi-Automatic and Automatic calibration](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/CalibrationMethods.png?raw=true)
 
@@ -29,11 +29,15 @@ When the developer decides to add a snapshot to the calibration sequence they ca
 |calculateAsync|Determine whether or not to run the calculations in a background thread.|
 
 ### Semi-Automatic Calibration
+This calibration method gathers snapshots if the user holds their hand (a.k.a. the SenseGlove) steady for a specified amount of time, and if this snapshot is sufficiently different from the ones already recorded. 
 
 #### Options
 |Name | Description |
 | --- | --- |
-|calculateAsync|Determine whether or not to run the calculations in a background thread.|
+| calculateAsync |Determine whether or not to run the calculations in a background thread.|
+| distinctionDistance |  |
+| steadyTime |  |
+| steadyDistance |  |
 
 ### Automatic Calibration
 Another way to calibrate the finger lengths, which records a set of snapshots, then chooses which ones to use. This calibration function can run in the background, and does not require the user to take on a set of positions. However, the amount of snapshots it requires can take up a large amount of memory. To limit this, the Automatic calibration comes with a set of options, to limit the amount of memory it consumes.
@@ -43,7 +47,10 @@ Automatic calibration is started by calling the `StartAutoCalibration()` method.
 #### Options
 |Name | Description |
 | --- | --- |
-|processAsync|Determine whether or not to run the calculations in a background thread.|
+|processAsync|Determine whether or not to process the snapshots and run the calculations in a background thread.|
+| maxTime| The time, in seconds, during which to collect snapshots before processing begins. Set this value to 0 to ignore this constraint. |
+| maxPoints | The number of snapshots to gather before processing begins. Set this value to 0 to ignore this constraint. |
+| minPoints | The minimum amount of points that must be gathered before processing can begin, even if the time limit has passed. |
 
 ## Creating your own calibration
 You might decide to try your hand at making your own calibration algorithm, or maybe you want to load or save a calibration profile. The _SenseGlove_Object_ offers two wrapper functions to interact with the finger lengths used in the DLL: The _GetFingerLengths()_ and _SetFingerLengths()_ methods. 
