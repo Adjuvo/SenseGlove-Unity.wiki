@@ -35,9 +35,9 @@ This calibration method gathers snapshots if the user holds their hand (a.k.a. t
 |Name | Description |
 | --- | --- |
 | calculateAsync |Determine whether or not to run the calculations in a background thread.|
-| distinctionDistance |  |
-| steadyTime |  |
-| steadyDistance |  |
+| distinctionDistance | The minimal distance, in mm, the current snapshot must be before it can be added to the collection. |
+| steadyTime | The time the glove must remain 'steady' for before we can add its current position to the collection. |
+| steadyDistance | The glove is considered 'steady' if all thimble positions remain within this distance, in mm, from its previous point(s). |
 
 ### Automatic Calibration
 Another way to calibrate the finger lengths, which records a set of snapshots, then chooses which ones to use. This calibration function can run in the background, and does not require the user to take on a set of positions. However, the amount of snapshots it requires can take up a large amount of memory. To limit this, the Automatic calibration comes with a set of options, to limit the amount of memory it consumes.
