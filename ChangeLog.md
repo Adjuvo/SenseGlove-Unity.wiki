@@ -1,3 +1,37 @@
+## [v0.13] - 2017-08-24
+Major Calibration Upgrades
+(https://github.com/Adjuvo/SenseGlove-Unity/wiki/Calibration)
+
+### Added
+-	Manual-, Semi-Automatic- and Automatic calibration options.
+-	manualCalibrationKey (default RightShift) property for the SenseGlove_KeyBinds, which replaces the fingerCalibrationKey. 
+
+### Changed
+-	SenseGlove_Debugger now fires during LateUpdate(), ensuring that it Logs all messages that were sent that frame.
+-	Changed the way calibration is handled within the DLL, with architecture that allows for automated procedures.
+-	SenseGlove_Object.SemiAutoCalibrateFingers() now starts a semi-automatic calibration sequence. It is possible to specify parameters.
+-	SenseGlove_Object.AutoCalibrateFingers() now starts an automated calibration sequence. It is possible to specify parameters.	
+-	SenseGlove_Object.CalibrateThumb() method now calls a Semi-Automatic calibration, similar to that of the fingers, the steps for which can be found on the Wiki.
+-	SenseGlove_KeyBinds calibrateFingersKey (default LeftShift) now starts a Semi-Automatic calibration sequence.
+
+## [v0.12] - 2017-08-14
+SenseGlove_Detector Fixes
+
+### Added
+-	Simple Force Feedback option for the SenseGlove_Physgrab; which sends full brake commands to the SenseGlove whenever its fingertip colliders are touching something.
+-	ignorePalm option for SenseGlove_Detector, which allows one to have interactions with fingers only.
+-	singleGlove option for SenseGlove, which limits its GloveDetected and GloveRemoved to one, no matter mow many additional grabscripts it detects.
+
+### Changed
+-	SenseGlove_physGrab can now only be attached to an object with a SenseGlove_object script attached.
+-	SenseGlove_Grabable now has a reference to its grabScript which one can access.
+-	The SenseGlove_Detector's GloveRemoved event now only fires if the glove is completely removed from the zone.
+-	SenseGlove_Detector's event arguments now include the GrabScript that raised the event(s).
+
+### Fixed
+-	Bug where the palm collider did not have a reference to its GrabScript, causing the SenseGlove_Detector to fire its events twice.
+-	Bug where a SenseGlove_Detector with activationthresholds > 1 would trigger multiple GloveDetected events.
+
 ## [v0.11] - 2017-08-09
 Finger Precision and Bug Fixing
 
