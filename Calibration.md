@@ -8,7 +8,7 @@ The SenseGlove team has developed an algorithm to determine the wearer’s finge
 
 The thumb is calibrated in the same manner, using thumb abduction in place of finger flexion as seen in the figure below.
 
-![Three Calibration Points.](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/Thumb%20Calibration.jpg?raw=true)
+![Three Thumb Calibration Points.](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/Thumb%20Calibration.jpg?raw=true)
 
 ## Calibration Methods
 
