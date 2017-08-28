@@ -1,6 +1,8 @@
-The SenseGlove_Object script uses several classes within the DLL access the data from a Sense Glove. No matter your application, you will most likely use this script.
+The SenseGlove_Object script uses several classes within the DLL access the data from a Sense Glove. It also ensures that all resources and connections are properly disposed of when the program shuts down again. No matter your application, you will most likely use this script.
 
-Drag this script into your scene, and you can access a single Sense Glove’s data: Every `Update()`, this class retrieves the latest data, such as joint angles and battery level. It also ensures that all resources and connections are properly disposed of when the program shuts down again.
+![SenseGlove_Object as shown in the inspector](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/SenseGlove_Object.png?raw=true)
+
+Drag this script into your scene, and you can access a single Sense Glove’s data: Every `Update()`, this class retrieves the latest variables, such as joint angles and battery level. 
 
 You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/SenseGlove/Scripts/SenseGlove_Object.cs).
 
@@ -16,11 +18,13 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 ||foreArm|(Optional) The GameObject representing a foreArm. The wrist can be calibrated to align with its X-axis.|
 ||limitFingers|Determines whether the fingers are contrained within natural limits.|
 ||limitWrist|Determine whether or not the relative wrist orientation is constained to natural limits.|
+||calibrationMethod|Choose between automatic, semi-automatic or manual calibration methods.|
+||async|Offload the (intenive) calibration calculations to a worker thread.|
 
 ## Methods
 ||Name | Description |
 |---| --- | --- |
-||Disconnect()|Disconnect the glove and stop updating until the RetryConnection is called. This allows a developer to change the communication variables before calling the RetryConnection method.|
+||Disconnect()|Disconnect the glove and stop updating until the RetryConnection is called. This allows a developer to change the communication variables before calling the RetryConnection method again.|
 ||RetryConnection()|Disconnect and retry the connecting to the SenseGlove, such as when a different glove is connected or when the (manual) connection is lost. |
 ||GloveReady()|Check if this glove's setup is completed. A.k.a. The glove is loaded.|
 ||GetGloveData()|Retrieve the unconverted (raw) GloveData of this SenseGlove|
