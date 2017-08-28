@@ -1,5 +1,8 @@
-The SenseGlove_Object script uses several classes within the DLL access the data from a SenseGlove. No matter your application, you will most likely use this script.
-Drag this script into your scene, and you can access a single SenseGlove’s data: Every Update(), this class retrieves the latest data, such as joint angles and battery level. It also ensures that all resources and connections are properly disposed of when the program shuts down again.
+The SenseGlove_Object script uses several classes within the DLL access the data from a Sense Glove. No matter your application, you will most likely use this script.
+
+Drag this script into your scene, and you can access a single Sense Glove’s data: Every `Update()`, this class retrieves the latest data, such as joint angles and battery level. It also ensures that all resources and connections are properly disposed of when the program shuts down again.
+
+You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/SenseGlove/Scripts/SenseGlove_Object.cs).
 
 ## Properties
 ||Name | Description |
@@ -12,7 +15,7 @@ Drag this script into your scene, and you can access a single SenseGlove’s dat
 ||updateWrist|Determines whether or not the wrist should be updated.|
 ||foreArm|(Optional) The GameObject representing a foreArm. The wrist can be calibrated to align with its X-axis.|
 ||limitFingers|Determines whether the fingers are contrained within natural limits.|
-||limitWrist|Determine wheter or not the relative wrist orientation is constained to natural limits.|
+||limitWrist|Determine whether or not the relative wrist orientation is constained to natural limits.|
 
 ## Methods
 ||Name | Description |
@@ -38,4 +41,4 @@ Drag this script into your scene, and you can access a single SenseGlove’s dat
 || Name | Description |
 |---| --- | --- |
 ||OnGloveLoaded|Occurs when the SenseGlove_Object has connected to the Sense Glove, and all glove-related data has been retrieved from the device.|
-||OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the new finger length and joint positions as arguments.|
+||OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the new finger length and joint positions as arguments. May fire from a worker thread.|
