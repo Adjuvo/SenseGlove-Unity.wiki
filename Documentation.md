@@ -4,7 +4,7 @@ All SenseGlove-related scripts will have the prefix "SenseGlove_", which makes t
 
 ### [SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object)
 
-Contains functionality to connect to and get data from your SenseGlove.
+Contains the functionality to connect to and get data from your SenseGlove.
 
 ### [SenseGlove_Data](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Data)
 
@@ -12,7 +12,7 @@ A 'snapshot' that contains all fully implemented data that one can recieve from 
 
 ### [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
 
-A Prefab Handmodel that shows you the results of the kinematic equations.
+A script that controls a hand-model prefab, which you the results of the kinematic equations.
 
 ### [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab)
 
@@ -22,7 +22,7 @@ A grab-script based on colliders rather than buttons or gestures.
 
 ### [SenseGlove_Detector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Detector)
 
-A 'zone' to detect SenseGlove's with using their SenseGlove_PhysGrab scripts.
+A 'zone' to detect SenseGloves. Can be used to implement simple buttons.
 
 ### [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable)
 
@@ -40,7 +40,7 @@ Contains a number of helpful wrapper functions to convert between coordinate sys
 
 ### [SenseGlove_Manager](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Manager)
 
-Helps managing all SenseGloves.
+Helps managing all SenseGloves in the Unity Project.
 
 ### [SenseGlove_Debugger](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Debugger)
 
