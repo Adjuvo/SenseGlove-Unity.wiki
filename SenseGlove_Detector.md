@@ -12,7 +12,7 @@ Can be used to create simple UI or Interactable elements.
 ## Methods
 ||Name|Description|
 |---|---|---|
-||ContainsSenseGlove|Check if this Detector contains one or more SenseGlove's|
+||ContainsSenseGlove|Check if this Detector contains one or more SenseGloves|
 ||GlovesInside|Returns a list of all SenseGlove_PhysGrab scripts that are detected by this SenseGlove.|
 
 ## Events
