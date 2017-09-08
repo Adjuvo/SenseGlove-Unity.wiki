@@ -1,4 +1,5 @@
-A 'zone' which can detect a SenseGlove_PhysGrab scripts via its SenseGlove_Touch components. It does so by counting the number of colliders that are within its collider.
+A 'zone' which can detect SenseGlove_PhysGrab scripts. It does so by counting the number of SenseGlove_Touch objects that are within its collider.
+
 Can be used to create simple UI or Interactable elements.
 
 ## Properties
