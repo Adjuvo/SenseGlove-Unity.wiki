@@ -10,10 +10,6 @@ Contains the functionality to connect to and get data from your SenseGlove.
 
 A 'snapshot' that contains all fully implemented data that one can recieve from a SenseGlove.
 
-### [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
-
-A script that controls a hand-model prefab, which you the results of the kinematic equations.
-
 ### [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab)
 
 A grab-script based on colliders rather than buttons or gestures.
@@ -33,6 +29,10 @@ An object that can be interacted with using the SenseGlove. Is extended to creat
 An object that can be picked up by a SenseGlove_PhysGrab script.
 
 ## Utility Scripts
+
+### [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
+
+A script that controls a hand-model prefab, which shows you the results of the kinematic equations.
 
 ### [SenseGlove_Util](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Util)
 
