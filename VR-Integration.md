@@ -9,3 +9,20 @@ Ensure that your VR system is set up correctly before proceeding with the next s
 
 ### Drag and drop the hand model
 If you are using a [custom hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model), simply drag and drop it into your scene, and set it as a child object to the GameObject that is tracked by the VR System. 
+
+### Alternative Tracking
+There is an alternate method to make the glove track your GameObject: If it is using the SenseGlove_WireFrame prefab, you can assign the desired GameObject to its `trackedObject` property. This can be any GameObject that you track, either through your VR system or through traditional contollers. 
+
+Use this option if you wish to keep the Sense Glove prefab part of its on separate group.
+
+### Types of position tracking
+With the standard SDK prefabs it is possible to track the glove directy, or to track the position of the forearm, and having the Sense Glove's on board IMU handle the hand orientation. The latter will create a greater level of immersion, but will take more time to set up.
+
+You can change the type of psoition tracking through the SenseGlove_Wireframe's 'anchorPoint' option. Setting this tho 'Wrist' will have the prefab remove its lower arm collider, and track the glove itself. Note that this option altomatically disables the SenseGlove's wrist movement, since this is now tied to the tracked object.
+ 
+Setting the anchorPoint to 'ForeArm' will have the prefab tracking the foreArm, and the Sense Glove's IMU will keep track of the hand orientation. This option requires an additional calibration step, which is detailed [here](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Calibration#wrist). 
+
+
+## Troubleshooting
+
+- Ensure that the TrackedObject in the SenseGlove_Wireframe script is unassigned, especially if you set up your scene from one of the examples in the SDK. The SenseGlove_Wireframe gives priority to track any assigned trackedObject. 
