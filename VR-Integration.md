@@ -26,4 +26,4 @@ Setting the anchorPoint to 'ForeArm' will have the prefab tracking the foreArm, 
 
 ## Troubleshooting
 
-- Ensure that the TrackedObject in the SenseGlove_Wireframe script is unassigned, especially if you set up your scene from one of the examples in the SDK. The SenseGlove_Wireframe gives priority to track any assigned trackedObject. 
+- When using the standard prefabs, ensure that the `trackedObject` in the `SenseGlove_Wireframe` script is unassigned, especially if you set up your scene from one of the examples in the SDK. The SenseGlove_Wireframe gives priority to track any assigned `trackedObject`. 
