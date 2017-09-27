@@ -1,5 +1,7 @@
 All SenseGlove-related scripts will have the prefix "SenseGlove_", which makes them easy to discern from other third party components. Check the [Changelog](https://github.com/Adjuvo/SenseGlove-Unity/wiki/ChangeLog) for the latest updates.
 
+![Scripts in the Sense Glove SDK](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/SDK%20Classes.png?raw=true)
+
 ## Main Scripts
 
 ### [SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object)
