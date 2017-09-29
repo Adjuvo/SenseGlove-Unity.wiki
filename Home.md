@@ -6,7 +6,7 @@ Here, you can find [code documentation on our Sense Glove scripts](https://githu
 
 To increase the accuraccy of your Sense Glove, you must first calibrate it. [Check out this guide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Calibration) to find out how.
 
-Want to integrate the SenseGlove with your own project? Check out [this section on how to integrate your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model).
+Want to integrate the SenseGlove with your own project? Check out [this section on how to get the Sense Glove in your VR project](https://github.com/Adjuvo/SenseGlove-Unity/wiki/VR-Integration), and [this section on how to integrate your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model).
 
 ## F.A.Q.
 
