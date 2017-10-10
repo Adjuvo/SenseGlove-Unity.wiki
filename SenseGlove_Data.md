@@ -29,6 +29,8 @@ All there is to know about the kinematic model of the fingers and thumb.
 |Vector3[][]|glovePositions|The x,y,z position in mm of each glove joint, relative to the common origin.|
 |Quaternion[][]|gloveRotations|The quaternion rotations of the glove joints, relative to the common origin.|
 |Vector3[][]|gloveLengths|The lengths [xyz] of each segment of the glove, in mm. Some of these lengths can be negative.|
+|int|calibrationStep|The currect step of the calibration algorithm.|
+|int|totalCalibrationSteps|The number of calibration steps that are required to finish the current calibration algorithm.|
 
 ### Wrist Data
 Wrist angles are stored as quaternions, though one can also access their Euler notation through the eulerAngles property. 
@@ -48,6 +50,7 @@ Wrist angles are stored as quaternions, though one can also access their Euler n
 |float[][]|gloveValues|The angles, in radians, between the glove sections as recieved from the Sense Glove. Sorted per finger, from proximal to distal. Basically the gloveAngles but not yet assigned to the correct axes.|
 |float[]|imuValues|The raw xyzw values of the SenseGlove’s Inertial Measurement Unit.|
 |int|packetsPerSecond|The number of sensor packets received from the SenseGlove per second. Should be between 99-101.|
+|int|numberOfSensors|The amount of finger sensors in this Sense Glove.|
 
 ## Working with SenseGlove_Data
 
