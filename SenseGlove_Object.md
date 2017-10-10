@@ -1,4 +1,4 @@
-The SenseGlove_Object script uses several classes within the DLL access the data from a Sense Glove. It also ensures that all resources and connections are properly disposed of when the program shuts down again. No matter your application, you will most likely use this script.
+The SenseGlove_Object script uses several classes within [the DLL](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGloveCs-Library) access the data from a Sense Glove. It also ensures that all resources and connections are properly disposed of when the program shuts down again. No matter your application, you will most likely use this script.
 
 ![SenseGlove_Object as shown in the inspector](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/SenseGlove_Object.png?raw=true)
 
@@ -45,4 +45,4 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 || Name | Description |
 |---| --- | --- |
 ||OnGloveLoaded|Occurs when the SenseGlove_Object has connected to the Sense Glove, and all glove-related data has been retrieved from the device.|
-||OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the new finger length and joint positions as arguments. May fire from a worker thread.|
+||OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the new finger length and joint positions as arguments.|
