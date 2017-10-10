@@ -4,6 +4,7 @@ Extends the [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity
 ||Name|Description|
 |---|---|---|
 ||isInteractable|Indicates if this object can be interacted with at this moment.|
+||canTransfer|Determines if this object can be picked up by another SenseGlove_Grabscript while already being held.|
 ||physicsBody|The Rigidbody used by this object. If no physicsBody is assigned, the script will automatically try to assign the Rigidbody connected to its GameObject.|
 
 ## Methods
