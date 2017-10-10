@@ -32,11 +32,11 @@ A default hand model that implements the abstract SenseGlove_HandModel Script. C
 
 A superclass for the two types of SenseGlove_GrabScripts.
 
-### [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab)
+#### [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab)
 
 A grab-script based on colliders rather than buttons or gestures.
 
-### [SenseGlove_GestureGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GestureGrab)
+#### [SenseGlove_GestureGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GestureGrab)
 
 A more traditional grab-script based on gestures that act similar to button presses.
 
@@ -66,11 +66,7 @@ An area to drop (and optionally snap) SenseGlove_Grabables.
 
 ### [SenseGlove_Drawer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Drawer)
 
-A grabable object that can move along a specified axis.
-
-### [SenseGlove_StaticObject](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_StaticObject)
-
-A collider that triggers the force feedback, but not the grabscripts.
+A grabable object that can only move along a specified axis.
 
 ## Utility Scripts
 
