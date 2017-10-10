@@ -14,17 +14,17 @@ A 'snapshot' that contains all fully implemented data that one can recieve from 
 
 ## Hand Model Scripts
 
+### [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
+
+Calculates force feedback levels of a hand model based on the chosen ForceFeedbackMethod.
+
 ### [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)
 
 Collects the 'joints' of a virtual hand model and assigns the correct values from forearm to fingertip.
 
-### [SenseGlove_Hologram](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hologram)
+#### [SenseGlove_Hologram](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hologram)
 
 A default hand model that implements the abstract SenseGlove_HandModel Script. Can be used as an example for hand model implementation.
-
-### [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
-
-Calculates force feedback levels of a hand model based on the chosen ForceFeedbackMethod.
 
 ## Interaction Scripts
 
