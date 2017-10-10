@@ -1,9 +1,8 @@
-Attacked to sphereColliders to calculate the force feedback level based on the chosen method and the material properties of the touched object.
+Attached to a sphereCollider to calculate the force feedback level based on the chosen method and the material properties of the touched object.
 
-The SenseGlove_Feedback collider is automatically assigned a kinematic Rigidbody, which means it can also trigger force feedback on objects that do not have a Rigidbody. If only triggers force feedback if a touched object has a [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material) or [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable) script attached.
+The SenseGlove_Feedback collider is automatically assigned a kinematic Rigidbody, which means it can also trigger force feedback on objects that do not have a Rigidbody. It only triggers force feedback if a touched object has a [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material) or [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable) script attached.
 
 ## Properties
-
 |Type|Name|Decription|
 |---|---|---|
 ||touch|The SphereCollider that this feedback script uses to determine collision. Is set to isTrigger every Update.|
