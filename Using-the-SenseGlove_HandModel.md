@@ -6,13 +6,22 @@ The kinematic model of the Sense Glove SDK uses a specific coordinate system, wh
 
 ![Unity Coordinate System](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/Unity%20Coordinate%20System.png?raw=true)
 
-Finally, one must add a SenseGlove_HandModel script to their model, preferably to the base GameObject that contains the model.
+# 2 - Collecting finger joints
+One of the more complex steps, collecting the finger joints can be done one of two ways; via the inspector or via code.
 
-# 2 - Assign the Forearm and Wrist
+## Via the inspector
+The simplest way to assign figner joints, which is done through the [SenseGlove_VirtualHand](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_VirtualHand) script. 
+
+## Via code
+Slightly more complex, but also allows for more freedom. This step requires one to create a new script; one that extends the [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel) class. 
+
+Assigning the finger joints is done by implementing the `CollectFingerJoints()` method. The purpose of this method is to collect a "list of lists of Transforms" (`List<List<Transfrom>>`), that contains the finger joints, from thumb to to pinky, from proximal to distal, and to assign it to the SenseGlove_Handmodel's fingerJoints variable.
+
+
+
+
+# 3 - Assign the Forearm and Wrist
 Like any public variable, the foreArm and wrist transfroms can be assigned via the inspector.
-
-# 3 - Collecting finger joints
-
 
 # 4 - Adding Force Feedback colliders
 
