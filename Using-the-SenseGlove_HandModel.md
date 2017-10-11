@@ -10,14 +10,33 @@ The kinematic model of the Sense Glove SDK uses a specific coordinate system, wh
 One of the more complex steps, collecting the finger joints can be done one of two ways; via the inspector or via code.
 
 ## Via the inspector
-The simplest way to assign figner joints, which is done through the [SenseGlove_VirtualHand](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_VirtualHand) script. 
+The simplest way to assign figner joints, which is done by adding the [SenseGlove_VirtualHand](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_VirtualHand) script to the hand model.
 
-## Via code
+Via the inspector, one should assign the Transforms for each finger via the `thumbJoints`, `indexFingerJoints`, `middleFingerJoints`, `ringFingerJoints`, and `pinkyJoints` variables. These public `List<Transfrom>` variables will have an initial size of 0, which should be set to 3 before assignment. 
+
+# Via code
 Slightly more complex, but also allows for more freedom. This step requires one to create a new script; one that extends the [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel) class. 
 
-Assigning the finger joints is done by implementing the `CollectFingerJoints()` method. The purpose of this method is to collect a "list of lists of Transforms" (`List<List<Transfrom>>`), that contains the finger joints, from thumb to to pinky, from proximal to distal, and to assign it to the SenseGlove_Handmodel's fingerJoints variable.
+Assigning the finger joints is done by implementing the `CollectFingerJoints()` method. The purpose of this method is to collect a "list of lists of Transforms" (`List<List<Transfrom>>`), that contains the finger joints, from thumb to to pinky, from proximal to distal, and to assign it to the SenseGlove_Handmodel's fingerJoints variable. Take a look at this example from the [SenseGlove_Hologram](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hologram) script:
 
-
+/// <summary> 
+/// Collect a proper (finger x joint) array, and assign it to this.fingerJoints(). Use the handRoot variable to help you iterate. 
+/// For this HandModel, the actual rotation joints are hidden a few children deep from the handRoot.
+/// </summary>
+protected override void CollectFingerJoints()
+{
+    this.fingerJoints.Clear();
+    foreach (Transform fingerRoot in handRoot)
+    {
+        List<Transform> fingerList = new List<Transform>();
+        {
+            fingerList.Add(fingerRoot.GetChild(0));
+            fingerList.Add(fingerRoot.GetChild(0).GetChild(0).GetChild(0));
+            fingerList.Add(fingerRoot.GetChild(0).GetChild(0).GetChild(0).GetChild(0).GetChild(0));
+        }
+        this.fingerJoints.Add(fingerList);
+    }
+}
 
 
 # 3 - Assign the Forearm and Wrist
