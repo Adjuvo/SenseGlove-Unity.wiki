@@ -39,11 +39,10 @@ protected override void CollectFingerJoints()
 }
 ```
 
-# 3 - Assign the Forearm and Wrist
-Like any public variable, the foreArm and wrist transfroms can be assigned via the inspector.
+# 3 - Assign the forearm and wrist
+Like any public variable, the `foreArmTransform` and the `wristTransform` variables can be assigned via the inspector. For the purpose of calibration, it is important that the x-axis of the foreArmTransform object aligns with the virtual forearm.
 
 # 4 - Adding Force Feedback colliders
-
-
+Optionally, once can assign feedback colliders to their hand model, preferably somewhere near the fingertips. Like the forearm and wrist, these colliders can be assigned via the inspector through the `touchColliders` variable. The touchColliders should be assigned from thumb to pinky. SenseGlove_Feedback scripts will be assigned to the touchColliders automatically.
 
 
