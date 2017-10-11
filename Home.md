@@ -8,7 +8,7 @@ To increase the accuraccy of your Sense Glove, you must first calibrate it. [Che
 
 Want to integrate the SenseGlove with your own project? Check out these guides:
 - [How to integrate the Sense Glove in your VR project](https://github.com/Adjuvo/SenseGlove-Unity/wiki/VR-Integration)
-- [How to integrate the Sense Glove in your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model)
+- [How to integrate the Sense Glove in your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Using-the-SenseGlove_HandModel)
 
 ## F.A.Q.
 
