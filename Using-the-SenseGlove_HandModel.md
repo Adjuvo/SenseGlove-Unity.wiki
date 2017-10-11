@@ -18,7 +18,7 @@ Via the inspector, one should assign the Transforms for each finger via the `thu
 Slightly more complex, but also allows for more freedom. This step requires one to create a new script; one that extends the [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel) class. 
 
 Assigning the finger joints is done by implementing the `CollectFingerJoints()` method. The purpose of this method is to collect a "list of lists of Transforms" (`List<List<Transfrom>>`), that contains the finger joints, from thumb to to pinky, from proximal to distal, and to assign it to the SenseGlove_Handmodel's fingerJoints variable. Take a look at this example from the [SenseGlove_Hologram](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hologram) script:
-
+```
 /// <summary> 
 /// Collect a proper (finger x joint) array, and assign it to this.fingerJoints(). Use the handRoot variable to help you iterate. 
 /// For this HandModel, the actual rotation joints are hidden a few children deep from the handRoot.
@@ -37,7 +37,7 @@ protected override void CollectFingerJoints()
         this.fingerJoints.Add(fingerList);
     }
 }
-
+```
 
 # 3 - Assign the Forearm and Wrist
 Like any public variable, the foreArm and wrist transfroms can be assigned via the inspector.
