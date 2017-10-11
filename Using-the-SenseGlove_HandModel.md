@@ -6,6 +6,12 @@ The kinematic model of the Sense Glove SDK uses a specific coordinate system, wh
 
 ![Unity Coordinate System](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/Unity%20Coordinate%20System.png?raw=true)
 
+The fingers of the hand model should be placed in the 'default' orientation of the Sense Glove kinematic model, where each joint angle (abduction, flexion, pronation) is set to 0 degrees. The thumb must be placed in the same orientation as the fingers, which may look unnatural. 
+
+If the starting position of the thumb is unacceptable, a correction of the thumb rotation may be applied by overriding the `UpdateHand()` function of the SenseGlove_Handmodel.
+
+
+
 # 2 - Collecting finger joints
 One of the more complex steps, collecting the finger joints can be done one of two ways; via the inspector or via code.
 
