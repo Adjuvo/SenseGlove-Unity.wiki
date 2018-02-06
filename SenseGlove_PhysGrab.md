@@ -3,20 +3,20 @@ A Physics-Based Grab script that uses Colliders te determine when to pick someth
 The finger colliders are placed in separate Lists so that each of them can be assigned via the inspector.
 
 ## Properties
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
-||senseGlove|The Sense Glove connected to this physics-based grabscript, used for gesture recognition, etc.|
-||handModel|An optional SenseGlove_Handmodel connected to this Grabscript.|
-||grabReference|When an object is picked up, this GameObject (Typically the wrist) is used as a reference for its movement.|
-||grabAnchor|A kinematic rigidbody that is used to create a fixedJoint between the grabReference and a SenseGlove_Interactable.|
-||checkStability|Set to true to prevent the user from grabbing/releasing (important) objects if the handModel is moving erratically.|
-||checkIntention|Set to true to have the grabscript begin or end interaction based on user intention.|
+|SenseGlove_Object|senseGlove|The Sense Glove connected to this physics-based grabscript, used for gesture recognition, etc.|
+|SenseGlove_HandModel|handModel|An optional SenseGlove_Handmodel connected to this Grabscript.|
+|GameObject|grabReference|When an object is picked up, this GameObject (Typically the wrist) is used as a reference for its movement.|
+|Rigidbody|grabAnchor|A kinematic rigidbody that is used to create a fixedJoint between the grabReference and a SenseGlove_Interactable.|
+|bool|checkStability|Set to true to prevent the user from grabbing/releasing (important) objects if the handModel is moving erratically.|
+|bool|checkIntention|Set to true to have the grabscript begin or end interaction based on user intention.|
 ||||
-||thumbColliders|The colliders that will be used for the thumb pickup logic.|
-||indexColliders|The colliders that will be used for the index finger pickup logic.|
-||middleColliders|The colliders that will be used for the middle finger pickup logic.|
-||ringColliders|The colliders that will be used for the ring finger pickup logic.|
-||pinkyColliders|The colliders that will be used for the little finger pickup logic.|
+|Collider[]|thumbColliders|The colliders that will be used for the thumb pickup logic.|
+|Collider[]|indexColliders|The colliders that will be used for the index finger pickup logic.|
+|Collider[]|middleColliders|The colliders that will be used for the middle finger pickup logic.|
+|Collider[]|ringColliders|The colliders that will be used for the ring finger pickup logic.|
+|Collider[]|pinkyColliders|The colliders that will be used for the little finger pickup logic.|
 ||palmCollider|The collider that is used to detect hand palm colisions.|
 ||||
 |PickupDebug|debugMode|The way in which the pickup colliders are shown to the user, used for debugging.|
