@@ -7,6 +7,7 @@ Haptics, Bug Fixes and Example Scenes
 -	SenseGlove_HandModel: Added the option to show the motor levels of each feedback collider via the debugMotorLevels variable.
 -	The SenseGlove_VirtualHand script, where one can assign the desired joint transforms via the inspector
 -	The "hologram" hand model now uses a SenseGlove_VirtualHand script to assign its joint transforms.
+-       Solver option for the SenseGlove_Object, which determines how the joint angles are calculated. At the moment, only *Kinematics3D* and *Interpolate as IMU* are reccomended.
 
 ### Changed
 -	Restructured the Scripts folder to be more intuitive: The three main scripts (object, data, handmodel) are in the root folder, the rest have been divided into
