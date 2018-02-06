@@ -3,6 +3,7 @@ All SenseGlove-related scripts will have the prefix "SenseGlove_", which makes t
 ![Scripts in the Sense Glove SDK](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/SDK%20Classes.png?raw=true)
 
 ## Main Scripts
+*All you need to get started with the Sense Glove*
 
 ### [SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object)
 
@@ -18,6 +19,7 @@ A SenseGlove_HandModel that allows one to assign its 'joints' via the inspector.
 
 
 ## Hand Model Scripts
+*Contains logic and for a Sense Glove hand model and its grabscripts*
 
 ### [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)
 
@@ -39,7 +41,13 @@ A more traditional grab-script based on gestures that act similar to button pres
 
 Attached to the grab-script Colliders, remembers the last SenseGlove_Interactable object it touched.
 
+### [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
+
+A script that controls a hand-model prefab, which shows you the results of the kinematic equations.
+
+
 ## Feedback Scripts
+*Contains scripts that send haptic or force feedback to the Sense Glove based on its HandModel*
 
 ### [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
 
@@ -49,17 +57,13 @@ Calculates force feedback levels of a hand model based on the chosen ForceFeedba
 
 Contains material properties to calculate force feedback levels.
 
-## Control Scripts
+### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
 
-### [SenseGlove_Detector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Detector)
+Used to disable / swap objects with a breakable SenseGlove_Material, and optionally play sound or particles.
 
-A 'zone' to detect SenseGloves. Can be used to implement simple buttons.
-
-### [SenseGlove_DropZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DropZone)
-
-An area to drop (and optionally snap) SenseGlove_Grabables.
 
 ## Interaction Scripts
+*Used to create different interactions with the Sense Glove*
 
 ### [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable)
 
@@ -69,19 +73,42 @@ An object that can be interacted with using the SenseGlove. Is extended to creat
 
 An object that can be picked up and thrown by a SenseGlove_GrabScript.
 
-### [SenseGlove_GrabZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabZone)
-
-A 'zone' to detect SenseGlove grab events. Can be used to extend interactables with handles.
-
 ### [SenseGlove_Drawer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Drawer)
 
 A grabable object that can only move along a specified axis.
 
+### [SenseGlove_Hinge](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Drawer)
+
+Abstract class that allows a Sense Glove to rotate an object around a specified axis.
+
+### [SenseGlove_Door](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Door)
+
+An objects that hinges around a specified axis, with optional grab handles.
+
+
+
+## Control Scripts
+*Used to create tasks or logic within the virtual world using the Sense Glove*
+
+### [SenseGlove_Detector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Detector)
+
+A 'zone' to detect SenseGloves. Can be used to implement simple buttons.
+
+### [SenseGlove_DropZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DropZone)
+
+An area to drop (and optionally snap) SenseGlove_Grabables.
+
+### [SenseGlove_GrabZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabZone)
+
+A 'zone' to detect SenseGlove grab events. Can be used to extend interactables with handles.
+
+### [SenseGlove_Lever](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Lever)
+
+Can be used to activate a control more gradually than a button.
+
+
 ## Utility Scripts
-
-### [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
-
-A script that controls a hand-model prefab, which shows you the results of the kinematic equations.
+*Contains scripts to help debug the Sense Glove and to convert between coordinate systems*
 
 ### [SenseGlove_Util](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Util)
 
@@ -98,3 +125,7 @@ Allows developers to recieve debug messages from the SenseGlove SDK, or turn the
 ### [SenseGlove_Keybinds](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_KeyBinds)
 
 Add this to a SenseGlove_Object to access its calibration functions via the keyboard. Useful for debugging.
+
+### [SenseGlove_DemoKeybinds](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DemoKeyBinds)
+
+Add this to a SenseGlove_Object to switch between different calibration presets. Useful for quick demo's. [to be moved to the Examples > Resources folder]
