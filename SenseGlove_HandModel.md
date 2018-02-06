@@ -7,9 +7,9 @@ An abstract class with many virtual methods, which is used to assign the proper 
 ||updateFingers|Whether or not to update the fingers of this Hand Model.|
 ||updateWrist|Whether or not to update the wrist of this Hand Model. Set to false when applying the controller directly to the Sense Glove.|
 ||forceFeedbackType|Determines how the force feedback of this handmodel is calculated. Passed on to the touchColliders|
+||resizeFingers|Set to true to resize the fingers of this handModel to reflect the one of the users.|
 ||foreArmTransform|The GameObject representing the Forearm.|
 ||wristTransfrom|The GameObject representing the Wrist, moves relative to the foreArm.|
-||handRoot|The GameObject on which the fingers are connected. Can be used to collect the finger joints.|
 ||touchColliders|A list of sphereColliders, sorted from thumb to index finger, that are used to determine force feedback levels.|
 
 
