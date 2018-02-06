@@ -8,11 +8,9 @@ The finger colliders are placed in separate Lists so that each of them can be as
 ||senseGlove|The Sense Glove connected to this physics-based grabscript, used for gesture recognition, etc.|
 ||handModel|An optional SenseGlove_Handmodel connected to this Grabscript.|
 ||grabReference|When an object is picked up, this GameObject (Typically the wrist) is used as a reference for its movement.|
-||pickupMethod|The way that the object(s) will be picked up by this GrabScript.|
-||||
-||thumbFingerCollision|Determine if the grabscript interacts with objects between the thumb and at least one finger.|
-||fingerPalmCollision|Determines if the grabscript interacts with objects between the hand palm and at least one finger.|
-||fingerMCPCollision|Determines if the grabscript interacts with objects between its fingertip and its mcp joint.|
+||grabAnchor|A kinematic rigidbody that is used to create a fixedJoint between the grabReference and a SenseGlove_Interactable.|
+||checkStability|Set to true to prevent the user from grabbing/releasing (important) objects if the handModel is moving erratically.|
+||checkIntention|Set to true to have the grabscript begin or end interaction based on user intention.|
 ||||
 ||thumbColliders|The colliders that will be used for the thumb pickup logic.|
 ||indexColliders|The colliders that will be used for the index finger pickup logic.|
@@ -20,16 +18,26 @@ The finger colliders are placed in separate Lists so that each of them can be as
 ||ringColliders|The colliders that will be used for the ring finger pickup logic.|
 ||pinkyColliders|The colliders that will be used for the little finger pickup logic.|
 ||palmCollider|The collider that is used to detect hand palm colisions.|
+||||
+|PickupDebug|debugMode|The way in which the pickup colliders are shown to the user, used for debugging.|
+|Color|debugColor|The color of the pickup colliders when shown to the user|
+|bool[]|wantsGrab|Whether the user is intending to grab or hold an object with a specific finger (thumb...pinky).|
 
 ## Methods
 ||Name|Description|
 |---|---|---|
-||CheckGrabObjects()|Check which objects can currently be picked up by the Physics grab script.|
-||GetVelocity()|Retrieve the (x,y,z) velocity of this grabscript's grabReference.|
-||Setup()|Setup the colliders used for grab logic using the finger colliders assigned via the inspector.|
-||Setup(List<LIst<Collider>>, Collider)|Setup the colliders used for grab logic via code.|
+|bool|IsGrabbing()|Returns true if this grabscript is currently holding an object|
+|bool|IsTouching()|Check if one of the physGrab colliders is touching something.|
+|GameObjects[]|CanPickup()|Return a list of objects that this pickup script is currently interacting with.|
 ||ManualRelease([float])|Force this grabscript to release the object(s) is it currently holding, if any. Optionally specify the time before it can pick up objects again.|
-||CanInteract()|Check if the settings on this GrabScript allow it to actually interact with other objects (check if all grab options are disabled.)|
-||CanPickUp()|Returns an array of GameObjects that this SenseGlove_grabscripts can pick up. Can be used for internal logic or to highlight interactables.|
 ||GetPalm()|Deprecated: Retrieve the palm collider of a physics based grabscript.|
+||Setup()|Setup the colliders used for grab logic using the finger colliders assigned via the inspector.|
+||Setup(List<List<Collider>>, Collider)|Setup the colliders used for grab logic via code.|
+||GetTouchScript(Collider)|Get the SenseGlove_Touch of a specified collider. If none is present, create a new one. Then apply the desired settings. Returns null if the Collider is NULL.|
+||CleanupColliders(bool)|Cleanup and remove the old finger Colliders and SenseGlove_Touch Scripts.|
+||CheckGrab()|Check if this grabscript should start or end an interaction.|
+||GetGrabObjects()|Retrieve a list of all objects that CAN be grabbed.|
+||GetTouch(int)|Get the first SenseGlove_Touch script of a finger that is touching an object, otherwise return null|
+||CheckGestures|Check whether or not the user is intending to pick up any of the Interactables.|
+||AlreadyHeld(SenseGlove_Interactable)|Check if an interactable is already being held by this GrabScript.|
 
