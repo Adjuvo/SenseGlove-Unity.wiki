@@ -1,3 +1,38 @@
+## [v0.16] - 2018-02-06
+Haptics, Bug Fixes and Example Scenes
+
+### Added
+-	SenseGlove_Breakable; which allows one to Break / Unbreak GameObjects containing a SenseGlove_Material.
+	Optionally replaces a broken object with broken model(s), and can play a sound or particle effect upon breaking.
+-	SenseGlove_HandModel: Added the option to show the motor levels of each feedback collider via the debugMotorLevels variable.
+-	The SenseGlove_VirtualHand script, where one can assign the desired joint transforms via the inspector
+-	The "hologram" hand model now uses a SenseGlove_VirtualHand script to assign its joint transforms.
+
+### Changed
+-	Restructured the Scripts folder to be more intuitive: The three main scripts (object, data, handmodel) are in the root folder, the rest have been divided into
+	Controls (Logic using the Sense Glove), Feedback (Material properties), Handmodel (for grabscripts, etc), Interactions (Doors, Drawers), and Util (Debuggers, Conversions).
+	
+-	Several scripts now have #region statements, allowing one to collapse / expand sections of code for easier navigation.
+-	Values to interpolate the thumb twist are now retrieved from the Sense Glove during startup (Backwards-Compatible).
+-	SenseGlove_Handmodel: The motorlevels variable (which indicates the force feedback levels per finger) are now public and therefore visible in the Inspector (for debugging)
+-	ForceFeedback example scene now lets one switch between objects / materials in the hand using the A and D Keys.
+-	SenseGlove_Material now has a maxForce and MaxForceDist function, which creates a ramp response of the material.
+-	SenseGlove Material now supports simple mesh deformation, as though one squishes it with a pane of glass.
+
+-	SenseGlove_Grabable now have a pickupReference property, which is the actual object picked up the grabscript. This way, one can pick up an interactable by one of its children.
+-	SenseGlove_Physgrab's colliders are also assigned a kinematic rigidbody, allowing the Sense Glove to pick up objects that do not have rigidBodies (although they still need to be assigned a SenseGlove_Interactable).
+-	SenseGlove_Hinge; an abstract class that allows one to rotate objects around a specified axis using the Sense Glove.
+-	SenseGlove_Door; A _Hinge that be combined with Unity's HingeJoints to create an openeable door.
+-	SenseGlove_Lever: An experimental _Hinge that can raise events when pulled up or down.
+
+-	Internal DLL: The IMU correction is now be hard coded into the glove.
+-	Internal DLL: Communication protocol is now compatible with Sense Gloves using firmware versions v2 (protoboards) and v3 (our custom PCB).
+
+### Fixed
+-	A bug where the Material-Based Force feedback would use absolute coordinates instead of local coordinates to determine the depth in the collider(s)
+-	A bug where the Sense Glove communication thread would crash if we disconnected while sending commands.
+-	A bug where multiple SenseGlove_Objects connected to the same Sense Glove, even though two are connected.
+
 ## [v0.15] - 2017-10-09
 Grabscript, Hand Model and Force Feedback Overhaul.
 
