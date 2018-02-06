@@ -12,21 +12,16 @@ Contains the functionality to connect to and get data from your SenseGlove.
 
 A 'snapshot' that contains all fully implemented data that one can recieve from a SenseGlove.
 
+### [SenseGlove_VirtualHand](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_VirtualHand)
+
+A SenseGlove_HandModel that allows one to assign its 'joints' via the inspector.
+
+
 ## Hand Model Scripts
-
-### [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
-
-Calculates force feedback levels of a hand model based on the chosen ForceFeedbackMethod.
 
 ### [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)
 
-Collects the 'joints' of a virtual hand model and assigns the correct values from forearm to fingertip.
-
-#### [SenseGlove_Hologram](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hologram)
-
-A default hand model that implements the abstract SenseGlove_HandModel Script. Can be used as an example for hand model implementation.
-
-## Interaction Scripts
+Abstract Script that collects the 'joints' of a virtual hand model and assigns the correct values from forearm to fingertip.
 
 ### [SenseGlove_GrabScript](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabScript)
 
@@ -40,13 +35,31 @@ A grab-script based on colliders rather than buttons or gestures.
 
 A more traditional grab-script based on gestures that act similar to button presses.
 
+### [SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch)
+
+Attached to the grab-script Colliders, remembers the last SenseGlove_Interactable object it touched.
+
+## Feedback Scripts
+
+### [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
+
+Calculates force feedback levels of a hand model based on the chosen ForceFeedbackMethod.
+
+### [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material)
+
+Contains material properties to calculate force feedback levels.
+
+## Control Scripts
+
 ### [SenseGlove_Detector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Detector)
 
 A 'zone' to detect SenseGloves. Can be used to implement simple buttons.
 
-### [SenseGlove_GrabZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabZone)
+### [SenseGlove_DropZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DropZone)
 
-A 'zone' to detect SenseGlove grab events. Can be used to extend interactables with handles.
+An area to drop (and optionally snap) SenseGlove_Grabables.
+
+## Interaction Scripts
 
 ### [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable)
 
@@ -56,13 +69,9 @@ An object that can be interacted with using the SenseGlove. Is extended to creat
 
 An object that can be picked up and thrown by a SenseGlove_GrabScript.
 
-### [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material)
+### [SenseGlove_GrabZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabZone)
 
-Contains material properties to calculate force feedback levels.
-
-### [SenseGlove_DropZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DropZone)
-
-An area to drop (and optionally snap) SenseGlove_Grabables.
+A 'zone' to detect SenseGlove grab events. Can be used to extend interactables with handles.
 
 ### [SenseGlove_Drawer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Drawer)
 
@@ -85,10 +94,6 @@ Helps managing all SenseGloves in the Unity Project.
 ### [SenseGlove_Debugger](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Debugger)
 
 Allows developers to recieve debug messages from the SenseGlove SDK, or turn them off.
-
-### [SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch)
-
-Attached to the grab-script Colliders, remembers the last SenseGlove_Interactable object it touched.
 
 ### [SenseGlove_Keybinds](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_KeyBinds)
 
