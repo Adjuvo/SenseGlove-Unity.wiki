@@ -1,5 +1,23 @@
-## Getting Started
-The default Wireframe model will suffice for testing purposes, but eventually you might want to control you own hand model with the Sense Glove. To do this, you only require an active [SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object) script in your scene. Your model must have reference to this script in order to access its [data](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Data).  You can use the [source code](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/SenseGlove/Scripts/SenseGlove_WireFrame.cs) of the [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame) script as an example on how to access the data from a SenseGlove_Object and how to use it in you model.
+# Getting Started
+The default Wireframe model will suffice for testing purposes, but eventually you might want to control you own hand model with the Sense Glove. To do this, you only require an active [SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object) script in your scene. Your model must have reference to this script in order to access its [data](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Data).  
+
+# Using the SenseGlove_VirtualHand
+The SenseGlove_VirtualHand script allows one to easily link a virtual hand model to a SenseGlove_Object via the inspector. This model takes Data from its associated _Object and applies the correct (absolute) rotations to the correct joints.
+It requires access to the Transforms of the forearm, wrist and finger joints. 
+
+### ForeArm Transform
+This transform is used to calibrate the wrist movement.
+If your hand model does not use the forearm/wrist rotation, assign the root of the model instead.
+
+### Wrist Transform
+This transform is assigned the wrist rotation.
+
+### Joint Transforms
+These transforms, sorted per finger, are assigned from the MCP joints to the fingertips. Assigning the fingertip transforms is not required to update the model, but is required for proper resizing of the handModel, is desired. 
+
+
+
+# Building one from scratch
 
 ## Setup
 SenseGlove needs a few milliseconds after connecting to gather glove-specific data from the device. If your model depends on glove related variables (deviceID, right- or leftHand) for initialization, do not use Unity’s Start() method: Instead, you should subscribe to the `SenseGlove_Object.OnGloveLoaded` event, which fires just after all GloveData has been loaded from the SenseGlove, and its mathematical model is ready. 
