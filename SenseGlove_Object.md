@@ -9,37 +9,38 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 ## Properties
 ||Name | Description |
 |---| --- | --- |
-||connectOnStartUp|Determines if this SenseGlove_Object will attempt to connect on startup, or wait until the RetryConnection method is called.|
-||connectionMethod|The logic used to connect to this SenseGlove. Its default value is FindNextGlove, which will have the SenseGlove_Object connect to the first unconnected glove, if any are available.|
-||address|The address of this glove (as found in the Device Manager) to which this SenseGlove is connected. It is always set to the correct value during each Update().|
-||isRight | Determines if the glove connected to this SenseGlove_Object is a left or right hand. It is always set to the correct value during each Update().|
-||updateTo|Determines up to which level the Kinematic Model is updated. Setting it to a lower level increases performance.|
-||updateWrist|Determines whether or not the wrist should be updated.|
-||foreArm|(Optional) The GameObject representing a foreArm. The wrist can be calibrated to align with its X-axis.|
-||limitFingers|Determines whether the fingers are contrained within natural limits.|
-||limitWrist|Determine whether or not the relative wrist orientation is constained to natural limits.|
-||calibrationMethod|Choose between automatic, semi-automatic or manual calibration methods.|
-||async|Offload the (intenive) calibration calculations to a worker thread.|
+|bool|connectOnStartUp|Determines if this SenseGlove_Object will attempt to connect on startup, or wait until the RetryConnection method is called.|
+|ConnectionMethod|connectionMethod|The logic used to connect to this SenseGlove. Its default value is FindNextGlove, which will have the SenseGlove_Object connect to the first unconnected glove, if any are available.|
+|string|address|The address of this glove (as found in the Device Manager) to which this SenseGlove is connected. It is always set to the correct value during each Update().|
+|bool|isRight| Determines if the glove connected to this SenseGlove_Object is a left or right hand. It is always set to the correct value during each Update().|
+|UpdateLevel|updateTo|Determines up to which level the Kinematic Model is updated. Setting it to a lower level increases performance.|
+|bool|updateWrist|Determines whether or not the wrist should be updated.|
+|GameObject|foreArm|(Optional) The GameObject representing a foreArm. The wrist can be calibrated to align with its X-axis.|
+|SolveType|solver|The way in which the joint angles of the hand are calculated.|
+|bool|limitFingers|Determines whether the fingers are contrained within natural limits.|
+|bool|limitWrist|Determine whether or not the relative wrist orientation is constained to natural limits.|
+|CalibrationType|calibrationMethod|Choose between automatic, semi-automatic or manual calibration methods.|
+|bool|async|Offload the (intenive) calibration calculations to a worker thread.|
 
 ## Methods
 ||Name | Description |
 |---| --- | --- |
 ||Disconnect()|Disconnect the glove and stop updating until the RetryConnection is called. This allows a developer to change the communication variables before calling the RetryConnection method again.|
 ||RetryConnection()|Disconnect and retry the connecting to the SenseGlove, such as when a different glove is connected or when the (manual) connection is lost. |
-||GloveReady()|Check if this glove's setup is completed. A.k.a. The glove is loaded.|
-||GetGloveData()|Retrieve the unconverted (raw) GloveData of this SenseGlove|
-||GloveData()|Retrieve the GloveData of this SenseGlove, which has been converted to Unity Variables.|
-||GetSenseGlove()|Retrieve the SenseGlove Object, which can be used for calibration or connection purposes.|
+|bool|GloveReady()|Check if this glove's setup is completed. A.k.a. The glove is loaded.|
+|GloveData|GetGloveData()|Retrieve the unconverted (raw) GloveData of this SenseGlove|
+|SenseGlove_Data|GloveData()|Retrieve the GloveData of this SenseGlove, which has been converted to Unity Variables.|
+|SenseGlove|GetSenseGlove()|Retrieve the SenseGlove Object, which can be used for calibration or connection purposes.|
 ||SetupWrist()|Manually assign IMU Correction for old firmware versions.|
 ||StartCalibration(bool[], bool, bool, bool)|Initialize Calibration of the chosen fingers and the chosen complexity|
 ||NextCalibrationStep(KeyCode)|Perform the next calibration step of the fingers. If we are not already calibrating, start the calibration!|
 ||CancelCalibration()|Reset the Calibration of the glove if, for instance, something went wrong.|
-||GetFingerLengths()| Retrieve the finger lengths used by this SenseGlove. Returns a 5x3 array which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order. Returns an empty array if unsuccesful.|
+|float[][]|GetFingerLengths()| Retrieve the finger lengths used by this SenseGlove. Returns a 5x3 array which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order. Returns an empty array if unsuccesful.|
 ||SetFingerLengths(float[][])| Set the finger lengths used by this sense glove as a 5x3 array, which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in that order.|
-||GetStartJointPositions()|Get the positions of the starting finger joints, the CMC or MCP joints.|
+|Vector3[]|GetStartJointPositions()|Get the positions of the starting finger joints, the CMC or MCP joints.|
 ||SetStartJointPositions(Vector3[])|Set the positions of the starting finger joints, the CMC or MCP joints.|
 ||CalibrateWrist()| Calibrate the Wrist, based on the orientation of the foreArm property.|
-||HasFunction(GloveFunction)|Verify if this SenseGlove has a particular functionality (buzz motors, haptic feedback, etc)|
+|bool|HasFunction(GloveFunction)|Verify if this SenseGlove has a particular functionality (buzz motors, haptic feedback, etc)|
 
 ## Events
 || Name | Description |
