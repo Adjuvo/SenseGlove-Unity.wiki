@@ -3,14 +3,16 @@ An abstract class with many virtual methods, which is used to assign the proper 
 ## Properties
 ||Name|Description|
 |---|---|---|
-||senseGlove|The Sense Glove that controls this hand model. If no glove is assigned, the script will attempt to GetComponent from this object.|
-||updateFingers|Whether or not to update the fingers of this Hand Model.|
-||updateWrist|Whether or not to update the wrist of this Hand Model. Set to false when applying the controller directly to the Sense Glove.|
-||forceFeedbackType|Determines how the force feedback of this handmodel is calculated. Passed on to the touchColliders|
-||resizeFingers|Set to true to resize the fingers of this handModel to reflect the one of the users.|
-||foreArmTransform|The GameObject representing the Forearm.|
-||wristTransfrom|The GameObject representing the Wrist, moves relative to the foreArm.|
-||touchColliders|A list of sphereColliders, sorted from thumb to index finger, that are used to determine force feedback levels.|
+|SenseGlove_Object|senseGlove|The Sense Glove that controls this hand model. If no glove is assigned, the script will attempt to GetComponent from this object.|
+|bool|updateFingers|Whether or not to update the fingers of this Hand Model.|
+bool||updateWrist|Whether or not to update the wrist of this Hand Model. Set to false when applying the controller directly to the Sense Glove.|
+|ForceFeedbackType|forceFeedbackType|Determines how the force feedback of this handmodel is calculated. Passed on to the touchColliders|
+|bool|resizeFingers|Set to true to resize the fingers of this handModel to reflect the one of the users.|
+|Transform|foreArmTransform|The Transform representing the Forearm.|
+|Transform|wristTransfrom|The Transfrom representing the Wrist, which rotates relative to the foreArm.|
+|SphereCollider[]|touchColliders|A list of sphereColliders, sorted from thumb to index finger, that are used to determine force feedback levels.|
+|int[5]|motorLevels|The latest motor levels of the Sense Glove's brakes.|
+|bool|debugMotorLevels|Text appears on top of the touchColliders, showing the motorLevels to the user.|
 
 
 ## Methods
