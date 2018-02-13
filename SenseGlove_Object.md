@@ -10,8 +10,8 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 ||Name | Description |
 |---| --- | --- |
 |bool|connectOnStartUp|Determines if this SenseGlove_Object will attempt to connect during Unity's `Start()` function, or wait until the `RetryConnection()` method is called.|
-|ConnectionMethod|connectionMethod|The logic used to connect to this SenseGlove. Its default value is FindNextGlove, which will have the SenseGlove_Object connect to the first unconnected glove, if any are available. It can be set to connect to only lef- or right hands.|
-|string|address|The address of this glove (as found in the Device Manager) to which this SenseGlove is connected.|
+|ConnectionMethod|connectionMethod|The logic used to connect to this SenseGlove. Its default value is FindNextGlove, which will have the SenseGlove_Object connect to the first unconnected glove, if any are available. It can be set to connect to only left- or right hands.|
+|string|address|The address of this glove (as found in the Device Manager) to which this SenseGlove is connected. If the connectionMethod is set to Hard-Coded, the object attempts to connect to this address.|
 |bool|isRight| Determines if the glove connected to this SenseGlove_Object is a left or right hand. It is always set to the correct value during each Update().|
 ||||
 |UpdateLevel|updateTo|Determines up to which level the Kinematic Model is updated, ranging from glove angles to hand positions.|
@@ -29,8 +29,8 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 |---| --- | --- |
 ||Disconnect()|Disconnect the glove and stop updating until the RetryConnection is called. This allows a developer to change the communication variables before calling the RetryConnection method again.|
 ||RetryConnection()|Disconnect and retry the connecting to the SenseGlove, such as when a different glove is connected or when the (manual) connection is lost.|
-|bool|GloveReady()|Check if this glove's setup is completed. A.k.a. The glove is loaded.|
-|bool|SetupFinished()|**[Deprecated]** Check if this glove's setup is completed. A.k.a. The glove is loaded.|
+|bool|GloveReady()|Check if this glove's setup is completed. a.k.a. The glove is loaded.|
+|bool|SetupFinished()|**[Deprecated]** Check if this glove's setup is completed. a.k.a. The glove is loaded.|
 ||||
 |GloveData|GetGloveData()|**[Deprecated]** Retrieve the unconverted (raw) GloveData of this SenseGlove|
 |SenseGlove_Data|GloveData()|Retrieve the GloveData of this SenseGlove, which has been converted to Unity Variables.|
@@ -46,7 +46,18 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 ||SetThimbleComp(Vector3[])|Set the compensation between the tip of the glove and the fingertip, in mm.|
 ||CalculateJointPositions([float[][] newLengths])|**[Experimental]** Calculate the Joint positions based on a known set of finger lengths, assuming the fingers are stretched. One can optionally include a new set of finger lengths, in mm.|
 ||CalibrateWrist() CalibrateWrist(Quaternion)|Calibrate the wrist so that its X-axis is aligned with the X-axis of this object's ForeArm, or the X-axis of the input Quaternion.|
-
+||||
+||CancelCalibration()|Cancel the currently active calibration sequence.|
+||StartCalibration([bool[]]) StartCalibration(bool[], bool, bool)|Start a calibration sequence as determined by thos object's properties. Control which fingers are calibrated, and which parameters are calculated (fingerLengths, jointPositions).|
+||NextCalibrationStep(KeyCode)|**[Deprecated]** Manual Calibration method: Gather the next calibration point.|
+||CalibrateThumb()|Start a new semi-automatic calibration of the thumb, which collects three points on the thumb abduction movement.|
+||SemiAutoCalibrateFingers([bool, float, float, float])|Start a new Semi-Automatic finger calibration. Points must be a set distance [mm] apart, and stay within a specified distance for a certain amount of seconds.|
+||AutoCalibrateFingers([bool, int float, int])|Collects a number of snapshots, then select the most likely ones and perform a calibration step. Specificy the minimum and maximum snapshots and the maximum time they are collected for, after which the Calibration starts.|
+||||
+|bool|HasFunction(GloveFunctions)|Check if this Sense Glove has the chosen functionality (Brakes, Buzz Motors)|
+|bool|SimpleBrakeCmd(int[]), SimpleBrakeCmd(int, int, int, int, int)|Send the chosen brake levels for each finger to the Sense Glove, from Thumb to Pinky. The levels are mapped to 0 (no brakes) to 255 (max brake force). Returns true if the command has been succesfully sent.|
+|bool|SimpleBuzzCmd(bool[], float, BuzzMotorPattern, float)|Send the same command to the fingers chosen by the bool[]. Optionally specify its magnitude [0...1], pattern, and duration [s].|
+|bool|BuzzCmd(bool[], float[], float[], BuzzMotorPattern[])|Same as SimpleBuzzCmd(), but allows one to send different commands to each finger.|
 
 ## Events
 || Name | Description |
