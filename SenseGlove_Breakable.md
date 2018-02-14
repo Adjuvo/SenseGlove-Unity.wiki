@@ -1,8 +1,9 @@
-This script removes a breakable SenseGlove_Material from the scene up breaking, optionally replacing it with a "broken" version, playing a sound or a particle system.
+This script removes a GameObject from the scene when its SenseGlove_Material breaks, optionally replacing it with a "broken" version, and optionally plays a sound or a particle system.
 
 ## Setup
-Create a new empty GameObject anywhere in your scene and attach a SenseGlove_Breakable script to it. Assign your SenseGlove_Interactable object with a SenseGlove_Material (with its breakable property set tot true) to this script's `wholeObject` property via the inspector.
-If you have a SenseGlove_Interactable that represents the broken object as well, assing this one this script's `brokenObject` property.
+Create a new empty GameObject anywhere in your scene and attach a SenseGlove_Breakable script to it. 
+Create a new SenseGlove_Interactable object, attach a SenseGlove_Material to it (with its `breakable` property set to true). Assign this interactable to the SenseGlove_Breakable script's `wholeObject` property via the inspector.
+If you have another SenseGlove_Interactable that represents the broken object as well, assing this one this script's `brokenObject` property.
 
 ## Properties
 ||Name | Description |
