@@ -1,6 +1,6 @@
 A Physics-Based Grab script that uses Colliders te determine when to pick something up. It can only be attached to a GameObject that also has a SenseGlove_Object attached.
 
-The finger colliders are placed in separate Lists so that each of them can be assigned via the inspector.
+The finger colliders are placed in separate Lists so that each of them can be assigned via the inspector. It is possible to assign the HandModel's feedback colliders to the pickup colliders as well.
 
 ## Properties
 |Type|Name|Description|
