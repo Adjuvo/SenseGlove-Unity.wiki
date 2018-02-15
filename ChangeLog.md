@@ -1,3 +1,18 @@
+## [v0.17] - 2018-02-14
+
+### Added
+-	"Solver" property for the SenseGlove_Object, which allows one to switch between an Inverse Kinematic (4DOF / finger) or interpolation mode (2DOF / finger) for each finger.
+
+
+### Changed
+-	Removed the HandRoot property from the SenseGlove_Handmodel, as the fingerjoints are no longer assigned via code, but via the inspector.
+-	SenseGlove_Wireframe is now a subclass of the SenseGlove_HandModel.
+
+### Fixed
+-	Issue where the fingers of left-handed Sense Gloves would be shown incorrectly in the Wireframe only (though their internal positioning was still correct). 
+-	Issue where it was not possible to take an object from one SenseGloe_HandModel with another _HandModel.
+-	Issue where the events from the SenseGlove_HandModel script would not fire.
+
 ## [v0.16] - 2018-02-06
 Haptics, Bug Fixes and Example Scenes
 
