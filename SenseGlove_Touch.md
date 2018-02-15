@@ -5,13 +5,18 @@ Changing the OnTriggerstay() method in this script will allow a developer to det
 ||Name|Description|
 |---|---|---|
 ||touch|The collider used to check which GameObject is currently being touched.|
+||touchedObject|The GameObject that this touch script is currently touching.|
 
 
 ## Methods
 ||Name|Description|
 |---|---|---|
-||IsTouching(GameObject)|Check if this SenseGlove_Touch is touching this GameObject.|
+||IsTouching() IsTouching(GameObject)|Check if this SenseGlove_Touch is touching any GameObject or a specific GameObject.|
 ||TouchObject()|Retrieve the object that is being touched by this script.|
+||TouchedScript()|Return the SenseGlov_Interactable script of the object this script is touching, if any.|
 ||SetSourceScript(SenseGlove_PhysGrab)|Set the parent grabscript of this pickup collider.|
 ||GrabScript()|Retrieve the parent grabscript of this pickup collider.|
+||CreateDebugObject(Color)|Create a new model based on this touchscript's collider, to show when it touches something.|
+||SetDebug(bool)|Turn this touchscript's debug model on or off.|
+||SetDebugLevel(pickupDebug)|Determine when this touchscript's debug model is turned on.|
  
