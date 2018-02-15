@@ -4,6 +4,8 @@ Represents an object that a SenseGlove Grabscript can interact with.
 ||Name|Description|
 |---|---|---|
 ||isInteractable|Indicates if this object can be interacted with at this moment.|
+||fingerThumb|This object can be picked up between a thumb and finger collider.|
+||fingerPalm|This object can be picked up between the palm collider and a finger (including the thumb).|
 
 ## Methods
 ||Name|Description|
@@ -11,4 +13,8 @@ Represents an object that a SenseGlove Grabscript can interact with.
 |(a)|BeginInteraction(SenseGlove_PhysGrab)|Begin the interaction with a specified GrabScript|
 |(a)|FollowInteraction()|Called by the SenseGlove_PhysGrab just after it has updated. Ensures that this object always uses the latest reference.|
 |(a)|EndInteraction(SenseGlove_PhysGrab)|(Manually) End the interaction with this GrabScript.|
-|(a)|ResetObject()|Reset this object to its original state.|
+|(v)|ResetObject()|Reset this object to its original state, position and rotation.|
+|(v)|SaveTransform()|Save the current "state" of the interactable, to which it will return when ResetObject is called.|
+||GrabScript()|Access the grabscript that is currently interacting with this object.|
+||InteractingWith(SenseGlove_GrabScript)|Check if this Interactable is (already) interacting with a specified grabscript.|
+|(v)|IsInteracting()|Check if this object is being interacted with.|
