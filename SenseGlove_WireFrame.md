@@ -1,32 +1,31 @@
+A subclass of the SenseGlove_HandModel, used to debug the Sense Glove's sensor output and the internal Kinematic model.  
 
 ## Properties
 ||Name|Description|
 |---|---|---|
-||trackedGlove|The SenseGlove_Object that this Wireframe takes its data from.|
-||trackedObject|The Object that the WireFrame will connect to on Awake().|
-||anchorPoint|Which of the models the trackedObject connects to.|
-||wrist|The GameObject containing the Hand- and Glove models.|
-||foreArm|The GameObject containing the foreArm model(s).|
-||gloveGroup|The parent of the glovePositions, used to turn the hand model on- or off.|
-||handGroup|The parent of the handPositions, used to turn the hand model on-or off.|
-||gloveBase|The base model which is duplicated and adapted to represent a section of the Glove.|
-||handBase|The base model which is duplicated and adpted to represent a phalange of the hand.|
-||preview|The preview model(s), which will be destroyed on startup.|
-||palmCollider|Collider for the hand palm.|
+|**Base Class Properties**|||
+|SenseGlove_Object|senseGlove|The Sense Glove that controls this hand model. If no glove is assigned, the script will attempt to GetComponent from this object.|
+|bool|updateFingers|Whether or not to update the fingers of this Hand Model.|
+|bool||updateWrist|Whether or not to update the wrist of this Hand Model. Set to false when applying the controller directly to the Sense Glove.|
+|ForceFeedbackType|forceFeedbackType|Determines how the force feedback of this handmodel is calculated. Passed on to the touchColliders|
+|bool|resizeFingers|Set to true to resize the fingers of this handModel to reflect the one of the users.|
+|Transform|foreArmTransform|The Transform representing the Forearm.|
+|Transform|wristTransfrom|The Transfrom representing the Wrist, which rotates relative to the foreArm.|
+|SphereCollider[]|touchColliders| **[N/A]** A list of sphereColliders, sorted from thumb to index finger, that are used to determine force feedback levels.|
+|int[5]|motorLevels| **[N/A]** The latest motor levels of the Sense Glove's brakes.|
+|bool|debugMotorLevels| **[N/A]** Text appears on top of the touchColliders, showing the motorLevels to the user.|
+|**Wireframe Properties**|||
+||gloveBase|The GameObject that will contain the glove sections.|
+||gloveSection|A GameObject with four children: Three cylinders representing dX dY dZ, and a sphere representing the point itself.|
+||handBase|The GameObject that will contain the finger sections (phalange models). |
+||phalangeSection|A GameObject with two children, One Cylinder representing the Phalange Lengths, and a sphere representing the joint.|
+||handPalmModel|A simple model representing the hand palm, to help make the model less abstract.|
+||previewGroup|A group of models that represent a preview of the hand, which will be deleted upon the glove connecting.|
 
 ## Methods
 ||Name|Description|
 |---|---|---|
-||StartTracking(GameObject)|Attach the Wireframe model, in its current position, to another GameObject.|
-||SetupComplete()|Check whether or not this glove has completed its setup.|
-||RescaleHand(float[][][])|Rescale the hand lengths after the last Calibration step, using the raw GloveData from the DLL.|
-||RescaleHand(float[][])|Resize the hand using new fingerLengths, as retrieved from a FingerCalibrationFinished event.|
-||UpdateGlove(SenseGlove_Data)|Update all glove positions based on the latest data taken from the trackedGlove, but only if the gloveGroup is active in the heirarchy.|
-||UpdateHand(SenseGlove_Data)|Update all hand positions based on the latest data taken from the trackedGlove, but only if the handGroup is active in the heirarchy.|
-||UpdateWrist(SenseGlove_Data)|pdate the Wrist with the latest data from the trackedGlove. Includes conversion from Right- handed coordinate system to the Unity left handed coordinate system.|
-||CalibrateWrist()|Align the wrist with the orientation of the foreArm.|
-||GetTrackingOffset()|Access the offset between the trackedObject and this wireframe.|
-||GetTrackingRotation()|Access the difference in rotation between the trackedobject and this wireframe.|
-||SetAnchor(Vector3, Quaternion)|Set the anchor position and -rotation of the Wireframe relative to the trackedObject.|
-||SetGlove(bool)|Enable / Disable the rendering of the Glove. |
-||SetHand(bool)|Enable / Disable the rendering of the Hand Model.|
+||SetGlove(bool)|Enable / Disable the drawing of the Glove.|
+||SetHand(bool)| Enable / Disable the drawing of the Hand Model.|
+||UpdateHand(GloveData)|(Manually) Update the glove- and hand models|
+||ResizeHand(float[][])|Resizes the (white) cylinders that connect to the hand.|
