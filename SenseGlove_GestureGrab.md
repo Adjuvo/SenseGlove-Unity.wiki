@@ -3,17 +3,9 @@ A more traditional grab script that uses gestures to begin or end interactions w
 ## Properties
 ||Name|Description|
 |---|---|---|
-||senseGlove|The Sense Glove connected to this physics-based grabscript, used for gesture recognition, etc.|
-||handModel|An optional SenseGlove_Handmodel connected to this Grabscript.|
-||grabReference|When an object is picked up, this GameObject (Typically the wrist) is used as a reference for its movement.|
-||pickupMethod|The way that the object(s) will be picked up by this GrabScript.|
+||||
 
 ## Methods
 ||Name|Description|
 |---|---|---|
-||GetVelocity()|Retrieve the (x,y,z) velocity of this grabscript's grabReference.|
-||Setup()|Run setup on this grabscript; creating and/or resizing the proper colliders etc.|
-||ManualRelease([float])|Force this grabscript to release the object(s) is it currently holding, if any. Optionally specify the time before it can pick up objects again.|
-||CanInteract()|Check if the settings on this GrabScript allow it to actually interact with other objects (check if all grab options are disabled.)|
-||CanPickUp()|Returns an array of GameObjects that this SenseGlove_grabscripts can pick up. Can be used for internal logic or to highlight interactables.|
-||GetPalm()|Deprecated: Retrieve the palm collider of a physics based grabscript.|
+||||
