@@ -15,8 +15,9 @@ A superclass that contains all shared methods and properties for grabscripts usi
 ## Methods
 ||Name|Description|
 |---|---|---|
-||GetVelocity()|Retrieve the (x,y,z) velocity of this grabscript's grabReference.|
-||GetAngularVelocity()|Retrieve the (x,y,z) angular velocity of this grabscript's grabReference.|
+|Vector3|GetVelocity()|Retrieve the (x,y,z) velocity of this grabscript's grabReference.|
+|Vector3|GetAngularVelocity()|Retrieve the (x,y,z) angular velocity of this grabscript's grabReference.|
+|bool|IsStable()|Check if the grabscript's reference's tracking is stable.|
 |a|Setup()|Run setup on this grabscript; creating and/or resizing the proper colliders etc.|
 |a|ManualRelease([float])|Force this grabscript to release the object(s) is it currently holding, if any. Optionally specify the time before it can pick up objects again.|
 |a|CanInteract()|Check if the settings on this GrabScript allow it to actually interact with other objects (check if all grab options are disabled.)|
