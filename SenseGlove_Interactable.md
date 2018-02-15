@@ -3,9 +3,9 @@ Represents an object that a SenseGlove Grabscript can interact with.
 ## Properties
 ||Name|Description|
 |---|---|---|
-||isInteractable|Indicates if this object can be interacted with at this moment.|
-||fingerThumb|This object can be picked up between a thumb and finger collider.|
-||fingerPalm|This object can be picked up between the palm collider and a finger (including the thumb).|
+|bool|isInteractable|Indicates if this object can be interacted with at this moment.|
+|bool|fingerThumb|This object can be picked up between a thumb and finger collider.|
+|bool|fingerPalm|This object can be picked up between the palm collider and a finger (including the thumb).|
 
 ## Methods
 ||Name|Description|
