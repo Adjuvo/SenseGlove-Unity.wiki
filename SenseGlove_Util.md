@@ -14,3 +14,5 @@ Contains utility methods to convert between Unity's left handed coordinate syste
 |s|ToQuaternion()|Convert a unity Quaternion into a float[4] used in the DLL.|
 |s|ToUnityEuler(float[])|Convert a set of euler angles from the DLL into the Unity notation.|
 |s|ToEuler(Vector3)|Convert a unity eulerAngles notation into one used by the DLL.|
+|s|NormalizeAngle(float)|Normalize an angle (in degrees) such that it is within the -180...180 range. |
+|s|CalculateAngularVelocity(Quaternion, Quaternion)|Calculate the angular velocity of a GameObject, using its current rotation and that of the previous frame.|
