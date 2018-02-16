@@ -20,6 +20,8 @@ The simplest way to assign figner joints, which is done by adding the [SenseGlov
 
 Via the inspector, one should assign the Transforms for each finger via the `thumbJoints`, `indexFingerJoints`, `middleFingerJoints`, `ringFingerJoints`, and `pinkyJoints` variables. These public `List<Transfrom>` variables will have an initial size of 0, which should be set to 3 before assignment. 
 
+
+
 ## Via code
 Slightly more complex, but also allows for more freedom. This step requires one to create a new script; one that extends the [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel) class. 
 
