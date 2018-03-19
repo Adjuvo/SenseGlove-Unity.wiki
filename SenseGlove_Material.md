@@ -1,10 +1,10 @@
-Contains material properties that are assigned to a GameObject. Any gameObject that has a SenseGlove_Material attached should trigger the [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback) colliders.
+Contains material properties that are assigned to a GameObject. Any gameObject that has a SenseGlove_Material attached will trigger the [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback) colliders.
 
 ## Properties
 ||Name|Description|
 |---|---|---|
 |**Material Properties**|||
-|int|maxForce|The brake force [0...255] when the feedback collider is `maxForceDist` through the object.|
+|int|maxForce|The brake force [0...100 %] when the feedback collider is `maxForceDist` inside the object.|
 |float|maxForceDist|The distance [m] where the `maxForce` is reached.|
 |bool|hapticFeedback|Set to true to trigger a haptic pulse when the object is touched.|
 |**Break Properties**|||
