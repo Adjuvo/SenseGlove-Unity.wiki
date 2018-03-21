@@ -33,13 +33,6 @@ Contains material properties to calculate force feedback levels.
 
 Allows for Mesh Deformation of a GameObject based on a SenseGlove_Handmodel's feedback colliders.
 
-### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
-
-Used to disable / swap objects with a breakable SenseGlove_Material, and optionally play sound or particles.
-
-### [SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)
-
-Extends the SenseGlove_Breakable with the option to spawn 'shards' and with contents that become interactive when their container breaks.
 
 
 ## Hand Model Scripts
@@ -97,6 +90,13 @@ Abstract class that allows a Sense Glove to rotate an object around a specified 
 
 An objects that hinges around a specified axis, with optional grab handles.
 
+### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
+
+Used to disable / swap objects with a breakable SenseGlove_Material, and optionally play sound or particles.
+
+### [SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)
+
+Extends the SenseGlove_Breakable with the option to spawn 'shards' and with contents that become interactive when their container breaks.
 
 
 ## Control Scripts
