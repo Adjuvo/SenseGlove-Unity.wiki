@@ -1,4 +1,6 @@
-Attach this object to the Sense Glove to allow it to teleport around a room.
+Attach this object to the Sense Glove to allow it to teleport around a room. As indicated in the image below; pointing with one's index finger activates the pointer. While the pointer is active and a valid position is determined, the user can then flex their thumb to teleport to the indicated location.
+
+![Teleport Instructions](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/TeleportInstructions.png?raw=true)
 
 
 ## Properties
