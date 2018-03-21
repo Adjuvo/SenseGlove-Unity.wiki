@@ -8,12 +8,12 @@ If you have another SenseGlove_Interactable that represents the broken object as
 ## Properties
 ||Name | Description |
 |---| --- | --- |
-||wholeObject|The breakable GameObject, which will be disabled upon the material breaking|
-||brokenObject|The GameObject in its broken state, to be activated upon the wholeObject breaking|
-||breakParticles|Optional Particle System that plays when the object breaks.|
-||breakSound|Optional AudioSource to play when the material breaks.|
-||resets|Whether or not this object resets back to its 'whole' form after a specified time.|
-||resetTime|The time, in seconds, after which the object resets if the *resets* property is set to true|
+|GameObject|wholeObject|The breakable GameObject, which will be disabled upon the material breaking|
+|GameObject|brokenObject|The GameObject in its broken state, to be activated upon the wholeObject breaking|
+|ParticleSystem|breakParticles|Optional Particle System that plays when the object breaks.|
+|AudioSource|breakSound|Optional AudioSource to play when the material breaks.|
+|bool|resets|Whether or not this object resets back to its 'whole' form after a specified time.|
+|float|resetTime|The time, in seconds, after which the object resets if the *resets* property is set to true|
 
 ## Methods
 ||Name | Description |
