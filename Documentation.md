@@ -45,6 +45,10 @@ Attached to the grab-script Colliders, remembers the last SenseGlove_Interactabl
 
 A script that controls a hand-model prefab, which shows you the results of the kinematic equations.
 
+### [SenseGlove_Profile](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Profile)
+
+Manages user hand profiles in between sessions.
+
 
 ## Feedback Scripts
 *Contains scripts that send haptic or force feedback to the Sense Glove based on its HandModel*
@@ -57,10 +61,17 @@ Calculates force feedback levels of a hand model based on the chosen ForceFeedba
 
 Contains material properties to calculate force feedback levels.
 
+###  [SenseGlove_MeshDeform](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_MeshDeform)
+
+Allows for Mesh Deformation of a GameObject based on a SenseGlove_Handmodel's feedback colliders.
+
 ### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
 
 Used to disable / swap objects with a breakable SenseGlove_Material, and optionally play sound or particles.
 
+### [SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)
+
+Extends the SenseGlove_Breakable with the option to spawn 'shards' and with contents that become interactive when their container breaks.
 
 ## Interaction Scripts
 *Used to create different interactions with the Sense Glove*
@@ -94,6 +105,14 @@ An objects that hinges around a specified axis, with optional grab handles.
 
 A 'zone' to detect SenseGloves. Can be used to implement simple buttons.
 
+#### [SenseGlove_Trigger](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Trigger)
+
+An extension of the SenseGlove_Detector, that plays sounds / particles and shows a GameObject when detecting a glove.
+
+### [SenseGlove_FingerDetector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_FingerDetector)
+
+Detects specific finger colliders of the SenseGlove_HandModel. Can be used for rudimentary Gesture Recognition.
+
 ### [SenseGlove_DropZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DropZone)
 
 An area to drop (and optionally snap) SenseGlove_Grabables.
@@ -105,6 +124,10 @@ A 'zone' to detect SenseGlove grab events. Can be used to extend interactables w
 ### [SenseGlove_Lever](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Lever)
 
 Can be used to activate a control more gradually than a button.
+
+### [SenseGlove_Teleport](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Teleport)
+
+Uses rudimentary gersture recognition to allow users to teleport around a (VR) scene.
 
 
 ## Utility Scripts
