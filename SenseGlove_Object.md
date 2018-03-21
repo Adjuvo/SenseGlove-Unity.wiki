@@ -13,7 +13,7 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 |bool|connectOnStartUp|Determines if this SenseGlove_Object will attempt to connect during Unity's `Start()` function, or wait until the `RetryConnection()` method is called.|
 |ConnectionMethod|connectionMethod|The logic used to connect to this SenseGlove. Its default value is FindNextGlove, which will have the SenseGlove_Object connect to the first unconnected glove, if any are available. It can be set to connect to only left- or right hands.|
 |string|address|The address of this glove (as found in the Device Manager) to which this SenseGlove is connected. If the connectionMethod is set to Hard-Coded, the object attempts to connect to this address.|
-|bool|isRight| Determines if the glove connected to this SenseGlove_Object is a left or right hand. It is always set to the correct value during each Update().|
+|bool|rightHand| Determines if the glove connected to this SenseGlove_Object is a left or right hand. It is always set to the correct value during each Update().|
 |**Hand Model Settings**|||
 |UpdateLevel|updateTo|Determines up to which level the Kinematic Model is updated, ranging from glove angles to hand positions.|
 |bool|updateWrist|Determines whether or not the wrist is updated.|
@@ -57,9 +57,12 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 ||AutoCalibrateFingers([bool, int float, int])|Collects a number of snapshots, then select the most likely ones and perform a calibration step. Specificy the minimum and maximum snapshots and the maximum time they are collected for, after which the Calibration starts.|
 |**Feedback Methods**|||
 |bool|HasFunction(GloveFunctions)|Check if this Sense Glove has the chosen functionality (Brakes, Buzz Motors)|
-|bool|SimpleBrakeCmd(int[]), SimpleBrakeCmd(int, int, int, int, int)|Send the chosen brake levels for each finger to the Sense Glove, from Thumb to Pinky. The levels are mapped to 0 (no brakes) to 255 (max brake force). Returns true if the command has been succesfully sent.|
-|bool|SimpleBuzzCmd(bool[], float, BuzzMotorPattern, float)|Send the same command to the fingers chosen by the bool[]. Optionally specify its magnitude [0...1], pattern, and duration [s].|
-|bool|BuzzCmd(bool[], float[], float[], BuzzMotorPattern[])|Same as SimpleBuzzCmd(), but allows one to send different commands to each finger.|
+|bool|SendBrakeCmd(int[]), SendBrakeCmd(int, int, int, int, int)|Tell the Sense Glove to set its brakes at the desired magnitude [0..100]% for each finger until it recieves a new command. Returns true if the command has been succesfully sent.|
+||StopBrakes()|Release all brakes of the SenseGlove.|
+|bool|SendBuzzCmd(int[]), SendBuzzCmd(int, int, int, int, int)|Send a simple constant buzzMotor command that will vibrate for the default amount of time (400ms). Returns true if the command has been succesfully sent.|
+|bool|SendBuzzCmd(bool[], (int, int, BuzzMotorPattern))|Send one (advanced) buzzmotor command to specific fingers. Returns true if the command has been succesfully sent.|
+|bool|SendBuzzCmd(bool[], (int[], int[], BuzzMotorPattern[])|Send (advanced) buzzmotor commands to specific fingers. Returns true if the command has been succesfully sent.|
+||StopBuzzMotors()|Stop all Buzz Motors from vibrating.|
 
 ## Events
 || Name | Description |
