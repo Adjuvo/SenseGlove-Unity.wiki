@@ -27,8 +27,8 @@ Contains material properties that are assigned to a GameObject. Any gameObject t
 |bool|Unbreak()|Unbreak the material, allowing it to give feedback and raise the break event again.|
 ||CalculateForce(float)|Calculate the Force Feedback Level based on how far inside the collider we are. Used when the ForceFeedbackType is set to MaterialBased.|
 ||CalculateHaptics()|Calculate the haptic pulse based on material properties.|
-|s|CalculateResponseForce(float, int, float)|The actual method to calculate response force, used by both default and custom materials.|
 ||LoadMaterialProps(VirtualMaterial)|Load the hard-coded properties of the chosen material|
+|s|CalculateResponseForce(float, int, float)|The actual method to calculate response force, used by both default and custom materials.|
 
 ## Events
 ||Name|Description|
