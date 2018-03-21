@@ -5,7 +5,7 @@ Contains material properties that are assigned to a GameObject. Any gameObject t
 |---|---|---|
 |VirtualMaterial|material|The material-type of the SenseGlove_Material. Determines which options are shown in the inspector.|
 |**Database Properties**||When loading material from external .txt|
-|string|materialDataBase|Path to the material database, relative to the project- or _Data folder. Default value is "SenseGlove/Data/MaterialsLibrary.txt"|
+|string|materialDataBase|Path to the material library file, relative to the project- or _Data folder. Leave it empty to use the default library file: "SenseGlove/Data/MaterialsLibrary.txt"|
 |string|materialName|The name of the material to retrieve from the Material Database (case-insensitive)|
 |**Material Properties**|||
 |int|maxForce|The brake force [0...100 %] when the feedback collider is `maxForceDist` inside the object.|
