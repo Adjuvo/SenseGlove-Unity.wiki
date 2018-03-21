@@ -5,7 +5,7 @@ The SenseGlove_Feedback collider is automatically assigned a kinematic Rigidbody
 ## Properties
 |Type|Name|Decription|
 |---|---|---|
-|SphereCOllider|touch|The SphereCollider that this feedback script uses to determine collision. Is set to isTrigger every Update.|
+|SphereCollider|touch|The SphereCollider that this feedback script uses to determine collision. Is set to isTrigger every Update.|
 |GameObject|touchedObject|The object that this feedback script is currently touching. Useful for objects with multiple (overlapping) colliders.|
 |SenseGlove_HandModel|handModel|The SenseGlove_HandModel script to which this feedback collider, used for Glove Detection.|
 |float|dist|How far this feedback collider has entered into a touched object's collider.|
