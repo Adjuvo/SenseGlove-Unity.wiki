@@ -1,7 +1,12 @@
-Manages Calibration Profiles of different users fro a single SenseGlove_Object.
+Manages Calibration Profiles of different users for a single SenseGlove_Object.
 This script must be attached to a GameObject with a SenseGlove_Object attached, and only one of these scripts can be added to the same GameObject.
 
+## Properties
 |Type|Name|Description|
 |---|---|---|
-||||
+|string|userName|The name of the profile that is assigned to this glove on startup. Change it during Awake() to apply a different profile.|
 
+## Methods
+|Type|Name|Description|
+|---|---|---|
+||SetProfile(string)|If this user exists within the database, apply their hand profile to this SenseGlove_Object.|
