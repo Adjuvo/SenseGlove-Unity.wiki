@@ -4,7 +4,7 @@ This script must be attached to a GameObject with a SenseGlove_Object attached, 
 ## Properties
 |Type|Name|Description|
 |---|---|---|
-|string|userName|The name of the profile that is assigned to this glove on startup. Change it during Awake() to apply a different profile.|
+|string|userName|The name of the profile that is assigned to this glove during Unity's Start() method. Change it during Awake() to apply a different profile.|
 
 ## Methods
 |Type|Name|Description|
