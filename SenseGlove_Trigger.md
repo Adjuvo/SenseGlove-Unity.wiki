@@ -2,7 +2,7 @@ A Detector that, when activated, can trigger a series of in-game effects as well
 When left unassigned, the effects will not play.
 
 ## Properties
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |DetectionType|detectionMethod|The method for detection: General Colliders or Specific fingers.|
 |int|activationThreshold|How many SenseGlove_Feedback colliders can enter the Detector before the GloveDetected event is raised.|
@@ -25,7 +25,7 @@ When left unassigned, the effects will not play.
 |bool|loop|If set to true, the haptic feedback is continuous while the glove is inside the trigger.|
 
 ## Methods
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 ||SetHighLight(bool)|Activate/Deactivate the highlight of this Detector.|
 |bool|ContainsSenseGlove()|Check if this Detector contains one or more SenseGloves|
@@ -35,7 +35,7 @@ When left unassigned, the effects will not play.
 ||SetEffectObject|Enable/disable the "effectToShow" Gameobject.|
 
 ## Events
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 ||GloveDetected|Fires when the activationThreshold and activationTime have been reached.|
 ||GloveRemoved|Fires when a SenseGlove_HandModel has been completely removed from the area.|
