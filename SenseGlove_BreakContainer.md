@@ -1,11 +1,15 @@
-A SenseGlove_Breakable that contains objects and optionally spawns shards of itself upon breaking.It extends the SenseGlove_Breakable script.
+A SenseGlove_Breakable that contains objects and optionally spawns shards of itself upon breaking.
 
 ## Setup
 Create a new empty GameObject anywhere in your scene and attach a SenseGlove_Breakable script to it. 
 Create a new SenseGlove_Interactable object, attach a SenseGlove_Material to it (with its `breakable` property set to true). Assign this interactable to the SenseGlove_Breakable script's `wholeObject` property via the inspector.
-If you have another SenseGlove_Interactable that represents the broken object as well, assing this one this script's `brokenObject` property.''
+If you have another SenseGlove_Interactable that represents the broken object as well, assing this one this script's `brokenObject` property.
 
+### Contents
+Add another (empty) gameObject as a child to the wholeObject (for ease, call it ContentsContainer). Add the desired contents as children to this GameObject. These children will stay within the container and will be set to interactable once the material breaks.
 
+### Shards
+Add another (empty) gameObject as a child to the brokenObject (for ease, call it ShardsContainer). Add the desired shards as children to this GameObject. These children will be set to active when the material breaks.
 
 ## Properties
 ||Name | Description |
