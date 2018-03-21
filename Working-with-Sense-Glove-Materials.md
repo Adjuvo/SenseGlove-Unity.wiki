@@ -1,0 +1,1 @@
+How to work with the [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material) Class.
