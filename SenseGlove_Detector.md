@@ -1,7 +1,7 @@
 A 'zone' which can detect SenseGlove_Handmodel scripts based on their feedback colliders. Can be used to create simple UI or Interactable elements.
 
 ## Properties
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |DetectionType|detectionMethod|The method for detection: General Colliders or Specific fingers.|
 |int|activationThreshold|How many SenseGlove_Feedback colliders can enter the Detector before the GloveDetected event is raised.|
@@ -15,14 +15,14 @@ A 'zone' which can detect SenseGlove_Handmodel scripts based on their feedback c
 |GameObject|highlight|A GameObject representing a highlight for this Detector. Can be enabled/disabled via this script.|
 
 ## Methods
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 ||SetHighLight(bool)|Activate/Deactivate the highlight of this Detector.|
 |bool|ContainsSenseGlove()|Check if this Detector contains one or more SenseGloves|
 |SenseGlove_HandModel[]|GlovesInside()|Returns a list of all SenseGlove_HandModel scripts that are detected by this SenseGlove_Detector.|
 
 ## Events
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 ||GloveDetected|Fires when the activationThreshold and activationTime have been reached.|
 ||GloveRemoved|Fires when a SenseGlove_HandModel has been completely removed from the area.|
