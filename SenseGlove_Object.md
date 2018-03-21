@@ -64,6 +64,8 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 |bool|SendBuzzCmd(bool[], (int[], int[], BuzzMotorPattern[])|Send (advanced) buzzmotor commands to specific fingers. Returns true if the command has been succesfully sent.|
 ||StopBuzzMotors()|Stop all Buzz Motors from vibrating.|
 
+Check out [this guide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Sending-feedback-to-the-Sense-Glove) on how to send feedback commands.
+
 ## Events
 || Name | Description |
 |---| --- | --- |
