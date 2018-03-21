@@ -1,4 +1,5 @@
-A Detector that, when activated, triggers a series of in-game effects, as well as haptic feedback.
+A Detector that, when activated, can trigger a series of in-game effects as well as haptic feedback.
+When left unassigned, the effects will not play.
 
 ## Properties
 ||Name|Description|
@@ -13,13 +14,15 @@ A Detector that, when activated, triggers a series of in-game effects, as well a
 |bool|detectRing|Whether or not this detector is activated by a ring finger when detecting specific fingers only.|
 |bool|detectPinky|Whether or not this detector is activated by a pinky when detecting specific fingers only.|
 |GameObject|highlight|A GameObject representing a highlight for this Detector. Can be enabled/disabled via this script.|
-|ParticleSystem|||
-|AudioSource|audioToPlay||
 ||||
-||||
-||||
-||||
-
+|ParticleSystem|particlesToPlay|Particle effects that are shown when the glove is detected|
+|AudioSource|audioToPlay|Audio to play if the glove is detected|
+|GameObject|EffectToShow|(group of) game objects to show when the glove is detected. Otherwise, they remain inactive.|
+|bool|hapticFeedback|(Optional) tells the glove to give haptic feedback|
+|int|hapticForce|The magnitude of the haptic Feedback|
+|int|hapticDuration|The duration of a haptic feedback pulse.|
+|bool[]|whichFingers|Which fingers to apply the Haptic feedback to|
+|bool|loop|If set to true, the haptic feedback is continuous while the glove is inside the trigger.|
 
 ## Methods
 ||Name|Description|
@@ -27,6 +30,9 @@ A Detector that, when activated, triggers a series of in-game effects, as well a
 ||SetHighLight(bool)|Activate/Deactivate the highlight of this Detector.|
 |bool|ContainsSenseGlove()|Check if this Detector contains one or more SenseGloves|
 |SenseGlove_HandModel[]|GlovesInside()|Returns a list of all SenseGlove_HandModel scripts that are detected by this SenseGlove_Detector.|
+|bool|inUse|Check if the trigger is in use by one or more sense gloves.|
+||SetParticles(bool)|Start / Stop the particleffect.|
+||SetEffectObject|Enable/disable the "effectToShow" Gameobject.|
 
 ## Events
 ||Name|Description|
