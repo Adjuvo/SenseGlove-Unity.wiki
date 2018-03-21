@@ -18,6 +18,30 @@ A 'snapshot' that contains all fully implemented data that one can recieve from 
 A SenseGlove_HandModel that allows one to assign its 'joints' via the inspector.
 
 
+## Feedback Scripts
+*Contains scripts that send haptic, force or visual feedback to the Sense Glove based on its HandModel*
+
+### [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
+
+Calculates force feedback levels of a hand model based on the chosen ForceFeedbackMethod.
+
+### [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material)
+
+Contains material properties to calculate force feedback levels.
+
+###  [SenseGlove_MeshDeform](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_MeshDeform)
+
+Allows for Mesh Deformation of a GameObject based on a SenseGlove_Handmodel's feedback colliders.
+
+### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
+
+Used to disable / swap objects with a breakable SenseGlove_Material, and optionally play sound or particles.
+
+### [SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)
+
+Extends the SenseGlove_Breakable with the option to spawn 'shards' and with contents that become interactive when their container breaks.
+
+
 ## Hand Model Scripts
 *Contains logic and for a Sense Glove hand model and its grabscripts*
 
@@ -49,29 +73,6 @@ A script that controls a hand-model prefab, which shows you the results of the k
 
 Manages user hand profiles in between sessions.
 
-
-## Feedback Scripts
-*Contains scripts that send haptic or force feedback to the Sense Glove based on its HandModel*
-
-### [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
-
-Calculates force feedback levels of a hand model based on the chosen ForceFeedbackMethod.
-
-### [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material)
-
-Contains material properties to calculate force feedback levels.
-
-###  [SenseGlove_MeshDeform](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_MeshDeform)
-
-Allows for Mesh Deformation of a GameObject based on a SenseGlove_Handmodel's feedback colliders.
-
-### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
-
-Used to disable / swap objects with a breakable SenseGlove_Material, and optionally play sound or particles.
-
-### [SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)
-
-Extends the SenseGlove_Breakable with the option to spawn 'shards' and with contents that become interactive when their container breaks.
 
 ## Interaction Scripts
 *Used to create different interactions with the Sense Glove*
@@ -127,7 +128,7 @@ Can be used to activate a control more gradually than a button.
 
 ### [SenseGlove_Teleport](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Teleport)
 
-Uses rudimentary gersture recognition to allow users to teleport around a (VR) scene.
+Uses rudimentary gesture recognition to allow users to teleport around a (VR) scene.
 
 
 ## Utility Scripts
