@@ -1,3 +1,32 @@
+## [v0.18] - 2018-03-19
+Debugging and VR components
+
+### Added
+-	SenseGlove_Deform Script, takes over mesh deformation, which was originally part of the SenseGlove_Material Class. Allows the SenseGlove_Feedback Colliders
+	to deform objects even if they do not have a material attached, and saves processing power on materials that do not deform.
+-	SenseGlove_FingerDetector script, that can tell which fingers of a SenseGlove_Handmodel are within its collider(s). Can be used for rudimentary gesture recognition.
+-	SenseGlove_Teleport, that uses a _FingerDetector script to activate a pointer and teleport the player around the (VR Play) area.
+-	SenseGlove_Trigger, A SenseGlove_Detector that can activate a number of effects (Play sound, particles, show gameObject(s)) when it detects a Sense Glove.
+-	SenseGlove_Profile, An optional script to attach to a SenseGlove_Object, so that the user's calibration data is stored in between sessions.
+-	Example scenes for the new SenseGlove_Material, SenseGlove_Breakable scripts and the SenseGlove_Profiles.
+
+
+### Changed
+-	Code Cleanup for most of the SDK classes.
+-	Examples are now sorted by a number (00_ to 05_), From simple inspection to more advanced mechanics.
+-	SenseGlove_Material script now expands its options in the Inspector depending on which material type and breakable options are selected.
+-	SenseGlove_Material now allows one to load material properties from a hard-coded script or from an external .txt file.
+-	Force Feedback Levels of a SenseGlove_Material now run from 0...100(%) instead of 0...255 (pwm value).
+-	SenseGlove_Material's Haptic Feedback has been extended to incorporate the magnitude of the buzz motors and the duration of the haptic pulse.
+-	Custom Editors for the SenseGlove_Material, Senseglove_Detector and SenseGlove_Trigger classes, which are guarded to prevent build errors.
+
+-	SenseGlove_Detector now has the option to ignore certain fingers, allowing one to create a specific detector for each finger (such as a trigger).
+-	A new Debug level (lvl 9) for the SenseGlove_Debugger that shows the commands that are processed by the Buzz Motors, and several commands that are received from the MC.
+
+### Fixed
+-	A Rare bug where the SenseGlove could receive its constants before the GloveData has finsihed initialization, resulting in a nullptr error.
+
+
 ## [v0.17] - 2018-02-14
 
 ### Added
