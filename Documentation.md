@@ -88,7 +88,11 @@ Abstract class that allows a Sense Glove to rotate an object around a specified 
 
 ### [SenseGlove_Door](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Door)
 
-An objects that hinges around a specified axis, with optional grab handles.
+An object that hinges around a specified axis, with optional grab handles.
+
+### [SenseGlove_Dial](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Dial)
+
+An objects that turns around a specific axis, used for UI or contol panel elements.
 
 ### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
 
