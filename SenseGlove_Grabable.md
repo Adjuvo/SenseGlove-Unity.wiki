@@ -7,6 +7,7 @@ Extends the [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity
 |bool|fingerThumb|This object can be picked up between a thumb and finger collider.|
 |bool|fingerPalm|This object can be picked up between the palm collider and a finger (including the thumb).|
 |PickUpType|pickupType|The way that the object(s) will be picked up by this GrabScript. Choose between "Parent", "FixedJoint" or "Follow".|
+|AttachType|attachMethod|The way in which the grabable is placed in the virtual hand. Can be set to snap to a specific location.|
 |bool|canTransfer|Determines if this object can be picked up by another SenseGlove_Grabscript while already being held.|
 |Transform|pickupReference|(Optional) The actual transform that will be picked up by the SenseGlove_Grabscript assigned to this interactable. If none is assigned, it defaults to the Transform of this object.|
 |Rigidbody|physicsBody|The Rigidbody used by this object's pickupReference. If no physicsBody is assigned, the script will automatically try to assign the Rigidbody connected to its GameObject.|
