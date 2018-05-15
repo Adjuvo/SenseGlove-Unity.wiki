@@ -28,5 +28,5 @@ An Interactable object that rotates along a specified local axis.
 ## Events
 ||Name|Description|
 |---|---|---|
-||DoorClosed||
-||DoorOpened||
+||DoorClosed|Not yet implemented.|
+||DoorOpened|Not yet implemented.|
