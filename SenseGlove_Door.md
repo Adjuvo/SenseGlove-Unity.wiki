@@ -1,29 +1,32 @@
-An Interactable object that only moves along a specified axis
+An Interactable object that rotates along a specified local axis.
 
 ## Properties
 ||Name|Description|
 |---|---|---|
 ||isInteractable|Indicates if this object can be interacted with at this moment.|
-||moveDirection|The axis along which this drawer moves. It is determined by the absolute rotation of the GameObject that has this script attached to is.|
-||handles|The (optional) connected SenseGlove_Grabzones that make the handles of this drawer.|
-||minDrawerDist|The minimum distance, in m, that the drawer cam move from its original position in the positive direction of its chosen axis.|
-||maxDrawerDist|The maximum distance, in m, that the drawer cam move from its original position in the positive direction of its chosen axis.|
+|Transform|hingePoint|The point around which the hinge moves.|
+|MovementAxis|hingeAxis|The axis of the hingepoint around which the hinge moves.|
+|HingeJoint|hingeJoint|The (optional) physics-based hingejoint that controls the hinge's movement when not interacting.|
+|bool|autoSetup|Set to true if you want the Sense Glove to be automatically set up. False to stop the SenseGlove from messign with your script(s).|
+|float|minAngle|The minimum hinge angle, in degrees|
+|float|maxAngle|The maximum hinge angle, in degrees|
+|List<SenseGlove_GrabZone>|handles|The handles connected to this Interactable.|
 
 ## Methods
 ||Name|Description|
 |---|---|---|
 ||BeginInteraction(SenseGlove_PhysGrab)|Start the interaction with a specified grabscript.|
-||FollowInteraction()|Move along the moveDirection to the SenseGlove_Grabscript that holds the drawer.|
+||FollowInteraction()|Rotate along the hinge.|
 ||EndInteraction(SenseGlove_PhysGrab)|Release the drawer.|
-||ResetObject()|Reset this drawer to its original position|
-||SetMoveAxis(DrawerAxis)||
-||IsClosed()|Check if the drawer is opened.|
-||IsOpen()|Check if the drawer is closed.|
-||ForceClosed()|Force the drawer to its closed position.|
-||ForceOpen()|Force the drawer to its open position.|
+||SetInteractable(bool)|Set this drawer and its handles to active / inactive.|
+||SetupHinge()|Setup the hinge with the chosen options and verify them.|
+||StopPhysicsBody|Stop the hinge body's movement before setting the angle(s).|
+||SetAngle(float)|Set the hinge angle to the desired value (in degrees), using its localRotation.|
+|float|GetHingeAngle()|Retrieve the local rotation angle of the hingePoint|
+|float|GetHingeAngle(Vector3)|Retrieve the angle that the hinge should face to reach the chosen (absolute) position.|
 
 ## Events
 ||Name|Description|
 |---|---|---|
-||DrawerOpened|Fires when the drawer reaches its maximum move distance.|
-||DrawerClosed|Fires when the drawer reaches its minimum move distance.|
+||DoorClosed||
+||DoorOpened||
