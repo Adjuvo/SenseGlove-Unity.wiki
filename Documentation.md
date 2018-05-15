@@ -82,7 +82,7 @@ An object that can be picked up and thrown by a SenseGlove_GrabScript.
 
 A grabable object that can only move along a specified axis.
 
-### [SenseGlove_Hinge](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Drawer)
+### [SenseGlove_Hinge](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hinge)
 
 Abstract class that allows a Sense Glove to rotate an object around a specified axis.
 
