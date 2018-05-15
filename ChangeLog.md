@@ -1,6 +1,5 @@
 ## [v0.19] - 2018-05-15
-Debugging and VR components
-
+Bug and interactables fixes
 ### Added
 -	SenseGlove_Dial; a new script that allows one to manipulate a rotating dial button, with appropriate parameters.  
 
