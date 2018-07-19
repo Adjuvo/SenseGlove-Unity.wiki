@@ -21,9 +21,6 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 |SolveType|solver|The way in which the joint angles of the hand are calculated.|
 |bool|limitFingers|Determines whether the fingers are constrained within natural limits.|
 |bool|limitWrist|Determine whether or not the relative wrist orientation is constained to natural limits.|
-|**Calibration Settings**|||
-|CalibrationType|calibrationMethod|Choose between automatic, semi-automatic or manual calibration methods.|
-|bool|async|Whether or not to offload the (intenive) calibration calculations to a worker thread.|
 
 ## Methods
 ||Name | Description |
@@ -45,7 +42,7 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 ||SetStartJointPositions(float[][]) SetStartJointPositions(Vector3[])|Set the start positions of the CMC joint of the thumb and the MCP joints of the fingers. In mm, relative to the glove origin.|
 |Vector3[]|GetThimbleComp()|Retrieve the compensation between the tip of the glove and the fingertip, in mm.|
 ||SetThimbleComp(Vector3[])|Set the compensation between the tip of the glove and the fingertip, in mm.|
-||CalculateJointPositions([float[][] newLengths])|**[Experimental]** Calculate the Joint positions based on a known set of finger lengths, assuming the fingers are stretched. One can optionally include a new set of finger lengths, in mm.|
+finger lengths, assuming the fingers are stretched. One can optionally include a new set of finger lengths, in mm.|
 ||CalibrateWrist() CalibrateWrist(Quaternion)|Calibrate the wrist so that its X-axis is aligned with the X-axis of this object's ForeArm, or the X-axis of the input Quaternion.|
 |**Automated Calibration Methods**|||
 |bool|IsCalibrating()|Returns true if the glove's calibration has started.|
