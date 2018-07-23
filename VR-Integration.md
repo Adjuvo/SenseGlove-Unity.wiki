@@ -5,7 +5,7 @@ The Sense Glove SDK does not rely on any 3rd party plugins, and is designed to w
 ## Setting Up
 
 ### Set up your VR scene
-Set up your VR project as per the instructions of your system, preferably in an empty scene. For example, you could use an HTC Vive HMD, the plugin of which can be found [here](https://www.assetstore.unity3d.com/en/#!/content/32647). 
+Set up your VR project as per the instructions of your system. For example, you could use an HTC Vive HMD, the plugin of which can be found [here](https://www.assetstore.unity3d.com/en/#!/content/32647). 
 
 Test your VR system, and ensure it is set up correctly before proceeding with the next step, especially when working with the [HTC Vive Trackers](https://www.vive.com/eu/vive-tracker-for-developer/) 
 
@@ -23,4 +23,9 @@ If only the finger movement is required for your application, you should set the
 
 ## Troubleshooting
 
-- 
+### The VHM is not visible inside the scene
+- Ensure that the parent of the VHM is active within the scene. HTC Vive Trackers, for example, do not show up in the scene unless they are turned on and within the play area.
+
+### The Prefab is visible, but both the hand and wrist remain in a static position
+- Ensure that the Sense Glove is connected to the system, and that you are trying to connect to the correct VHM: Connecting a right-handed Sense Glove to a right handed VHM.
+- As a last effort, you can check the SenseGlove_Object script(s) in your scene; ensuring that its ConnectionMethod is set to the correct version of `FindNextGlove`, `FindNextRightHand` or `FindNextLeftHand` 
