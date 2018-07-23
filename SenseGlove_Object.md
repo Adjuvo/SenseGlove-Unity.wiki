@@ -30,28 +30,25 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 ||RetryConnection()|Disconnect and retry the connecting to the SenseGlove, such as when a different glove is connected or when the (manual) connection is lost.|
 |bool|GloveReady()|Check if this glove's setup is completed. a.k.a. The glove is loaded.|
 |bool|SetupFinished()|**[Deprecated]** Check if this glove's setup is completed. a.k.a. The glove is loaded.|
+|bool|IsConnected()|Check if the glove is (still) connected.|
 |**Data Methods**|||
 |GloveData|GetGloveData()|**[Deprecated]** Retrieve the unconverted (raw) GloveData of this SenseGlove|
 |SenseGlove_Data|GloveData()|Retrieve the GloveData of this SenseGlove, which has been converted to Unity Variables.|
 |SenseGlove|GetSenseGlove()|Retrieve the internal SenseGlove Object, for advanced users.|
 |**Manual Calibration Methods**|||
+|bool|IsCalibrating()|Check whether or not this SenseGlove_Object is currently collecting calibration data.|
 ||ResetFingers()|Return the finger lengths and joint positions back to their default values.|
 |float[][]|GetFingerLengths()|Retrive the finger lengths used by this SenseGlove. Returns a 5x3 array which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in mm, from thumb to pinky. Returns an empty array if the Sense Glove has not been connected yet.|
 ||SetFingerLengths(float[][])|Set the finger lengths used by this sense glove as a 5x3 array, which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger in mm, from thumb to pinky.|
 |Vector3[]|GetStartJointPositions()|Retrieve the start positions of the CMC joint of the thumb and the MCP joints of the fingers. In mm, relative to the glove origin.|
 ||SetStartJointPositions(float[][]) SetStartJointPositions(Vector3[])|Set the start positions of the CMC joint of the thumb and the MCP joints of the fingers. In mm, relative to the glove origin.|
-|Vector3[]|GetThimbleComp()|Retrieve the compensation between the tip of the glove and the fingertip, in mm.|
-||SetThimbleComp(Vector3[])|Set the compensation between the tip of the glove and the fingertip, in mm.|
-finger lengths, assuming the fingers are stretched. One can optionally include a new set of finger lengths, in mm.|
 ||CalibrateWrist() CalibrateWrist(Quaternion)|Calibrate the wrist so that its X-axis is aligned with the X-axis of this object's ForeArm, or the X-axis of the input Quaternion.|
 |**Automated Calibration Methods**|||
 |bool|IsCalibrating()|Returns true if the glove's calibration has started.|
 ||CancelCalibration()|Cancel the currently active calibration sequence.|
-||StartCalibration([bool[]]) StartCalibration(bool[], bool, bool)|Start a calibration sequence as determined by thos object's properties. Control which fingers are calibrated, and which parameters are calculated (fingerLengths, jointPositions).|
-||NextCalibrationStep(KeyCode)|**[Deprecated]** Manual Calibration method: Gather the next calibration point.|
-||CalibrateThumb()|Start a new semi-automatic calibration of the thumb, which collects three points on the thumb abduction movement.|
-||SemiAutoCalibrateFingers([bool, float, float, float])|Start a new Semi-Automatic finger calibration. Points must be a set distance [mm] apart, and stay within a specified distance for a certain amount of seconds.|
-||AutoCalibrateFingers([bool, int float, int])|Collects a number of snapshots, then select the most likely ones and perform a calibration step. Specificy the minimum and maximum snapshots and the maximum time they are collected for, after which the Calibration starts.|
+|bool|StartCalibration(CalibrateVariable, CollectionMethod)|Calibrate a variable related to the glove or a solver, with a specific collection method.|
+|bool|NextCalibrationStep(KeyCode)|Activate the next step of the Sense Glove's manual calibration sequence; reporting the next step.|
+|bool|SemiAutoCalibrateFingers(CalibrateVariable, [float, float, float])|Start a new Semi-Automatic finger calibration: The DLL will decide when to add new points based on the parameters set.|
 |**Feedback Methods**|||
 |bool|HasFunction(GloveFunctions)|Check if this Sense Glove has the chosen functionality (Brakes, Buzz Motors)|
 |bool|SendBrakeCmd(int[]), SendBrakeCmd(int, int, int, int, int)|Tell the Sense Glove to set its brakes at the desired magnitude [0..100]% for each finger until it recieves a new command. Returns true if the command has been succesfully sent.|
@@ -66,5 +63,6 @@ Check out [this guide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Sending-f
 ## Events
 || Name | Description |
 |---| --- | --- |
-||OnGloveLoaded|Occurs when the SenseGlove_Object has connected to the Sense Glove, and all glove-related data has been retrieved from the device. Useful when your application relies on glove-related variables.|
-||OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the old and new finger length and joint positions as arguments.|
+|e|OnGloveLoaded|Occurs when the SenseGlove_Object has connected to the Sense Glove, and all glove-related data has been retrieved from the device. Useful when your application relies on glove-related variables.|
+|e|OnGloveUnLoaded|Fired when the Disconnect button is pressed; used for cleanup of scripts reliant on the SenseGlove_Object.|
+|e|OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the old and new finger length and joint positions as arguments.|
