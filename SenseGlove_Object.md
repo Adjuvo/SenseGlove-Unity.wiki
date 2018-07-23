@@ -48,7 +48,7 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 ||CancelCalibration()|Cancel the currently active calibration sequence.|
 |bool|StartCalibration(CalibrateVariable, CollectionMethod)|Calibrate a variable related to the glove or a solver, with a specific collection method.|
 |bool|NextCalibrationStep(KeyCode)|Activate the next step of the Sense Glove's manual calibration sequence; reporting the next step.|
-|bool|SemiAutoCalibrateFingers(CalibrateVariable, [float, float, float])|Start a new Semi-Automatic finger calibration: The DLL will decide when to add new points based on the parameters set.|
+|bool|SemiAutoCalibrateFingers( CalibrateVariable, (float, float, float))|Start a new Semi-Automatic finger calibration: The DLL will decide when to add new points based on the parameters set.|
 |**Feedback Methods**|||
 |bool|HasFunction(GloveFunctions)|Check if this Sense Glove has the chosen functionality (Brakes, Buzz Motors)|
 |bool|SendBrakeCmd(int[]), SendBrakeCmd(int, int, int, int, int)|Tell the Sense Glove to set its brakes at the desired magnitude [0..100]% for each finger until it recieves a new command. Returns true if the command has been succesfully sent.|
