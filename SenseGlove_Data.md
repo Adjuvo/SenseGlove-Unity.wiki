@@ -49,6 +49,7 @@ Wrist angles are stored as quaternions, though one can also access their Euler n
 |---|---|---|
 |float[][]|gloveValues|The angles, in radians, between the glove sections as recieved from the Sense Glove. Sorted per finger, from proximal to distal. Basically the gloveAngles but not yet assigned to the correct axes.|
 |float[]|imuValues|The raw xyzw values of the SenseGlove’s Inertial Measurement Unit.|
+|int[]|imuCalibration|The IMU Calibration values for System, Gyro-, Accelero- and Magnetometer. These vary from -1 (N/A) and from 0 (not calibrated) to 3 (fully calibrated).|
 |int|packetsPerSecond|The number of sensor packets received from the SenseGlove per second. Should be between 99-101.|
 |int|numberOfSensors|The amount of finger sensors in this Sense Glove.|
 
