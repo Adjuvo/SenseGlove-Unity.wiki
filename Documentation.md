@@ -50,9 +50,9 @@ A superclass for the two types of SenseGlove_GrabScripts.
 
 A grab-script based on colliders rather than buttons or gestures.
 
-#### [SenseGlove_GestureGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GestureGrab)
+#### [SenseGlove_PhysDebug](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysDebug)
 
-A more traditional grab-script based on gestures that act similar to button presses.
+A debugger for the SenseGlove_PhysGrab script, used to visually indicate the state of each finger.
 
 ### [SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch)
 
