@@ -1,6 +1,16 @@
 A script used to Debug the SenseGlove_PhysGrab; combining different aspects (collision detection, gesture recognition) to and visualizing their output. As expected, this script must be attacked to an object with a SenseGlove_PhysGrab script attached in order to work.
 
 ## Properties
-||Name | Description |
+|| Name | Description |
 |---|---|---|
-||||
+|PickupDebug|debugMode|Method to debug the SenseGlove_Touch scripts that are connected to this GrabScript.|
+|Color|canGrabColor|The color of the debug colliders in their default state, when the gesture recognition determines a grasping intention.|
+|Color|cannotGrabColor|The color of the debug colliders whenever the gesture recognition detects no intention to grab.|
+
+## Methods
+|| Name | Description |
+|---|---|---|
+||UpdateDebugger()|Update both the Intention and Touch debugging.|
+||UpdateIntention()|Update the debug visualization of the intention check of the attached Grabscript.|
+||UpdateTouch()|Update the debug visualization depending on the Touch scripts and debugMode.|
+||SetDebugMode(PickupDebug)|Change the debugMode to the Desired PickupDebug.|
