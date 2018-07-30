@@ -6,14 +6,14 @@ Enumerator to indicate if a glove is left- or right handed, or if this data is s
 |1|RightHand|This is a right hand.|
 |2|LeftHand|This is a left hand.|
 
-##Examples
+## Examples
 
     using UnityEngine;
     public class Example : MonoBehaviour
     {
         public SenseGlove_Object senseGlove;
 
-	// Use this for initialization
+	    // Use this for initialization
 	    void Start ()
         {
             this.senseGlove.OnGloveLoaded += SenseGlove_OnGloveLoaded;
