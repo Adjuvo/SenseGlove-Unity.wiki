@@ -1,4 +1,5 @@
 *[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Controls*
+
 A 'zone' which can detect SenseGlove_Handmodel scripts based on their feedback colliders. Can be used to create simple UI or Interactable elements.
 
 ## Properties
