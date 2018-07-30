@@ -9,7 +9,7 @@ Any data that tells you something about the SenseGlove before making any of the 
 |Type|Name|Decription|
 |---|---|---|
 |bool|dataLoaded|Indicates if all glove-related data has been loaded from the device, and that the kinematic model is ready.|
-|bool|isRight|Indicates if this is a right- or left handed Sense Glove.|
+|GloveSide|isRight|Indicates if this is a right- or left handed Sense Glove.|
 |string|deviceId|Unique identifier for this SenseGlove.|
 |float|gloveVersion|The hardware (sub)version of the glove. Mk 30.01, for example.|
 |float|firmwareVersion|The firmware version running on the glove Microcontroller. Version 2.19, for example.|
