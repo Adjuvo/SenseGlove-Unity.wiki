@@ -16,7 +16,7 @@ The SenseGlove_VirtualHand is based on the [SenseGlove_HandModel](https://github
 |bool|debugMotorLevels|Text appears on top of the touchColliders, showing the motorLevels to the user.|
 
 ### Finger Joints
-Each of these Transform[] are assigned via the inspector (or via an external script, since they are public). They represent the joints of the specified finger, from proximal (closest to the palm) to distal (furthest from the palm). It is possible to assign three to four Transforms per finger, which will be treated as follows: [MCP joint, PIP joint, DIP joint, fingerTip]. Assinging a fourth Transform (the fingertip) is not required for hand movement, but is needed when the hand model resizes to fit that of the user. During Unity's Start() function, the Transforms are collected and bound to the Hand Model.
+Each of these `Transform[]` are assigned via the inspector (or via an external script, since they are public). They represent the joints of the specified finger, from proximal (closest to the palm) to distal (furthest from the palm). It is possible to assign three to four Transforms per finger, which will be treated as follows: [MCP joint, PIP joint, DIP joint, fingerTip]. Assinging a fourth Transform (the fingertip) is not required for hand movement, but is needed when the hand model resizes to fit that of the user. During Unity's `Start()` function, the Transforms are collected and bound to the Hand Model.
 
 ||Name|Description|
 |---|---|---|
