@@ -7,6 +7,7 @@ A class to recieve debug messages from both the SenseGloveCs.dll and the SenseGl
 |bool|unityEnabled|Enable or disable debug messages from the SenseGlove Unity SDK.|
 
 ## Methods
+Used mainly by the Sense Glove SDK, though nothing stops a developer from using these methods to turn their own debugging on or off.
 ||Name|Description|
 |---|---|---|
 |(s)|Log(string)|Write a message to the Debug.Log() function of Unity if unityEnabled is true.|
