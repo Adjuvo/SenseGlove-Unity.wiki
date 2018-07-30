@@ -85,6 +85,7 @@ When working with joint angles, note that pronation/supination and abduction/add
 
 
 # Examples
+This example shows how the [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel) updates its transforms with the latest rotations from the Sense Glove. However, it assumes that no joint corrections are required.
 
     using UnityEngine;
     public class Example : MonoBehaviour
@@ -92,6 +93,8 @@ When working with joint angles, note that pronation/supination and abduction/add
         public SenseGlove_Object senseGlove; //my Sense Glove
 
         public Transform[][] fingerJoints; //the finger joints, from thumb to pinky, from porximal to distal (accessed by [finger][joint]
+
+        public Transform[][] fingerCorrections; //corrections for my corresponding finger joints, from thumb to pinky, from porximal to distal (accessed by [finger][joint]
 
         public Transform wristTransfrom; //Transform of the wrist
 
@@ -106,7 +109,7 @@ When working with joint angles, note that pronation/supination and abduction/add
                 {
                     for (int j = 0; j < this.fingerJoints[f].Length; j++)
                     {
-                        this.fingerJoints[f][j].rotation = this.wristTransfrom.rotation * (angles[f][j]);
+                        this.fingerJoints[f][j].rotation = this.wristTransfrom.rotation * (angles[f][j] * this.fingerCorrections[f][j]);
                     }
                 }
             }
