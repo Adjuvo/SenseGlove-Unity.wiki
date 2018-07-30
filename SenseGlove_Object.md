@@ -31,6 +31,7 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 |bool|GloveReady()|Check if this glove's setup is completed. a.k.a. The glove is loaded.|
 |bool|SetupFinished()|**[Deprecated]** Check if this glove's setup is completed. a.k.a. The glove is loaded.|
 |bool|IsConnected()|Check if the glove is (still) connected.|
+|GloveSide|GetSide()|Returns if this glove is a left- or right hand, or if this data is still missing.|
 |**Data Methods**|||
 |GloveData|GetGloveData()|**[Deprecated]** Retrieve the unconverted (raw) GloveData of this SenseGlove|
 |SenseGlove_Data|GloveData()|Retrieve the GloveData of this SenseGlove, which has been converted to Unity Variables.|
