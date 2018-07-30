@@ -1,5 +1,5 @@
 All of the data you can retrieve from the SenseGlove. 
-Most developers will make use of a combination of the isRight, handAngles, and relativeWrist variables. Check the [Creating your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model) section for more information on how to use GloveData in your own hand model.
+Most developers will make use of a combination of the `isRight`, `handAngles`, and `relativeWrist` variables. Check the [Creating your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model) section for more information on how to use GloveData in your own hand model.
 
 ## Properties
 
@@ -11,8 +11,8 @@ Any data that tells you something about the SenseGlove before making any of the 
 |bool|dataLoaded|Indicates if all glove-related data has been loaded from the device, and that the kinematic model is ready.|
 |bool|isRight|Indicates if this is a right- or left handed Sense Glove.|
 |string|deviceId|Unique identifier for this SenseGlove.|
-|string|gloveVersion|The hardware (sub)version of the glove. Most prototype versions are Mk12.03.|
-|string|firmwareVersion|The firmware version running on the glove Microcontroller. Version 2.19, for example.|
+|float|gloveVersion|The hardware (sub)version of the glove. Mk 30.01, for example.|
+|float|firmwareVersion|The firmware version running on the glove Microcontroller. Version 2.19, for example.|
 
 ### SenseGlove Data
 All there is to know about the kinematic model of the fingers and thumb.
