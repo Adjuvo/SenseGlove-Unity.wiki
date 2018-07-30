@@ -82,3 +82,33 @@ When working with joint angles, note that pronation/supination and abduction/add
 -    Pronation / Supination, a.k.a. the twist of the finger, is the angle around the x-axis (roll).
 -    Abduction / Adduction, a.k.a. the spreading of the fingers, is the angle around the y-axis (yaw).
 -    Flexion / Extension of the finger is the angle around the z-axis (pitch)
+
+
+# Examples
+
+    using UnityEngine;
+    public class Example : MonoBehaviour
+    {
+        public SenseGlove_Object senseGlove; //my Sense Glove
+
+        public Transform[][] fingerJoints; //the finger joints, from thumb to pinky, from porximal to distal (accessed by [finger][joint]
+
+        public Transform wristTransfrom; //Transform of the wrist
+
+        // Update is called once per frame
+        void Update ()
+        {
+            SenseGlove_Data data = senseGlove.GloveData();
+            if (data.dataLoaded)
+            {
+                Quaternion[][] angles = data.handRotations;
+                for (int f = 0; f < this.fingerJoints.Length; f++)
+                {
+                    for (int j = 0; j < this.fingerJoints[f].Length; j++)
+                    {
+                        this.fingerJoints[f][j].rotation = this.wristTransfrom.rotation * (angles[f][j]);
+                    }
+                }
+            }
+        }
+    }
