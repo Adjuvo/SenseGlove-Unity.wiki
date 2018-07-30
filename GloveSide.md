@@ -1,3 +1,4 @@
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Util*
 Enumerator to indicate if a glove is left- or right handed, or if this data is still missing.
 
 |Index|Enum|Description|
