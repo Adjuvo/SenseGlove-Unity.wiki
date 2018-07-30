@@ -41,7 +41,7 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 |float[][]|GetFingerLengths()|Retrive the finger lengths used by this SenseGlove. Returns a 5x3 array which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger, in mm, from thumb to pinky. Returns an empty array if the Sense Glove has not been connected yet.|
 ||SetFingerLengths(float[][])|Set the finger lengths used by this sense glove as a 5x3 array, which contains the Proximal-, Medial-, and Distal Phalange lengths for each finger in mm, from thumb to pinky.|
 |Vector3[]|GetStartJointPositions()|Retrieve the start positions of the CMC joint of the thumb and the MCP joints of the fingers. In mm, relative to the glove origin.|
-||SetStartJointPositions(float[][]) SetStartJointPositions(Vector3[])|Set the start positions of the CMC joint of the thumb and the MCP joints of the fingers. In mm, relative to the glove origin.|
+||SetStartJointPositions(Vect3[]) SetStartJointPositions(Vector3[])|Set the start positions of the CMC joint of the thumb and the MCP joints of the fingers. In mm, relative to the glove origin.|
 ||CalibrateWrist() CalibrateWrist(Quaternion)|Calibrate the wrist so that its X-axis is aligned with the X-axis of this object's ForeArm, or the X-axis of the input Quaternion.|
 |**Automated Calibration Methods**|||
 |bool|IsCalibrating()|Returns true if the glove's calibration has started.|
@@ -52,11 +52,11 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 |**Feedback Methods**|||
 |bool|HasFunction(GloveFunctions)|Check if this Sense Glove has the chosen functionality (Brakes, Buzz Motors)|
 |bool|SendBrakeCmd(int[]), SendBrakeCmd(int, int, int, int, int)|Tell the Sense Glove to set its brakes at the desired magnitude [0..100]% for each finger until it recieves a new command. Returns true if the command has been succesfully sent.|
-||StopBrakes()|Release all brakes of the SenseGlove.|
+||StopBrakes()|Release all brakes of the SenseGlove. Automatically called on shutdown|
 |bool|SendBuzzCmd(int[]), SendBuzzCmd(int, int, int, int, int)|Send a simple constant buzzMotor command that will vibrate for the default amount of time (400ms). Returns true if the command has been succesfully sent.|
 |bool|SendBuzzCmd(bool[], (int, int, BuzzMotorPattern))|Send one (advanced) buzzmotor command to specific fingers. Returns true if the command has been succesfully sent.|
 |bool|SendBuzzCmd(bool[], (int[], int[], BuzzMotorPattern[])|Send (advanced) buzzmotor commands to specific fingers. Returns true if the command has been succesfully sent.|
-||StopBuzzMotors()|Stop all Buzz Motors from vibrating.|
+||StopBuzzMotors()|Stop all Buzz Motors from vibrating. Automatically called during shutdown.|
 
 Check out [this guide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Sending-feedback-to-the-Sense-Glove) on how to send feedback commands.
 
@@ -65,6 +65,6 @@ Check out [this guide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Sending-f
 |---| --- | --- |
 |e|OnGloveLoaded|Occurs when the SenseGlove_Object has connected to the Sense Glove, and all glove-related data has been retrieved from the device. Useful when your application relies on glove-related variables.|
 |e|OnGloveUnLoaded|Fired when the Disconnect button is pressed; used for cleanup of scripts reliant on the SenseGlove_Object.|
-|e|OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the old and new finger length and joint positions as arguments.|
+|e|OnCalibrationFinished|Occurs when the finger calibration is finished. Passes two copies of the SenseGlove_Data; one before, and one after calibration; allowing us to resize the handmodel, if desired.|
 
 # Examples
