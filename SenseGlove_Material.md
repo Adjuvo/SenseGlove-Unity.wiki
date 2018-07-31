@@ -1,9 +1,11 @@
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Feedback*
+
 Contains material properties that are assigned to a GameObject. Any gameObject that has a SenseGlove_Material attached will trigger the [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback) colliders.
 
 ## Properties
 ||Name|Description|
 |---|---|---|
-|VirtualMaterial|material|The material-type of the SenseGlove_Material. Determines which options are shown in the inspector.|
+|[VirtualMaterial](https://github.com/Adjuvo/SenseGlove-Unity/wiki/VirtualMaterial)|material|The material-type of the SenseGlove_Material. Determines which options are shown in the inspector.|
 |**Database Properties**||When loading material from external .txt|
 |string|materialDataBase|Path to the material library file, relative to the project- or _Data folder. Leave it empty to use the default library file: "SenseGlove/Data/MaterialsLibrary.txt"|
 |string|materialName|The name of the material to retrieve from the Material Database (case-insensitive)|
