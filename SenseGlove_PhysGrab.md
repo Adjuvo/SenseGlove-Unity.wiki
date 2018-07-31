@@ -14,7 +14,7 @@ Parent : [SenseGlove_GrabScript](https://github.com/Adjuvo/SenseGlove-Unity/wiki
 |GameObject|grabReference|When an object is picked up, this GameObject (Typically the wrist) is used as a reference for its movement.|
 |Rigidbody|grabAnchor|A kinematic rigidbody that is used to create a fixedJoint between the grabReference and a SenseGlove_Interactable.|
 |bool|checkStability|Set to true to prevent the user from grabbing/releasing (important) objects if the handModel is moving erratically.|
-|[CheckIntention]((https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_CheckIntention)|checkIntention|Set to true to have the grabscript begin or end interaction based on user intention.|
+|[CheckIntention](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_CheckIntention)|checkIntention|Set to true to have the grabscript begin or end interaction based on user intention.|
 ||||
 |Collider[]|thumbColliders|The colliders that will be used for the thumb pickup logic.|
 |Collider[]|indexColliders|The colliders that will be used for the index finger pickup logic.|
