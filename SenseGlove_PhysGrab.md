@@ -4,7 +4,7 @@ A Physics-Based Grab script that uses SenseGlove_Touch Scripts to determine when
 
 The finger colliders are placed in separate Lists so that each of them can be assigned via the inspector. It is possible to assign the HandModel's feedback colliders to the pickup colliders as well.
 
-Parent : [SenseGlove_GrabScript](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabScript)
+Parent Class : [SenseGlove_GrabScript](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabScript)
 
 ## Properties
 |Type|Name|Description|
