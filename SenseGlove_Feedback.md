@@ -4,6 +4,8 @@ Attached to a sphereCollider to calculate the force feedback level based on the 
 
 The SenseGlove_Feedback collider is automatically assigned a kinematic Rigidbody, which means it can also trigger force feedback on objects that do not have a Rigidbody. However, it only triggers force feedback if a touched object has a [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material) script attached.
 
+Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
+
 ## Properties
 |Type|Name|Decription|
 |---|---|---|
