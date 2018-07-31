@@ -3,8 +3,8 @@ An area that detects specific finger scripts. Can be used for a rudimentary gest
 ## Properties
 |Type|Name|Description|
 |---|---|---|
-|SenseGlove_HandModel|modelToCheck|The SenseGlove_HandModel of which to track the fingers. Set to null to have it detect any feedback collider. Avoids other hand from interfearing with each other.|
-|GameObject|highLight|A highlight that can be turned on / off.|
+|SenseGlove_HandModel|modelToCheck|The SenseGlove_HandModel of which to track the fingers. Set to null to have it detect any feedback collider. (Avoids hand models from interfearing with each other.)|
+|Renderer|highLight|A highlight that can be turned on / off.|
 
 ## Methods
 |Type|Name|Description|
