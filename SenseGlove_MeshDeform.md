@@ -1,6 +1,6 @@
 *[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Feedback*
 
-A class that can hook itself up to a SenseGlove_Interactable or Material, and deform its mesh.
+A class that can hook itself up to a [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material) and deform its mesh to create visual feedback.
 
 Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
 
