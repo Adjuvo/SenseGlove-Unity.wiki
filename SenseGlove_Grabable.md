@@ -1,4 +1,8 @@
-Extends the [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable). Represents an object that can be picked up and thrown.
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Interactions*
+
+Represents an object that can be picked up and optionally thrown.
+
+Parent Class : [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable)
 
 ## Properties
 ||Name|Description|
