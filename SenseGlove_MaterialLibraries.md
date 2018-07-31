@@ -1,8 +1,7 @@
 Namespace: *SenseGloveMats*
 
-Static class to keep track of all the material libraries that have been loaded into an application. 
+Static class to keep track of all the material libraries that have been loaded into an application. It stores [MaterialProps](https://github.com/Adjuvo/SenseGlove-Unity/wiki/MaterialProps)  that can then be loaded by [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material) scripts.
 
-Data struct to contain the editable Material Properties of a single [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material).
 
 ## Methods
 |Type|Name|Description|
