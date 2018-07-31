@@ -15,6 +15,6 @@ Data struct to contain the editable Material Properties of a single [SenseGlove_
 |Type|Name|Description|
 |---|---|---|
 ||MaterialProps(SenseGlove_Material)|Create a new MaterialProps data struct from an existing SenseGlove_Material script|
-|(s)MaterialProps|Parse(List<string>)|Parse a MaterialProps from |
+|(s)MaterialProps|Parse(`List<string>`)|Parse a MaterialProps from |
 |(s)MaterialProps|Default()|Retrieve a 'default' material in case of a failed import.|
 
