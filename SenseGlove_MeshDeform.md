@@ -7,7 +7,7 @@ Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBeha
 ## Properties
 |Type|Name|Description|
 |---|---|---|
-|MeshFilter|meshFilter|The filter used to extract the mesh of the object to deform. Automatically assign.|
+|MeshFilter|meshFilter|The filter used to extract the mesh of the object to deform. If no Mesh Filter is assigned via the inspector, the script will attempt to retrieve one from the GameObject it is attached to.|
 |[DisplaceType](https://github.com/Adjuvo/SenseGlove-Unity/wiki/DisplaceType)|displaceType|The way that a feedback collider deforms the mesh.|
 |float|maxDisplacement|The maximum distance that a mesh vertex can move from the location where the feedback collider touches it, in meters.|
 
