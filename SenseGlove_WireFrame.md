@@ -17,7 +17,7 @@ Parent Class : [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity
 ## Methods
 ||Name|Description|
 |---|---|---|
-|v|UpdateHand(GloveData)|(Manually) Update the glove- and hand models|
-|v|ResizeHand(float[][])|Resizes the (white) cylinders that connect to the hand.|
+||UpdateHand(GloveData)|(Manually) Update the glove- and hand models|
+||ResizeHand(float[][])|Resizes the (white) cylinders that connect to the hand.|
 ||SetGlove(bool)|Enable / Disable the drawing of the Glove.|
 ||SetHand(bool)| Enable / Disable the drawing of the Hand Model.|
