@@ -1,7 +1,6 @@
-Attach this object to the Sense Glove to allow it to teleport around a room. As indicated in the image below; pointing with one's index finger activates the pointer. While the pointer is active and a valid position is determined, the user can then flex their thumb to teleport to the indicated location.
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Controls*
 
-![Teleport Instructions](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/TeleportInstructions.png?raw=true)
-
+Attach this object to a SenseGlove_HandModel to allow it to teleport around a room. It relies on the logic from a SenseGlove_FingerDetector (for now).
 
 ## Properties
 |Type|Name|Description|
@@ -16,8 +15,8 @@ Attach this object to the Sense Glove to allow it to teleport around a room. As 
 |PointerOption|pointerStyle|The way that the teleport position is calculated|
 |bool|ignoreY|Whether or not the cameraRig can move in the y-direction.|
 |Color|indicatorColor|The color of the pointer / indicator|
-|GameObject|activeIndicator|An optional GameObject that appears (for example in the hand) to indicate that teleportation is active.|
-|List<GameObject>|teleportHighlights|Highlighters (to aid navigation) that are set to active while the pointer is active.|
+|Renderer|activeIndicator|An optional GameObject that appears (for example in the hand) to indicate that teleportation is active.|
+|List<Renderer>|teleportHighlights|Highlighters (to aid navigation) that are set to active while the pointer is active.|
 |s float|activationTime|Time (seconds) that the user must point with the index finger before the pointer activates.|
 |s float|teleportTime|Time (seconds) that the user must press with their thumb before the teleportation activates.|
 
@@ -35,3 +34,8 @@ Attach this object to the Sense Glove to allow it to teleport around a room. As 
 |bool|ShouldTeleport()|Returns true if we should teleport.|
 |bool|IsActive()|Check if the teleporter is currently active.|
 |bool|IsOnCoolDown()|Check if the cooldown timer is currently running.|
+
+# Example
+As indicated in the image below; pointing with one's index finger activates the pointer. While the pointer is active and a valid position is determined, the user can then flex their thumb to teleport to the indicated location.
+
+![Teleport Instructions](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/TeleportInstructions.png?raw=true)
