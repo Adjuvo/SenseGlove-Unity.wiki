@@ -1,6 +1,7 @@
 All classes within the Unity SDK, sorted by name
 
 - [CompensateLeft](https://github.com/Adjuvo/SenseGlove-Unity/wiki/CompensateLeft)
+- [DisplaceType](https://github.com/Adjuvo/SenseGlove-Unity/wiki/DisplaceType)
 - [FileIO](https://github.com/Adjuvo/SenseGlove-Unity/wiki/FileIO)
 - [GloveSide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/GloveSide)
 - [MaterialProps](https://github.com/Adjuvo/SenseGlove-Unity/wiki/MaterialProps)
