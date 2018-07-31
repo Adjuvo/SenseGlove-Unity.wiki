@@ -34,7 +34,7 @@ When left unassigned, the effects will not play. This script, combined with a Se
 |SenseGlove_HandModel[]|GlovesInside()|Returns a list of all SenseGlove_HandModel scripts that are detected by this SenseGlove_Detector.|
 |bool|inUse|Check if the trigger is in use by one or more sense gloves.|
 ||SetParticles(bool)|Start / Stop the particleffect.|
-||SetEffectObject|Enable/disable the "effectToShow" Gameobject.|
+||SetEffectObject(bool)|Enable/disable the "effectToShow" Gameobject.|
 
 ## Events
 |Type|Name|Description|
