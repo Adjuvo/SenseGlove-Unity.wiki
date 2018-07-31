@@ -1,6 +1,6 @@
 *[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Controls*
 
-Attach this object to a SenseGlove_HandModel to allow it to teleport around a room. It relies on the logic from a SenseGlove_FingerDetector (for now).
+Attach this object to a SenseGlove_HandModel to allow it to teleport around a room. It relies on the logic from a [SenseGlove_FingerDetector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_FingerDetector) (for now).
 
 ## Properties
 |Type|Name|Description|
