@@ -1,10 +1,12 @@
-A Detector that, when activated, can trigger a series of in-game effects as well as haptic feedback.
-When left unassigned, the effects will not play.
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Controls*
+
+A Detector that, when activated, can trigger a series of in-game effects as well as Sense Glove haptic feedback.
+When left unassigned, the effects will not play. This script, combined with a SenseGlove_Grabable Script, can be used 
 
 ## Properties
 |Type|Name|Description|
 |---|---|---|
-|DetectionType|detectionMethod|The method for detection: General Colliders or Specific fingers.|
+|DetectionType|detectionMethod|The logic used for finger detection|
 |int|activationThreshold|How many SenseGlove_Feedback colliders can enter the Detector before the GloveDetected event is raised.|
 |float|activationTime|Optional: The time in seconds that the Sense Glove must be inside the detector for before the GloveDetected event is called. Set to 0 to ignore.|
 |bool|singleGlove|If set to true, the detector will not raise events if a second grabscript joins in.|
@@ -38,4 +40,12 @@ When left unassigned, the effects will not play.
 |Type|Name|Description|
 |---|---|---|
 ||GloveDetected|Fires when the activationThreshold and activationTime have been reached.|
-||GloveRemoved|Fires when a SenseGlove_HandModel has been completely removed from the area.|
+||GloveRemoved|Fires when the Sense Glove colliders have left the zone.|
+
+# Examples
+
+## Playing an audio cue upon detection
+W.I.P.
+
+## Creating a tool
+W.I.P.
