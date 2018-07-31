@@ -26,7 +26,7 @@ Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBeha
 |(a)|Setup()|Run setup on this grabscript; creating and/or resizing the proper colliders etc.|
 |(a)|ManualRelease([float])|Force this grabscript to release the object(s) is it currently holding, if any. Optionally specify the time before it can pick up objects again.|
 |(a) bool|CanInteract()|Check if this grabscript can currently grab an object.|
-|(a) bool|CanPickUp()|Returns an array of GameObjects that this SenseGlove_grabscripts can pick up. Can be used for internal logic or to highlight interactables.|
+|(a) SenseGlove_Interactable[]|HeldObjects()|Returns an array of objects that this SenseGlove_grabscripts is holding.|
 |(a) bool|IsGrabbing()|Returns true if this grabscript is currently holding an object.|
 |(a) bool|IsTouching()|Returns true if the grabscript is touching an object.|
 |(a)|ClearHeldObjects()|Remove any references to held objects, restoring the GrabScript as though it has not touched anything yet.|
