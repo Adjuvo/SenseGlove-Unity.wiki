@@ -22,3 +22,4 @@ Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBeha
 |SenseGlove_GrabScript|GrabScript()|Access the grabscript that is currently interacting with this object.|
 |bool|InteractingWith(SenseGlove_GrabScript)|Check if this Interactable is (already) interacting with a specified grabscript.|
 |(v) bool|IsInteracting()|Check if this object is being interacted with.|
+|(v) bool|CanEndInteraction()|Whether or not this object wants interaction to end.|
