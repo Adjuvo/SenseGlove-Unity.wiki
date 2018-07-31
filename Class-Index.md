@@ -1,11 +1,5 @@
 All classes within the Unity SDK, sorted by name
 
-- [CheckIntention](https://github.com/Adjuvo/SenseGlove-Unity/wiki/CheckIntention)
-- [CompensateLeft](https://github.com/Adjuvo/SenseGlove-Unity/wiki/CompensateLeft)
-- [FileIO](https://github.com/Adjuvo/SenseGlove-Unity/wiki/FileIO)
-- [GloveSide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/GloveSide)
-- [ForceFeedbackType](https://github.com/Adjuvo/SenseGlove-Unity/wiki/ForceFeedbackType)
-- [PickupDebug](https://github.com/Adjuvo/SenseGlove-Unity/wiki/PickupDebug)
 - [SenseGlove_ARGlove](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_ARGlove)
 - [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
 - [SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)
@@ -15,6 +9,7 @@ All classes within the Unity SDK, sorted by name
 - [SenseGlove_DropZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DropZone)
 - [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
 - [SenseGlove_FingerDetector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_FingerDetector)
+- [SenseGlove_Grabable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Grabable)
 - [SenseGlove_GrabScript](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabScript)
 - [SenseGlove_GrabZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabZone)
 - [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)
@@ -34,8 +29,20 @@ All classes within the Unity SDK, sorted by name
 - [SenseGlove_Util](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Util)
 - [SenseGlove_VirtualHand](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_VirtualHand)
 - [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
-- [SenseGloveMats.Deformation](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Deformation)
-- [SenseGloveMats.DisplaceType](https://github.com/Adjuvo/SenseGlove-Unity/wiki/DisplaceType)
-- [SenseGloveMats.MaterialProps](https://github.com/Adjuvo/SenseGlove-Unity/wiki/MaterialProps)
-- [SenseGloveUtils.DebugCollider](https://github.com/Adjuvo/SenseGlove-Unity/wiki/DebugCollider)
+
+## SenseGloveMats
+- [Deformation](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Deformation)
+- [DisplaceType](https://github.com/Adjuvo/SenseGlove-Unity/wiki/DisplaceType)
+- [MaterialProps](https://github.com/Adjuvo/SenseGlove-Unity/wiki/MaterialProps)
+
+## SenseGloveUtils
+- [DebugCollider](https://github.com/Adjuvo/SenseGlove-Unity/wiki/DebugCollider)
+
+## Unsorted
+- [CheckIntention](https://github.com/Adjuvo/SenseGlove-Unity/wiki/CheckIntention)
+- [CompensateLeft](https://github.com/Adjuvo/SenseGlove-Unity/wiki/CompensateLeft)
+- [FileIO](https://github.com/Adjuvo/SenseGlove-Unity/wiki/FileIO)
+- [GloveSide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/GloveSide)
+- [ForceFeedbackType](https://github.com/Adjuvo/SenseGlove-Unity/wiki/ForceFeedbackType)
+- [PickupDebug](https://github.com/Adjuvo/SenseGlove-Unity/wiki/PickupDebug)
 - [VirtualMaterial](https://github.com/Adjuvo/SenseGlove-Unity/wiki/VirtualMaterial)
