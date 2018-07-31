@@ -2,6 +2,8 @@
 
 Contains material properties that are assigned to a GameObject. Any gameObject that has a SenseGlove_Material attached will trigger the [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback) colliders.
 
+Parent Class : *Monobehaviour*
+
 ## Properties
 ||Name|Description|
 |---|---|---|
