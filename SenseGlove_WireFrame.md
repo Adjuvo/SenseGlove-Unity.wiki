@@ -1,4 +1,8 @@
-A subclass of the SenseGlove_HandModel, used to debug the Sense Glove's sensor output and the internal Kinematic model.  
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > HandModel*
+
+A subclass of the [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel), used to debug the Sense Glove's sensor output and the internal Kinematic models.  
+
+Parent Class : [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)
 
 ## Properties
 ||Name|Description|
