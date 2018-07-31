@@ -1,4 +1,8 @@
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Interactions*
+
 This script removes a GameObject from the scene when its SenseGlove_Material breaks, optionally replacing it with a "broken" version, and optionally plays a sound or a particle system.
+
+Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
 
 ## Setup
 Create a new empty GameObject anywhere in your scene and attach a SenseGlove_Breakable script to it. 
