@@ -1,4 +1,8 @@
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Interactions*
+
 A SenseGlove_Breakable that contains objects and optionally spawns shards of itself upon breaking.
+
+
 
 ## Setup
 Create a new empty GameObject anywhere in your scene and attach a SenseGlove_Breakable script to it. 
@@ -12,7 +16,7 @@ Add another (empty) gameObject as a child to the wholeObject (for ease, call it 
 Add another (empty) gameObject as a child to the brokenObject (for ease, call it ShardsContainer). Add the desired shards as children to this GameObject. These children will be set to active when the material breaks.
 
 ## Properties
-||Name | Description |
+|Type|Name | Description |
 |---| --- | --- |
 |GameObject|wholeObject|The breakable GameObject, which will be disabled upon the material breaking|
 |GameObject|brokenObject|The GameObject in its broken state, to be activated upon the wholeObject breaking|
@@ -25,7 +29,7 @@ Add another (empty) gameObject as a child to the brokenObject (for ease, call it
 
 
 ## Methods
-||Name | Description |
+|Type|Name | Description |
 |---| --- | --- |
 |bool|IsBroken()|Returns true if the wholeObject is currently in its broken state.|
 ||Break()|Break the object: Hide the whole object, show the broken one and play the particle effect(s) |
