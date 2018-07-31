@@ -9,8 +9,8 @@ Parent : [SenseGlove_GrabScript](https://github.com/Adjuvo/SenseGlove-Unity/wiki
 ## Properties
 |Type|Name|Description|
 |---|---|---|
-|[SenseGlove_Object]((https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object)|senseGlove|The Sense Glove connected to this physics-based grabscript, used for gesture recognition, etc.|
-|SenseGlove_HandModel|handModel|An optional SenseGlove_Handmodel connected to this Grabscript.|
+|[SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object)|senseGlove|The Sense Glove connected to this physics-based grabscript, used for gesture recognition, etc.|
+|[SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)|handModel|An optional SenseGlove_Handmodel connected to this Grabscript.|
 |GameObject|grabReference|When an object is picked up, this GameObject (Typically the wrist) is used as a reference for its movement.|
 |Rigidbody|grabAnchor|A kinematic rigidbody that is used to create a fixedJoint between the grabReference and a SenseGlove_Interactable.|
 |bool|checkStability|Set to true to prevent the user from grabbing/releasing (important) objects if the handModel is moving erratically.|
