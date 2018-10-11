@@ -5,14 +5,21 @@ The currently available `GloveFunctions` are:
 - `GloveFunctions.Brakes`, Inhibit the motion of each finger in the grapsing direction.
 
 ## Force Feedback
-The force feedack of the Sense Glove is achieved through its braking system. Through the SenseGlove_Object's wrapper functions, one is able to send the desired brake level to each individual finger. The Sense Glove will keep giving the desired resistace level until it is given a new command or when the application quits.
+The force feedack of the Sense Glove is achieved through its braking system. Through the SenseGlove_Object's wrapper functions, one is able to send the desired brake level to each individual finger. 
+
+The Sense Glove will keep giving the desired resistace level until it is given a new command or when the application quits.
 
 ### Parameters
 Brake Level : [0...100], where 0 represents no brake force, and 100 (%) represents the maximum brake force.
 
+### Functions
+
+
 ## Haptic Feedback
 Haptic Feedback is achieved through Buzz motors near the thimbles of the Sense Glove.
 
-Magnitude: [0...1] The maximum intensity of the buzz motor.
+### Parameters
+
+Magnitude: [0...100] The desired (maximum) intensity of the buzz motor.
 Pattern: 
 Duration:
