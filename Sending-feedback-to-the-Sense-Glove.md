@@ -7,19 +7,17 @@ The currently available `GloveFunctions` are:
 ## Force Feedback
 The force feedack of the Sense Glove is achieved through its braking system. Through the SenseGlove_Object's wrapper functions, one is able to send the desired brake level to each individual finger. 
 
-The Sense Glove will keep giving the desired resistace level until it is given a new command or when the application quits.
+The Sense Glove will keep giving the desired resistance level until it is given a new command or when the application quits.
 
 ### Parameters
 Brake Level : [0...100], where 0 represents no brake force, and 100 (%) represents the maximum brake force.
-
-### Functions
 
 
 ## Haptic Feedback
 Haptic Feedback is achieved through Buzz motors near the thimbles of the Sense Glove.
 
 ### Parameters
-
-Magnitude: [0...100] The desired (maximum) intensity of the buzz motor.
-Pattern: 
-Duration:
+Finger: [True, False] Indicates if this buzz motor command is meant for this finger, or if it should continue any previous pattern.
+Magnitude: [0...100] The desired (maximum) intensity of the buzz motor. 
+Duration: [1 ... 1500] The time (in ms) for the command to complete
+Pattern: Currently, only a `BuzzPattern.Constant` is available, where the buzz motors will vibrate at the desired magnitude for the duration.
