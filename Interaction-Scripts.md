@@ -1,4 +1,4 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation)*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Control Scripts*
 
 Used to create different types of interactions with the Sense Glove
 
@@ -10,12 +10,5 @@ Used to create different types of interactions with the Sense Glove
 |[SenseGlove_Hinge](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hinge)|An object that can rotate along a specific axis, assisted by Unity [HingeJoint](https://docs.unity3d.com/Manual/class-HingeJoint.html)s.|
 |[SenseGlove_Door](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Door)|A SenseGlove_Hinge with events for opened and closed, as well as optional spawnable contents.|
 |[SenseGlove_Dial](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Dial)|An objects that turns around a specific axis, used for UI or contol panel elements.|
-
-
-### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
-
-Used to disable / swap objects with a breakable SenseGlove_Material, and optionally play sound or particles.
-
-### [SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)
-
-Extends the SenseGlove_Breakable with the option to spawn 'shards' and with contents that become interactive when their container breaks.
+| [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)|Used to disable / swap objects with a breakable [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material), and optionally play sound or particles.|
+|[SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)|Extends the SenseGlove_Breakable with the option to spawn 'shards' and with contents that become interactive when their container breaks.|
