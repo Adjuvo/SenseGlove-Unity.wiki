@@ -37,74 +37,17 @@ Allows for Mesh Deformation of a GameObject based on a SenseGlove_Handmodel's fe
 
 
 
-## Hand Model Scripts
+## [Hand Model Scripts]((https://github.com/Adjuvo/SenseGlove-Unity/wiki/Hand Model Scripts)
 *Contains logic and for a Sense Glove hand model and its grabscripts*
 
-### [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)
-
-Abstract Script that collects the 'joints' of a virtual hand model and assigns the correct values from forearm to fingertip.
-
-### [SenseGlove_GrabScript](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabScript)
-
-A superclass for the two types of SenseGlove_GrabScripts.
-
-#### [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab)
-
-A grab-script based on colliders rather than buttons or gestures.
-
-#### [SenseGlove_PhysDebug](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysDebug)
-
-A debugger for the SenseGlove_PhysGrab script, used to visually indicate the state of each finger.
-
-### [SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch)
-
-Attached to the grab-script Colliders, remembers the last SenseGlove_Interactable object it touched.
-
-### [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
-
-A script that controls a hand-model prefab, which shows you the results of the kinematic equations.
-
-### [SenseGlove_Profile](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Profile)
-
-Manages user hand profiles in between sessions.
 
 
-## Interaction Scripts
+## [Interaction Scripts]()
 *Used to create different interactions with the Sense Glove*
 
-### [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable)
-
-An object that can be interacted with using the SenseGlove. Is extended to create Buttons, Pickups and Doors.
-
-### [SenseGlove_Grabable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Grabable)
-
-An object that can be picked up and thrown by a SenseGlove_GrabScript.
-
-### [SenseGlove_Drawer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Drawer)
-
-A grabable object that can only move along a specified axis.
-
-### [SenseGlove_Hinge](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hinge)
-
-Abstract class that allows a Sense Glove to rotate an object around a specified axis.
-
-### [SenseGlove_Door](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Door)
-
-An object that hinges around a specified axis, with optional grab handles.
-
-### [SenseGlove_Dial](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Dial)
-
-An objects that turns around a specific axis, used for UI or contol panel elements.
-
-### [SenseGlove_Breakable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Breakable)
-
-Used to disable / swap objects with a breakable SenseGlove_Material, and optionally play sound or particles.
-
-### [SenseGlove_BreakContainer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_BreakContainer)
-
-Extends the SenseGlove_Breakable with the option to spawn 'shards' and with contents that become interactive when their container breaks.
 
 ## [Control Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Control-Scripts)
+*Used to create tasks and logic using the Sense Glove*
 
 
 ## Utility Scripts
