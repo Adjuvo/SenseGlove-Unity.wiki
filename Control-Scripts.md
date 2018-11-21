@@ -1,7 +1,5 @@
 These scripts are used to create tasks and logic within the virtual world using the Sense Glove.
 
-*Used to create tasks or logic within the virtual world using the Sense Glove*
-
 |Script|Function|
 |---|---|
 |[SenseGlove_Detector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Detector)|A 'zone' to detect [SenseGlove_Handmodel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)s, based on their [feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback) colliders. Can be used to implement simple buttons.|
