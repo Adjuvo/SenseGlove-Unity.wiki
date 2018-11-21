@@ -37,7 +37,7 @@ Allows for Mesh Deformation of a GameObject based on a SenseGlove_Handmodel's fe
 
 
 
-## [Hand Model Scripts]((https://github.com/Adjuvo/SenseGlove-Unity/wiki/Hand Model Scripts)
+## [Hand Model Scripts]((https://github.com/Adjuvo/SenseGlove-Unity/wiki/Hand-Model-Scripts)
 *Contains logic and for a Sense Glove hand model and its grabscripts*
 
 
