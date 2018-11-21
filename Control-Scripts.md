@@ -1,4 +1,4 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation)*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Control Scripts*
 
 These scripts are used to create tasks and logic within the virtual world using the Sense Glove.
 
