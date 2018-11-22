@@ -1,14 +1,20 @@
 *[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Hand-Model-Scripts)*
 
-*Namespace: *
+*Namespace : UnityEngine / Parent Class : [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)*
 
-A type of HandModel for Augmented Reality (AR) that follows only glove hardware; with feedback colliders at the tips of the Thimbles (since, in AR, there is no need to visualize a hand that you can already see).
+## Description
 
-Parent Class : [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_HandModel)
-
+A type of HandModel for Augmented Reality (AR) that draws only the thimbles of the Sense Glove (since in AR, there is no need to render a hand model). It overrides the `UpdateHand` method of its parent class.
 
 ## Properties
-||Name|Description|
+|Type|Name|Description|
+|---|---|---|
+|Transform[5]|thimbles|The five end-effectors of the Sense Glove, who can be parented to pickup- and/or feedback colliders.|
+
+# Inherited Members
+
+## Properties
+|Type|Name|Description|
 |---|---|---|
 |SenseGlove_Object|senseGlove|The Sense Glove that controls this hand model. If no glove is assigned, the script will attempt to GetComponent from this object.|
 |bool|updateFingers|Whether or not to update the fingers of this Hand Model.|
@@ -26,6 +32,8 @@ Parent Class : [SenseGlove_HandModel](https://github.com/Adjuvo/SenseGlove-Unity
 
 |Type|Name|Description|
 |---|---|---|
-||UpdateHand(SenseGlove_Data)|Update the (absolute) finger orientations, which move realtive to the (absolute) wrist transform. Note: This method is called after UpdateWrist() is called.|
-||UpdateWrist(SenseGlove_Data)|Update the (absolute) wrist orientation, which moves realtive to the (absolute) lower arm transform. Note: This method is called before UpdateFingers() is called.|
+|-|UpdateHand(SenseGlove_Data)|Update the (absolute) finger orientations, which move realtive to the (absolute) wrist transform. Note: This method is called after UpdateWrist() is called.|
+|-|UpdateWrist(SenseGlove_Data)|Update the (absolute) wrist orientation, which moves realtive to the (absolute) lower arm transform. Note: This method is called before UpdateFingers() is called.|
 
+# Examples
+(W.I.P.)
