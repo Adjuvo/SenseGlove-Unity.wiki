@@ -1,6 +1,7 @@
 -    [Home](https://github.com/Adjuvo/SenseGlove-Unity/wiki)
 -    [Calibration](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Calibration)
 -    [Documentation](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation)
+-    [Class Index](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Class-Index)
 -    [Example Scenes](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Examples)
 -    [Changelog](https://github.com/Adjuvo/SenseGlove-Unity/wiki/ChangeLog)
 -    [F.A.Q.](https://github.com/Adjuvo/SenseGlove-Unity/wiki/F.A.Q.)
