@@ -1,4 +1,6 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > HandModel*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Hand-Model-Scripts)*
+
+*Namespace: *
 
 A type of HandModel for Augmented Reality (AR) that follows only glove hardware; with feedback colliders at the tips of the Thimbles (since, in AR, there is no need to visualize a hand that you can already see).
 
