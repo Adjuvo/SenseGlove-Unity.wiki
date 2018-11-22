@@ -5,10 +5,13 @@ Here, you can find [code documentation on our Sense Glove scripts](https://githu
 ## Tutorials
 
 Want to integrate the SenseGlove with your own project? Check out these guides:
-- [How to integrate the Sense Glove in your VR project](https://github.com/Adjuvo/SenseGlove-Unity/wiki/VR-Integration)
-- [How to integrate the Sense Glove in your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Using-the-SenseGlove_HandModel)
-- [How to send Haptic- and Force Feedback to the Sense Glove](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Sending-feedback-to-the-Sense-Glove)
-- [Working with Sense Glove Materials](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Working-with-Sense-Glove-Materials)
+
+|Tutorial|Description|
+|---|---|
+|[Getting Started](https://github.com/Adjuvo/SenseGlove-Unity/wiki/VR-Integration)|How to integrate the Sense Glove in your VR project.|
+|[Custom Hand Models](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Using-the-SenseGlove_HandModel)|How to control a custom hand model using the Sense Glove.|
+|[Sending Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Sending-feedback-to-the-Sense-Glove)|How to send your own Haptic- and Force Feedback to the Sense Glove.|
+|[SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Working-with-Sense-Glove-Materials)|Working with the SenseGlove_Material Script.|
 
 To increase the accuraccy of your Sense Glove, you must first calibrate its hand model. [Check out this guide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Calibration) to find out how.
 
