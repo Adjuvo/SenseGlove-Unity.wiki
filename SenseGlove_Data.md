@@ -1,3 +1,8 @@
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation)*
+
+*Namespace : UnityEngine / Parent Class : Object*
+
+## Description
 All of the data you can retrieve from the SenseGlove. 
 Most developers will make use of a combination of the `isRight`, `handAngles`, and `relativeWrist` variables. Check the [Creating your own hand model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Creating-your-own-hand-model) section for more information on how to use GloveData in your own hand model.
 
@@ -9,12 +14,12 @@ Any data that tells you something about the SenseGlove before making any of the 
 |Type|Name|Decription|
 |---|---|---|
 |bool|dataLoaded|Indicates if all glove-related data has been loaded from the device, and that the kinematic model is ready.|
-|GloveSide|isRight|Indicates if this is a right- or left handed Sense Glove.|
+|[GloveSide](https://github.com/Adjuvo/SenseGlove-Unity/wiki/GloveSide)|isRight|Indicates if this is a right- or left handed Sense Glove, or if it's side has not yet been determined.|
 |string|deviceId|Unique identifier for this SenseGlove.|
-|float|gloveVersion|The hardware (sub)version of the glove. Mk 30.01, for example.|
+|string|gloveVersion|The hardware (sub)version of the glove. "DK1", for example.|
 |float|firmwareVersion|The firmware version running on the glove Microcontroller. Version 2.19, for example.|
 
-### SenseGlove Data
+### Sense Glove Data
 All there is to know about the kinematic model of the fingers and thumb.
 
 |Type|Name|Description|
@@ -53,7 +58,16 @@ Wrist angles are stored as quaternions, though one can also access their Euler n
 |int|packetsPerSecond|The number of sensor packets received from the SenseGlove per second. Should be between 99-101.|
 |int|numberOfSensors|The amount of finger sensors in this Sense Glove.|
 
-## Working with SenseGlove_Data
+# Methods
+|Type|Name|Description|
+|---|---|---|
+|-|UpdateVariables(SenseGloveCs.GloveData data)|Updates the variables of the SenseGlove_Data, based on raw values recieved from the SenseGloveCs DLL.|
+|Vector3[]|TotalGloveAngles()|Retrieve the total glove angles recieved from the Sense Glove, in the x, y and z axis. Can be used for rudimentary gesture recognition.|
+|float[][]|GetFingerLengths()|Retrieve a 5x3 array containing the lengths of the finger bones, in mm.|
+|Vector3[]|GetJointPositions()|Retrieve the joint positions relative to the glove common origin.|
+
+
+# Working with SenseGlove_Data
 
 Note that both GloveData and SenseGlove_Data are copies from the GloveData contained within the DLL, and that any changes made to these objects will not be passed back to the SenseGlove object. If you wish to change any of the values within the SenseGlove (which you shouldn’t unless you know what you are doing), use the wrapper functions provided through the SenseGlove_Object script.
 
