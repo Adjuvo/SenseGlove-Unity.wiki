@@ -18,14 +18,33 @@ Represents an object that a [SenseGlove_Grabscript](https://github.com/Adjuvo/Se
 |(v) -|SetInteractable(bool)|Sets the object to be interactable (or not).|
 |(v) bool|CanInteract()|Check if this object can be interacted with at this moment.|
 |(v) bool|WithinBounds()|Check if this object is still within acceptable distance of the grabscript.|
-|-|BeginInteraction(SenseGlove_PhysGrab, bool)|Begin the interaction with a specific GrabScript, with an optional 'fromExternal' flag that tells the script that the function comes from something other than a GrabScript.|
-|-|EndInteraction(SenseGlove_PhysGrab, bool)|(Manually) End the interaction with this GrabScript, with an optional 'fromExternal' flag that tells the script that the function comes from something other than a GrabScript.|
-|(v) -|UpdateInteraction()|Called by the SenseGlove_GrabScriptGrab just after it has updated its own position. Ensures that this object always uses the latest reference.|
+|-|BeginInteraction(SenseGlove_GrabScript, bool)|Begin the interaction with a specific GrabScript, with an optional 'fromExternal' flag that tells the script that the function comes from something other than a GrabScript.|
+|-|EndInteraction(SenseGlove_GrabScript, bool)|(Manually) End the interaction with a specific GrabScript, with an optional 'fromExternal' flag that tells the script that the function comes from something other than a GrabScript.|
+|(v) -|UpdateInteraction()|Called by the SenseGlove_GrabScript just after it has updated its own position. Ensures that this object always uses the latest reference.|
 |(v) -|ResetObject()|Reset this object to its original state, position and rotation.|
-|(v) -|SaveTransform()|Save the current "state" (position, rotation, rigid body states) of the Interactable, to which it will return when ResetObject is called.|
+|(v) -|SaveTransform()|Save the current "state" (position, rotation, rigid body states) of this interactable, to which it will return when `ResetObject` is called.|
 |SenseGlove_GrabScript|GrabScript|Access the grabscript that is currently interacting with this object.|
-|(v) bool|InteractingWith(SenseGlove_GrabScript)|Check if this Interactable is (already) interacting with a specified grabscript.|
 |(v) bool|IsInteracting()|Check if this object is being interacted with.|
-|(v) bool|CanEndInteraction()|Whether or not this object wants interaction to end.|
-|-|TouchedBy(SenseGlove_Touch)|Called by SenseGlove_Touch when it touches an interactable. Informs this Interactable that it is being touched.|
-|-|TouchedBy(SenseGlove_Touch)|Called by SenseGlove_Touch when it touches an interactable. Informs this Interactable that it is no longer being touched|
+|(v) bool|InteractingWith(SenseGlove_GrabScript)|Check if this Interactable is (already) interacting with a specified grabscript.|
+|(v) bool|CanEndInteraction()|Whether or not this object wants interaction to end. Depends mostly on the ReleaseMethod|
+|-|TouchedBy([SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch))|Called by SenseGlove_Touch when it touches an interactable. Informs this Interactable that it is being touched.|
+|-|TouchedBy([SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch))|Called by SenseGlove_Touch when it touches an interactable. Informs this Interactable that it is no longer being touched|
+
+## Events
+||Name|Description|
+|---|---|---|
+|(e)|[InteractionBegun](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SG_InteractionArgs)|Fires after this interactable begins an interaction with a specific Grabscript.|
+|(e)|[InteractionEnded](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SG_InteractionArgs)|Fires after this interactable ends an interaction with a specific GrabScript.|
+|(e)|ObjectReset|Fires when this Object is reset to its original position.|
+|(e)|Touched|Fires when this Interactable is first touched by a Sense Glove_Touch collider.|
+|(e)|UnTouched|Fires when all colliders have stopped touching this Interactable.|
+
+# Implementation
+
+In order to implement an interactable, it is necessary to implement two abstract methods: 
+
+`protected abstract bool InteractionBegin(SenseGlove_GrabScript grabScript, bool fromExternal);`
+
+`protected abstract bool InteractionEnd(SenseGlove_GrabScript grabScript, bool fromExternal);`
+
+These methods are called when the `BeginInteraction`and `EndInteraction` Methods are called. If these methods return true, the `InteractionBegun` and `InteractionEnded` events are fired.
