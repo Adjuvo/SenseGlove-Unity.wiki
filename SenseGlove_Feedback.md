@@ -1,6 +1,6 @@
 *[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Feedback-Scripts)*
 
-*Namespace : UnityEngine / Parent Class : MonoBehaviour*
+*Namespace : UnityEngine / Parent Class : MonoBehaviour / Requires : SphereCollider*
 
 ## Description
 Attached to a sphereCollider to calculate the force feedback level based on the chosen method and the material properties of the touched object.
