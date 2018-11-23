@@ -1,9 +1,14 @@
-A class to recieve debug messages from both the SenseGloveCs.dll and the SenseGlove SDK. As a developer, you can control which of these messages end up on your console. Retrieving messages from the DLL automatically clears the messages from the buffer within. Adding more than one Debugger is therefore reduntant, and will not cause any duplicate messages to show up. 
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [Util](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Utility-Scripts)*
+
+*Namespace : UnityEngine / Parent Class : MonoBehaviour*
+
+## Description
+A class to recieve debug messages from both the SenseGloveCs.dll and the SenseGlove Unity SDK. As a developer, you can control which of these messages end up on your console.
 
 ## Properies
 |Type|Name|Description|
 |---|---|---|
-|SenseGloveCs.DebugLevel|dllEnabled|Determines the level of debug messages recieved from the SenseGloveCs dll, ranging from level 1 (Errors Only) to lvl 5 (device scanning). Higher levels of debugging also inlude the messages from lower levels.|
+|SenseGloveCs.DebugLevel|debugLevel|Determines the level of debug messages recieved from the SenseGloveCs dll, ranging from disabled to reporting which connections are found and enabled. Higher levels of debugging also inlude the messages from lower levels.|
 |bool|unityEnabled|Enable or disable debug messages from the SenseGlove Unity SDK.|
 
 ## Methods
