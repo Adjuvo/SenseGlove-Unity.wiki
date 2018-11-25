@@ -1,11 +1,9 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > HandModel*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [HandModel](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Hand-Model-Scripts)*
 
-A superclass that contains all shared methods and properties for grabscripts using the SenseGlove. In doing so, gesture-based, physics-based, and even custom grabscripts can all interact with [SenseGlove_Interactable ](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable) scripts.
+*Namespace : UnityEngine / Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)*
 
-Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
-
-## Subclasses
--    [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab), pick up objects based on colliders on the virtual hand.
+## Description
+An abstract class that contains all shared methods and properties for grabscripts using the SenseGlove. In doing so, gesture-based, physics-based, and even custom grabscripts can all interact with [SenseGlove_Interactable ](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable) scripts. See also; [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab).
 
 ## Properties
 ||Name|Description|
@@ -23,10 +21,13 @@ Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBeha
 |Vector3|GetAngularVelocity()|Retrieve the (x,y,z) angular velocity of this grabscript's grabReference.|
 ||SetStable(bool)|Manually tell this grabscript it is stable.|
 |bool|IsStable()|Check if the grabscript's reference's tracking is stable.|
-|(a)|Setup()|Run setup on this grabscript; creating and/or resizing the proper colliders etc.|
-|(a)|ManualRelease([float])|Force this grabscript to release the object(s) is it currently holding, if any. Optionally specify the time before it can pick up objects again.|
+|(a) -|Setup()|Run setup on this grabscript; creating and/or resizing the proper colliders etc.|
+|(a) -|ManualRelease([float])|Force this grabscript to release the object(s) is it currently holding, if any. Optionally specify the time before it can pick up objects again.|
 |(a) bool|CanInteract()|Check if this grabscript can currently grab an object.|
-|(a) SenseGlove_Interactable[]|HeldObjects()|Returns an array of objects that this SenseGlove_grabscripts is holding.|
+|(v) SenseGlove_Interactable[]|HeldObjects()|Returns an array of objects that this SenseGlove_grabscripts is holding.|
 |(a) bool|IsGrabbing()|Returns true if this grabscript is currently holding an object.|
 |(a) bool|IsTouching()|Returns true if the grabscript is touching an object.|
 |(a)|ClearHeldObjects()|Remove any references to held objects, restoring the GrabScript as though it has not touched anything yet.|
+|(a)|UpdateGrabScript()|Update the Grabscript logic; called automatically every Update() frame.|
+|(v) bool|||
+|(v) bool|WantsRelease(SenseGlove_Interactable)| Check if an object wants to be released [Should be moved to the SenseGlove_Interactable]|
