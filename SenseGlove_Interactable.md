@@ -5,6 +5,8 @@
 ## Description
 Represents an object that a [SenseGlove_Grabscript](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Grabscript) can interact with. Extended by most of the Interaction scripts.
 
+See also: [SenseGlove_Grabable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Grabable), [SenseGlove_Dial](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Dial), [SenseGlove_Drawer](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Drawer), [SenseGlove_Hinge](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Hinge), [SenseGlove_GrabZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_GrabZone)
+
 ## Properties
 |Type|Name|Description|
 |---|---|---|
