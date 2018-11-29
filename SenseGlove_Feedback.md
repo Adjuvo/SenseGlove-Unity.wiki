@@ -31,5 +31,11 @@ The SenseGlove_Feedback collider is automatically assigned a kinematic Rigidbody
 |bool|IsTouching(GameObject)|Check if this SenseGlove_Touch is touching a specific object.|
 |GameObject|TouchObject()|Returns the object that this collider is touching. Usually to check if it is also touched by other colliders.|
 
+## Events
+||Name|Description|
+|---|---|---|
+|(e)|GloveDetected|Fires when the activationThreshold and activationTime have been reached.|
+|(e)|GloveRemoved|Fires when the Sense Glove colliders have left the zone.|
+
 # Examples
 (W.I.P.)
