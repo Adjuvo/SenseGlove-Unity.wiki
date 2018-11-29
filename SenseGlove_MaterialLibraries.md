@@ -9,6 +9,6 @@ Static class to keep track of all the material libraries that have been loaded i
 ## Methods
 |Type|Name|Description|
 |---|---|---|
-|(s)|LoadLibrary(string, string)|Load a materials library file from a specific directory.|
+|(s) -|LoadLibrary(string, string)|Load a materials library file from a specific directory.|
 |(s) MaterialProps|GetMaterial(string)|Retrieve the Material Properties of a SenseGlove_Material, based on its materialName|
-|(s)|ClearLibraries()|Clear the libraries & loaded materials, allowing one to load new properties.|
+|(s) -|ClearLibraries()|Clear the libraries & loaded materials, allowing one to load new properties.|
