@@ -1,11 +1,13 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Util*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [Util](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Utility-Scripts)*
 
-Manages Calibration Profiles of different users for a single SenseGlove_Object.
-This script must be attached to a GameObject with a SenseGlove_Object attached, and only one of these scripts can be added to the same GameObject.
+*Namespace : UnityEngine / Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) / Requires : [SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object)*
 
-*With a number of changes to the Sense Glove Solving Algorithms and Calibration arhitecture, this script is due for high maintenance, and is not included in the SDK (v0_20).
+## Description
 
-Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
+Manages Calibration Profiles of different users for a single [SenseGlove_Object](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Object). This script must be attached to a GameObject with a SenseGlove_Object attached, and only one of these scripts can be added to the same GameObject.
+
+*With a number of changes to the Sense Glove Solving Algorithms and Calibration arhitecture, this script is due for high maintenance, and is not included in the SDK (v0_20 an v1.0).
+
 
 ## Properties
 |Type|Name|Description|
