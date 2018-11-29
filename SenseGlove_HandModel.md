@@ -5,6 +5,8 @@
 ## Description
 An abstract class with many virtual methods, which is used to assign the proper joint angles calculated by the Sense Glove; from forearm to fingertips. The _HandModel class is also responsible for collecting motor levels from its [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback) scripts, and sending these to the Sense Glove.
 
+When looking for an easy way to implement a HandModel controlled by the Sense Glove, check out the [SenseGlove_VirtualHand](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_VirtualHand) script.
+
 See also: [SenseGlove_VirtualHand](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_VirtualHand), [SenseGlove_WireFrame](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_WireFrame)
 
 ## Properties
