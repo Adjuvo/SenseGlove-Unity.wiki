@@ -57,7 +57,7 @@ You can find its source code [here](https://github.com/Adjuvo/SenseGlove-Unity/b
 |---| --- | --- |
 |(e)|GloveLoaded|Called when this script is assigned a Sense Glove via the SenseGlove_DeviceManager.|
 |(e)|GloveUnLoaded|Called when the SenseGlove_DeviceManager unlinks the Sense Glove from this object.|
-|(e)|OnCalibrationFinished|Occurs when the finger calibration is finished. Passes the old and new GloveData as arguments.|
+|(e)|[OnCalibrationFinished](https://github.com/Adjuvo/SenseGlove-Unity/wiki/GloveCalibrationArgs)|Occurs when the finger calibration is finished. Passes the old and new GloveData as arguments.|
 
 # Examples
 Drag this script into your scene, and you can access a single Sense Glove’s data. When the GloveReady flag is set to true, a GloveLoaded event fires, notifying subscribers that a connection has been made. After that, this class retrieves the latest variables every `Update()`, which can be retrieved using the `GloveData` accessor.
