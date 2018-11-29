@@ -6,17 +6,16 @@
 Creates a zone that extends its [SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable) methods to other objects, essentially creating a handle for (multiple) other Interactables.
 
 ## Properties
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |SenseGlove_Interactable[]|connectedTo| The Interactables that this Grabzone is connected to.|
 
 ## Methods
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |bool|ConnectTo(SenseGlove_Object)|Connect a new Interactable to this GrabZone. Returns true if succesful.|
 
 # Inherited Members
-
 
 ## Properties
 |Type|Name|Description|
@@ -51,3 +50,6 @@ Creates a zone that extends its [SenseGlove_Interactable](https://github.com/Adj
 |(e)|ObjectReset|Fires when this Object is reset to its original position.|
 |(e)|Touched|Fires when this Interactable is first touched by a Sense Glove_Touch collider.|
 |(e)|UnTouched|Fires when all colliders have stopped touching this Interactable.|
+
+# Examples
+(W.I.P.)
