@@ -1,11 +1,13 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Feedback*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Feedback-Scripts)*
+
+*Namespace : UnityEngine / Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)*
+
+## Description
 
 Contains material properties that are assigned to a GameObject. Any gameObject that has a SenseGlove_Material attached will trigger the [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback) colliders.
 
-Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
-
 ## Properties
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |[VirtualMaterial](https://github.com/Adjuvo/SenseGlove-Unity/wiki/VirtualMaterial)|material|The material-type of the SenseGlove_Material. Determines which options are shown in the inspector.|
 |**Database Properties**||When loading material from external .txt|
@@ -25,16 +27,16 @@ Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBeha
 |int|minimumFingers|Determines how many fingers (aside from the thumb) must have broken the object before it actually yields.|
 
 ## Methods
-||Name|Description|
+|Type|Name|Description|
 |---|---|---|
 |bool|IsBroken()|Check if this material is broken|
 |bool|Unbreak()|Unbreak the material, allowing it to give feedback and raise the break event again.|
 |int|CalculateForce(float)|Calculate the Force Feedback Level based on how far inside the collider we are. Used when the ForceFeedbackType is set to MaterialBased.|
 |int|CalculateHaptics()|Calculate the haptic pulse based on material properties.|
-||LoadMaterialProps(VirtualMaterial)|Load the hard-coded properties of the chosen material|
-|s int|CalculateResponseForce(float, int, float)|The actual method to calculate response force, used by both default and custom materials.|
+|-|LoadMaterialProps(VirtualMaterial)|Load the hard-coded properties of the chosen material|
+|(s) int|CalculateResponseForce(float, int, float)|The actual method to calculate response force, used by both default and custom materials.|
 
 ## Events
 ||Name|Description|
 |---|---|---|
-||MaterialBreaks|Fires when the material breaks under the conditions set through the Material Properties.|
+|(e)|MaterialBreaks|Fires when the material breaks under the conditions set through the Material Properties.|
