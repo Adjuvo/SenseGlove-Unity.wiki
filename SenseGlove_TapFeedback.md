@@ -8,7 +8,7 @@ A WIP Script that allows one to feel 2nd order feedback: Vibration when a tool t
 ## Properties
 |Type|Name|Description|
 |---|---|---|
-|[SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable|linkedObject|The object which to test for 2nd Order feedback.|
+|[SenseGlove_Interactable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Interactable)|linkedObject|The object which to test for 2nd Order feedback.|
 |int|buzzMagnitude|The Magnitude (0..100%) of vibration feedback on a hit.|
 |int|buzzTime|The time in ms to pulse the Buzz Motors for on a hit.|
 
