@@ -27,6 +27,6 @@ An abstract class that contains all shared methods and properties for grabscript
 |(v) SenseGlove_Interactable[]|HeldObjects()|Returns an array of objects that this SenseGlove_grabscripts is holding.|
 |(a) bool|IsGrabbing()|Returns true if this grabscript is currently holding an object.|
 |(a) bool|IsTouching()|Returns true if the grabscript is touching an object.|
-|(a)|ClearHeldObjects()|Remove any references to held objects, restoring the GrabScript as though it has not touched anything yet.|
-|(a)|UpdateGrabScript()|Update the Grabscript logic; called automatically every Update() frame.|
+|(a) -|ClearHeldObjects()|Remove any references to held objects, restoring the GrabScript as though it has not touched anything yet.|
+|(a) -|UpdateGrabScript()|Update the Grabscript logic; called automatically every Update() frame.|
 |(v) bool|EndInteraction(SenseGlove_Interactable)|If this Grabscript is holding the specified Interactable, end the interaction.|
