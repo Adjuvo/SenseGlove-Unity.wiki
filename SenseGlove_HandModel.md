@@ -33,8 +33,8 @@ Can be called from external Scripts
 
 |Type|Name|Description|
 |---|---|---|
-|(v) -|UpdateHand(SenseGlove_Data)|Update the (absolute) finger orientations, which move realtive to the (absolute) wrist transform. Note: This method is called after UpdateWrist() is called.|
-|(v) -|UpdateWrist(SenseGlove_Data)|Update the (absolute) wrist orientation, which moves realtive to the (absolute) lower arm transform. Note: This method is called before UpdateFingers() is called.|
+|(v) -|UpdateHand([SenseGlove_Data](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Data))|Update the (absolute) finger orientations, which move realtive to the (absolute) wrist transform. Note: This method is called after UpdateWrist() is called.|
+|(v) -|UpdateWrist([SenseGlove_Data](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Data))|Update the (absolute) wrist orientation, which moves realtive to the (absolute) lower arm transform. Note: This method is called before UpdateFingers() is called.|
 |(v) -|ClearFeedback()|Clear refrences of what this hand model is touching, resetting the feedback parameters.|
 |(v) -|CalibrateWrist()|Calibrate the wrist model of this handModel.|
 
