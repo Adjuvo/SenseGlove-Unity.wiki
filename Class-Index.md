@@ -6,7 +6,7 @@ All classes within the Unity SDK, sorted by name
 - [SenseGlove_Data](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Data)
 - [SenseGlove_Debugger](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Debugger)
 - [SenseGlove_Detector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Detector)
-- [SenseGlove_DeviceManager](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Manager)
+- [SenseGlove_DeviceManager](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DeviceManager)
 - [SenseGlove_DropZone](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_DropZone)
 - [SenseGlove_Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Feedback)
 - [SenseGlove_FingerDetector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_FingerDetector)
