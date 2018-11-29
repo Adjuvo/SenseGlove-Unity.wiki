@@ -1,8 +1,10 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > HandModel*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [Hand Model](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Hand-Model-Scripts)*
 
-A script used to Debug the SenseGlove_PhysGrab; combining different aspects (collision detection, gesture recognition) to and visualizing their output. As expected, this script must be attacked to an object with a SenseGlove_PhysGrab script attached in order to work.
+*Namespace : UnityEngine / Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) / Requires : [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab)*
 
-Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
+## Description
+A script used to Debug the [SenseGlove_PhysGrab](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_PhysGrab) script; combining different aspects (collision detection, gesture recognition) to and visualizing their output. As expected, this script must be attached to an object with a SenseGlove_PhysGrab script attached in order to work.
+
 
 ## Properties
 |Type| Name | Description |
@@ -14,7 +16,7 @@ Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBeha
 ## Methods
 |Type| Name | Description |
 |---|---|---|
-||UpdateDebugger()|Update both the Intention and Touch debugging. |
-||UpdateIntention()|Update the debug visualization of the intention of the attached Grabscript.|
-||UpdateTouch()|Update the debug visualization depending on the Touch scripts and debugMode.|
-||SetDebugMode(PickupDebug)|Change the debugMode to the desired PickupDebug via Code.|
+|-|UpdateDebugger()|Update both the Intention and Touch debugging. |
+|-|UpdateIntention()|Update the debug visualization of the intention of the attached Grabscript.|
+|-|UpdateTouch()|Update the debug visualization depending on the Touch scripts and debugMode.|
+|-|SetDebugMode([PickupDebug](https://github.com/Adjuvo/SenseGlove-Unity/wiki/PickupDebug))|Change the debugMode to the desired PickupDebug via Code.|
