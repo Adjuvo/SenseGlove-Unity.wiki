@@ -1,8 +1,9 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Feedback*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [Feedback](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Feedback-Scripts)*
 
+*Namespace : UnityEngine / Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html) / Requires : [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material)*
+
+## Description
 A class that can hook itself up to a [SenseGlove_Material](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Material) and deform its mesh to create visual feedback.
-
-Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
 
 ## Properties
 |Type|Name|Description|
@@ -14,7 +15,7 @@ Parent Class : [Monobehaviour](https://docs.unity3d.com/ScriptReference/MonoBeha
 ## Methods
 |Type|Name|Description|
 |---|---|---|
-||SetDeform(bool)|Enable / Disable mesh deformation of this script. Default set to true.|
+|-|SetDeform(bool)|Enable / Disable mesh deformation of this script. Default set to true.|
 |bool|SameVertex(Vector3, Vector3)|Check if one Vertex equals another.|
-||AddDeformation(Vector3, Vector3, float)|Add a deformation to the queue, to be applied during the next mesh update. Called by the SenseGlove_Feedback scripts.|
-||ResetMesh()|Reset the mesh to its original state.|
+|-|AddDeformation(Vector3, Vector3, float)|Add a deformation to the queue, to be applied during the next mesh update. Called by the SenseGlove_Feedback scripts.|
+|-|ResetMesh()|Reset the mesh to its original state.|
