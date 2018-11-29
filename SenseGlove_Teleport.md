@@ -1,6 +1,9 @@
-*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > Controls*
+*[Scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation) > [Controls](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Control-Scripts)*
 
-Attach this object to a SenseGlove_HandModel to allow it to teleport around a room. It relies on the logic from a [SenseGlove_FingerDetector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_FingerDetector) (for now).
+*Namespace : UnityEngine / Parent Class : MonoBehaviour*
+
+## Description
+Attach this object to a SenseGlove_HandModel to allow the user to teleport around a room. It relies on the logic from a [SenseGlove_FingerDetector](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_FingerDetector) (for now).
 
 ## Properties
 |Type|Name|Description|
@@ -23,13 +26,13 @@ Attach this object to a SenseGlove_HandModel to allow it to teleport around a ro
 ## Methods
 |Type|Name|Description|
 |---|---|---|
-||SetPointer(bool)| Set the pointer and its active indicator to true/false.|
-||SetHighlights(bool)|Activate / Deactivate the teleport HighLights|
-||ActivateTeleporter()|Activate the teleporter manually, untill you call a disable function.|
-||DisableTeleporter()|Disable the teleporter untill you call ActivateTeleport.|
+|-|SetPointer(bool)| Set the pointer and its active indicator to true/false.|
+|-|SetHighlights(bool)|Activate / Deactivate the teleport HighLights|
+|-|ActivateTeleporter()|Activate the teleporter manually, untill you call a disable function.|
+|-|DisableTeleporter()|Disable the teleporter untill you call ActivateTeleport.|
 |bool|CalculateDesiredPos(out Vector3)|Calculates the desired position of the teleporter based on the chosen PointerOption |
-||Teleport()|Teleport to the position of the endPointTracker, but only if it is active on a valid position.|
-||Teleport(Vector3)|Set the position of the CameraRig so that the HMD is at the new desired location.|
+|-|Teleport()|Teleport to the position of the endPointTracker, but only if it is active on a valid position.|
+|-|Teleport(Vector3)|Set the position of the CameraRig so that the HMD is at the new desired location.|
 |bool|ShouldActivate()|Returns true if the laser should activate.|
 |bool|ShouldTeleport()|Returns true if we should teleport.|
 |bool|IsActive()|Check if the teleporter is currently active.|
