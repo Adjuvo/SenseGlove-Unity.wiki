@@ -28,7 +28,7 @@ See also: [SenseGlove_Grabable](https://github.com/Adjuvo/SenseGlove-Unity/wiki/
 |SenseGlove_GrabScript|GrabScript|Access the grabscript that is currently interacting with this object.|
 |(v) bool|IsInteracting()|Check if this object is being interacted with.|
 |(v) bool|InteractingWith(SenseGlove_GrabScript)|Check if this Interactable is (already) interacting with a specified grabscript.|
-|(v) bool|CanEndInteraction()|Whether or not this object wants interaction to end. Depends mostly on the ReleaseMethod|
+|(v) bool|EndInteractAllowed()|Check if this interactable allows a grabScript to end an interaction, based on its interaction parameters.|
 |-|TouchedBy([SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch))|Called by SenseGlove_Touch when it touches an interactable. Informs this Interactable that it is being touched.|
 |-|TouchedBy([SenseGlove_Touch](https://github.com/Adjuvo/SenseGlove-Unity/wiki/SenseGlove_Touch))|Called by SenseGlove_Touch when it touches an interactable. Informs this Interactable that it is no longer being touched|
 
