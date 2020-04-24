@@ -10,6 +10,6 @@ The Inertial Measurement Unit (IMU) inside the SenseGlove knows nothing about th
 
 ![Wrist Calibration.](https://github.com/Adjuvo/SenseGlove-Unity/blob/master/Images/Wrist%20Calibration.png?raw=true)
 
-The wrist calibration can be called via the ~SG_HandAnimator~ script's `CalibrateWrist()` function.
+The wrist calibration can be called via the `SG_HandAnimator` script's `CalibrateWrist()` function.
 The calibration method is called automatically when connecting to a SenseGlove. 
 
