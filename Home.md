@@ -1,15 +1,9 @@
 Welcome to the SenseGlove Unity wiki!
 Here, you can find [how to access code documentation on our Sense Glove scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation), as well as tutorials to help you make the most out of your Sense Glove.
 
-
 ## Tutorials
 
-Want to integrate the SenseGlove with your own project? Check out these guides:
-
-|Tutorial|Description|
-|---|---|
-|[Getting Started](https://github.com/Adjuvo/SenseGlove-Unity/wiki/VR-Integration)|How to integrate the Sense Glove in your VR project.|
-
+Want to integrate the SenseGlove with your own project? [Check out these guides](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Tutorials).
 
 ## F.A.Q.
 
