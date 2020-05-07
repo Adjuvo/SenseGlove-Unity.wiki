@@ -1,4 +1,4 @@
-1. Delete ‘old’ SenseGlove folder, and import v1.2
+First, delete ‘old’ SenseGlove folder, and import v1.2
 
 In you script’s that use the SenseGlove SDK
 1. Find and Replace “SenseGlove_Object” with “SG_SenseGloveHardware”
