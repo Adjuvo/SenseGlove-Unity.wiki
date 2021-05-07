@@ -5,6 +5,8 @@ Here, you can find [how to access code documentation on our Sense Glove scripts]
 
 Want to integrate the SenseGlove with your own project? [Check out these guides](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Tutorials).
 
+[How to work with SenseCom](https://github.com/Adjuvo/SenseGlove-API/wiki/SenseCom---Installation-&-Instructions)
+
 ## F.A.Q.
 
 Having problems with your SenseGlove? Check out our [Frequently Asked Questions](https://github.com/Adjuvo/SenseGlove-Unity/wiki/F.A.Q.) section.
