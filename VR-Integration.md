@@ -4,8 +4,9 @@ The Sense Glove SDK does not rely on any 3rd party plugins, and is designed to w
 
 ## Setting Up
 [![Link to YT Video](https://img.youtube.com/vi/okSigP6aztE/0.jpg)](https://www.youtube.com/watch?v=okSigP6aztE)
+[![Link to YT Video](https://img.youtube.com/vi/AqDQuS2Xvhk/0.jpg)](https://www.youtube.com/watch?v=AqDQuS2Xvhk)
 
-The image above links to a tutorial video. If you prefer written instructions, keep on reading.
+The images above link to tutorial videos. If you prefer written instructions, keep on reading.
 
 ### Set up your VR scene
 Set up your VR project as per the instructions of your system. For example, you could use an HTC Vive HMD, the plugin of which can be found [here](https://www.assetstore.unity3d.com/en/#!/content/32647). 
