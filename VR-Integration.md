@@ -3,8 +3,8 @@ This guide will help you set up the Sense Glove in your Virtual Reality (VR) pro
 The Sense Glove SDK does not rely on any 3rd party plugins, and is designed to work in any 3D Unity project, both with and without VR. Therefore, it does not come with any VR toolkits, such as Valve's SteamVR plugin. These will need to be installed seperately.
 
 ## Setting Up
-[![Link to YT Video](https://img.youtube.com/vi/okSigP6aztE/0.jpg)](https://www.youtube.com/watch?v=okSigP6aztE)
-[![Link to YT Video](https://img.youtube.com/vi/AqDQuS2Xvhk/0.jpg)](https://www.youtube.com/watch?v=AqDQuS2Xvhk)
+[![Installation Instructions](https://img.youtube.com/vi/okSigP6aztE/0.jpg)](https://www.youtube.com/watch?v=okSigP6aztE)
+[![Linking your gloves to VR](https://img.youtube.com/vi/AqDQuS2Xvhk/0.jpg)](https://www.youtube.com/watch?v=AqDQuS2Xvhk)
 
 The images above link to tutorial videos. If you prefer written instructions, keep on reading.
 
