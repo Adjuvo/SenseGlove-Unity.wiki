@@ -1,7 +1,7 @@
 Welcome to the SenseGlove Unity wiki!
 Here, you can find [how to access code documentation on our Sense Glove scripts](https://github.com/Adjuvo/SenseGlove-Unity/wiki/Documentation), as well as tutorials to help you make the most out of your Sense Glove.
 
-#SGDocs
+# SGDocs
 Good news, everyone! We're now hosting [docs.senseglove.com](https://senseglove.gitlab.io/SenseGloveDocs/unity/overview.html)! This documentation page will cover all SenseGlove APIs and Hardware guides. the link will stake you straight to the Unity Plugin section.
 
 ## Tutorials
