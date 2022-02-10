@@ -1,10 +1,181 @@
+# Changelog
+All notable changes to the SenseGlove Prefabs will be documented in this file.
+
+You are currently using version 2.2
+
+
+## [v2.2] - 2022-02-07
+Major Manipulation and TrackedHands overhaul.
+Use best practices for updating, and take into account that some script ID's may have changed.
+
+### Added
+- IHandPoseProvider interface that represents a device which outputs SG_HandPose data. If you have a device that outputs SG_HandPoses, it can be made compatible with this new system.
+- IHandFeedbackDevice interface, representing a device that can receive SenseGlove Haptic commands.
+- SG_ScriptDetector class to keep track of which colliders are colliding with a RigidBody, and which Monobehaviour Script they belong to. Re-Used multiple times in several detection scripts.
+- SG_Activator utility script that can be used to toggle groups of GameObjects, MeshRenderers and Monobehaviour Scripts. Used as a "middle man" between SG Scripts and object highlight components.
+- SG_SmoothMovement script that allows one to define a time and animationCurve to LERP a position and rotation based on a starting- and end location and an elapsedTime. Optional component for SnapZones to smoothly fly from the hand to the target location.
+- SG_PrecisePlaceZone - Extends the SG_SnapDropZone, but the object must match an specific position and/or rotation before snapping. Used for more precise assembly tasks. 
+- SG_PassThroughColliders and SG_PassthroughLayer scripts. The former detects non-trigger colliders, while the latter uses this information to prevent the fingers from passing though them.
+- SG_HandPoser3D script, which use used to position 21 joints of the hand in 3D space, based on a HandPose, with optional visible lines between them. Used for positioning colliders, and could be used for generalizing SenseGlove output: Not sure when to do with a SG_HandPose? Throw it into a SG_HandPoser3D and use its Transforms.
+- SG_GrabPoint, which replaces SG_GrabZone. Can be attached to an SG_Grabable to give it 'handles', each with their own snap and grab properties.
+
+### Changed
+- Changed around the Plugins folder to prevent Android Build errors.
+- SG_HandPoses now also contain Wrist Position & Rotation data.
+- To reflect this change, SG_TrackedHand script no longer has a TrackedObject and HardwareType, those are now integrated into the SG_HapticGlove script.
+- SG_TrackedHand can now accept any kind of IHandPoseProvider as input, and output its haptics to any kind of IHandFeedbackDevice. Because Unity does not allow direct linking to interfaces, you now instead assign a GameObject via the handTrackingSource and hapitcsSource parameters, from which we'll try to collect it. They can be the same object, or different ones.
+- SG_TrackedHand now also implements the IHandPoseProvider and IHandFeedbackDevice functions, passing them through to whatever device its connected to.
+- SG_TrackedHand now holds information on three separate SG_HandPoses: The Real Hand Pose; which is composed of the hand location & finger tracking in the real world ()Used to determine intent). The Virtual Pose, which uses the real world finger tracking, but the hand location as determined by the Physics engine and Grabable object(s) (Used for FFB / Grab colliders). Finally, the Render Pose, which combines the virtual hand location with the finger pose determined by a grabbed object (animation overrides), or the FingerPassThrough Layer (don't flex through objects). Each of these poses it represented by a series of transforms positioned using a SG_HandPoser3D script.
+- SG_HapticGlove now uses a built-in HapticStream to 'flatten' commands at the end of each frame.
+- SG_Interactables can now be held by one or more GrabScripts, as opposed to only one.
+- The Basic SG_Interactable is no longer abstract, and can be added to objects. It will be detected by SG_GrabScripts, without actually parenting, moving or scaling it. Replaces the SG_DetectGrab script.
+- SG_GrabScripts are optimized to be able to grab 1 (one) SG_Interactable at a time.
+- SG_HandRigidBodies scripts on the "PhysicsTracking" and "RigidBody" layers have been combined into the SG_HandPhysics script. That script is responsible for moving the hand's Physics Colliders and handling collision detection.
+- SG_PhysicsGrab has been reworked. Releasing objects is now "gesture-based", preventing Snapped objects from falling down immediately after being picked up: Opening the hand slightly from where you grabbed it or opening the hand fully releases held objects.
+- Fixed Example 01_HandLayers to reflect the new Hand layer setup.
+
+### Fixed
+- Unity 2019+ fires and additional OnTriggerExit, OnTriggerEnter event when changing an object's IsKinematic value, causing issues in the SG_HoverCollider, SG_DropZone, and SG_HandDetector class. Should no longer occus, save for a known bug with the HandDetectors.
+
+### Known Bugs
+- SG_HandDetector Scripts not registering OnTriggerExit for 1-4 colliders if a hand is removed while holding an SG_Grabable.
+
+-------------------------------------------------------------------------------------------------------
+
+## [v2.1] - 2021-10-22
+SenseCom Updates, Minor bug fixes.
+
+### Added
+- SenseCom "Help" button in the top left, which is used to debug your system connections. When your gloves are not recognized by Windows, for example.
+- SenseCom support for Linux (beta).
+- SenseCom .apk for Android devices. Useful for debugging connections within your Quest 2 or Pico Neo 2.
+
+### Fixed
+- Bug where the basic CalibrationVoid was missing a reference to the ResetSphere.
+- Nova Gloves can now properly parse IMU corrections in Quaternions. Before, they only accepted Euler angles, resulting in odd IMU rotations.
+
+-------------------------------------------------------------------------------------------------------
+
+## [v2.0] - 2021-05-07
+Communications overhaul, Nova Integration.
+
+- SenseGlove communications are now handled through an external program called SenseCom. This program acts as an indicator of the connection states of your gloves. Should elliminate startup times and Unity hanging due to connection issues.
+- When upgrading to v2.0 from any other version, one should delete their SenseGlove folder prior to importing the new assets.
+
+### Added
+- SG_HandPose - Contains all data you need to animate a hand in Unity. Used by the SG_HandAnimator. 
+- SG_HandProfiles - A mostly static script that keeps track of your user's left- and right hand profiles, which are stored in MyDocuments/SenseGlove.
+- SG_Connections - Ensures SenseCom is running (on Desktop) and manages Unity/Java handling on Android. Automatically added into the scene when needed.
+- SG_Waveform - Allows you to draw a vibration effect, intensity over time, using Unity AnimationCurves. Can be sent to a Glove. Example included.
+- SG_ConfirmZone - A more advanced form of the SG_HandDetector with some added UI and prevention of accidental (re)activation.
+
+- SG_HandComponent - A base class for all 'hand layers' to inherit from. Allows access form any layer to the glove hardware or any other layer.
+- SG_StatusIndicator - Allows us to change the material of our HandModel to match it's state (Disconnected, calibration, idle)
+- SG_StopFingers - Stops animation of a finger when its SG_FingerFeedbackScript touches a collider marked with SG_Material.
+- SG_GestureLayer - Allows the detection of static gestures by looking at finger flexion, normalized between 0 (fingers extended) and 1 (finger fully flexed).
+- SG_CalibrationSequence - A way to mange a calibration process from Unity. Attached to the Hand Prefab by default, though it can exist anywhere in your scene.
+- SG_VR_CalibrationMenu - Uses ConfirmZones to create a 3D UI around the SG_CalibrationSequence.
+
+- SG_VR_Rig - Utility Script to indicate which components in the scene make up a VR setup. Used by the SG_User to automatically assign the correct tracking objects and offsets for an SG_TrackedHand.
+- SG_VR_Setup - Use this script when you have multiple VR Rigs in one scene to autmatically detect which one is connected to you system.
+- SG_VR_RoomSetup - Exposes functions to recenter the user at a specific location, with optional parmeters. Requires either SG_VR_Rig or SG_VR_Setup.
+
+### Changed
+- SG_SenseGloveHardware has been changed to SG_HapticGlove, which is a wrapper for any kind of HapticGlove from SenseGlove. Works both for SenseGlove and Nova.
+- SG_HapticGloves will check for Hardware on their own, as opposed to relying on the SG_DeviceManager, which has been removed.
+- Removed SG_SenseGloveData. Instead, you now request the specific data you want from the HapitcGlove class. This includes (but is not limited to) Hand Pose, IMU rotation and (Normalized) finger flexion.
+- SG_User now plays a more active role: It can show / hide hands based on their connection states.
+- SG_Material now uses AnimationCurves to 'draw' the "Force-Response vs Collider Penetration" ratio, instead of it being a linear relation between MaxForceDist and MaxForce.
+- SG_AutoHandAnimation renamed to SG_HandAnimator. Now allows you to enable / diable animation of specific fingers.
+- Calibration is now run though a SG_CalibrationSequence, which collects data while your user is moving their fingers. After 10 seconds, it automatically finishes.
+
+### Fixed
+- Unity freezing when connecting to non-senseglove or duplicate bluetooth ports.
+- SG_BasicFeedback scripts triggering when impacting with the Rigidbodies of a hand.
+- The SG_TrackedHand getting stuck behind objects.
+
+-------------------------------------------------------------------------------------------------------
+
+## [v1.2] - 2020-04-22
+Hand Model overhaul, script renaming and calibration scene
+
+All "SenseGlove_" prefixes have been shortended to "SG_" to increase readability and to speed up searches. Some script names have been changed to better describe their function. All SenseGlove related classes have been put under the SG namespace.
+When upgrading to v1.2 from any other version, one should delete their SenseGlove folder prior to importing the new assets.
+
+### Added
+- Several new (sub) folders to better structure the package.
+- Calibration folder, which contains a Scene to calibrate the Interpolation solver. This data is stored on disk, and is thereafter used by other programs using SenseGlove SDK v1_2 and above.
+- SG_TrackedHand, which provides an interface to the new handModel components, as well as configurable positional tracking for a hand. It also features preprogrammed offsets for specific tracking hardware, such as the Vive Trackers.
+- SG_User, which manages up to two SG_trackedHands, and allows us to swap their tracking reference if the hardware gets swapped around.
+- A new plugin that ignores all non-senseglove bluetooth connections, resulting in a more stable connection.
+- A custom robotic hand model, as a prefab that has been rigged with all behaviour.
+- SG_DetectGrab, a type of SG_Interactable that is detected by our grabScripts, but which does not change said object's behaviour in any way. When using non-senseglove scripts for manipulation (such as VRTK), one can add this to the desired objects, subscribe to a GrabScript's ObjectGrabbed and ObjectReleased events, and use these to trigger the appropriate behaviour.
+- Impact Vibration when a hand collider impacts an object at a certain speed.
+- Rigidbody components to the hand model, that allow the hand to push and hold objects.
+- "Physics-Based Tracking", which prevent a SG_TrackedHand from passing through non-trigger colliders on its same PhysicsLayer
+
+### Changed
+- The basic blue hand model no longer includes the lower arm. It's bone structure has been simplified significantly.
+- The SenseGlove hands are now divided into different gameObjects or 'layers'; each responsible for different behaviour that was normally integrated throughout the hand model transforms. These layers can now be freely enabled/disabled without affecting the other behaviours, and allow for an easier integration of custom solvers, hand models and grab scripts. These layers are: HandModel, Animator, Feedback Layer, Grab Layer, Rigidbody Layer and PhysicsTracking layer.
+- Removed obsolete example scenes, and upgraded existing ones. Added new examples to guide users through the new SenseGlove prefab.
+- The 'solver' property of the SG_SenseGloveHardware (formerly SenseGlove_Object) can no longer be changed from "interpolate 4 sensors" until the next update, which will focus on upgrading the Hand Pose algorithms.
+- Removed the SenseGlove_Teleport script, as it was not used by many and was causing errors with Unity version 2019 and onwards. Will be re-introduced when a proper gesture detection API is in place.
+- All haptic commands (force-feedback, vibrotactile) are now queued in the SG_SenseGloveHandware script, and only sent at end of a frame. This script is also responsible for making sure the vibration stops.
+- Removed the older hand model prefabs  
+
+### Fixed
+- SG_MeshDeform (formerly known as SenseGlove_MeshDeform) glitching out the meshes of 3D models when grabbed with the left hand.
+- SG_GrabScript's throwing velocity is no longer dependent on the speed since last frame, which resulted in objects sometimes just dropping to the floor when released. It is now based on an average speed over the last few frames, resulting in a much smoother throwing velocity.
+- Resetting a Scene that does not have a SG_DeviceManager script in it will cause the gloves to lose connection.
+- Firing a specific thumper command while FFB is active causes the SenseGlove to disconnect.
+
+
+-------------------------------------------------------------------------------------------------------
+
+## [v1.1] - 2019-06-03
+Bug Fixes and Additional Features
+
+### Added
+-	SenseGlove_Snapzone script, which extends the SenseGlove_DropZone and allows one to detect and snap Grabable objects.
+	Added an example scene which shows the usage of both DropZone and SnapZone.
+-	An interface to play a number of vibro-tactile effects using the new Thumper Module in Dk1.2 gloves.
+	One can play an effect using the SenseGlove_Object.SendThumperCmd(ThumperEffect) function.
+-	Example 08_ThumperModule, which allows users with a SenseGlove Dk1.2 glove to test the new Hardware.
+-	Added an experimental "Distance Based" solver which calculates hand joint angles of the Virtual hand model,
+	based on the distance between the "thimbles" of the glove. It allows for manipulation of very small object without the need for calibration,
+	but is still in development.
+-	Optional SenseGlove_SvaeCalibration script, which can be attached to any SenseGlove_Object to store its calibration data in between sessions.
+-	Example Scene 02_Calibration, which allows one to play around with different solvers and their corresponding calibration parameters.
+	
+	
+### Changed
+-	DropZone's functionality was changed to no longer snap Grabables, only to detect them properly. The snapping functionality was moved to the
+	SenseGlove_SnapZone.
+-	The SenseGlove_FingerDetector can now detect multiple gloves if required.
+- 	SenseGlove_Feedback and SenseGlove_Touch each have a set of new accessors, and can now check for a collider's attachedRigidBody, allowing one to add 
+	Grabable / Material colliders as a child to a GameObject with a RigidBody. (Thanks to J.Biewenga, CleVR)
+- 	Senseglove_Grabscript's now have access to a CanRelease(SenseGlove_Interactable) function. 
+	Now, both the GrabScript and the Grabables must indicate that release is possible.
+-	SenseGlove_Grabable now has a SnapToAnchor function, which places the object's "snapRefrence" at the same position and rotation as the "snapAnchor" in the hand.
+	Is has also been given better accessors to its internal / rigidbody properties.
+-	SG_SenseGloveData is now created on startup, and only the changing variables are updated, resulting in more efficient Update operations.
+-	A SenseGlove_Object now only sends all of its (force)feedback commands to the device at the end of each frame.
+-	Calibration Data from a SenseGlove_Object can now be retrieved in string format, using the SerializeCalibration() function. 
+	Calibration data can also be loaded again using the LoadCalibrationData(string) function.
+
+
+### Fixed
+-	Bug where a Nullrefrence exception could occur on SenseGlove_Grabable's EndInteraction function by calling the function before the object is Awake(). (Thanks to J.Biewenga, CleVR)
+
+-------------------------------------------------------------------------------------------------------
+
 ## [v1.0] - 2018-11-21
 First Release. Compatibility and Stability.
 
 ### Added
--	New way to connect to the Sense Glove in Unity: The SenseGlove_DeviceManager class automatically connects the appropriate Sense Gloves
+-	New way to connect to the SenseGlove in Unity: The SenseGlove_DeviceManager class automatically connects the appropriate SenseGloves
 	to the SenseGlove_Objects within the Scene, and fires a GloveDetected event when a new connection is found.
--	AutoConnect variable added to the SenseGlove_Object, which determines if the script can automatically connect to new Sense Glove(s),
+-	AutoConnect variable added to the SenseGlove_Object, which determines if the script can automatically connect to new SenseGlove(s),
 	or if it must wait for the LinkGlove function to be called.
 -	SenseGlove_Interactable: InteractionBegun, InteractionEnded, Touched, Untouched events that can be subscribed to.
 -	HingeRatio() function for Senseglove_Hinge Script, allowing one to determine how far along a hinge / door is moved from 0 to 1, 
@@ -12,11 +183,11 @@ First Release. Compatibility and Stability.
 -	SenseGlove_TapFeedback script, which allows for a very rudimentary 2nd order force-feedback (Haptic pulse when the tool you're holding hits something else).
 	
 ### Changed
--	Changed the Unity build version from 2018.2 to 2017.2.4f1, in order to ensure compatibility with clients using older Sense Glove Versions
+-	Changed the Unity build version from 2018.2 to 2017.2.4f1, in order to ensure compatibility with clients using older SenseGlove Versions
 -	SenseGlove_Manager renamed to SenseGlove_Device Manager.
 -	SenseGlove_Object creates SenseGlove_Device Manager object if it does not exist within the scene.
 -	Removed obsolete connection options from the SenseGlove_Object script. 
--	The Diagnostics scene in the Examples folder now shows the currently active connections if no Sense Glove has been detected.
+-	The Diagnostics scene in the Examples folder now shows the currently active connections if no SenseGlove has been detected.
 - 	Merged the PacketsCounter script with the SenseGlove_Diagnostics script.
 - 	Removed Prefab Connections from Examples, which ensures that no MISSING PREFAB issues occur.
 
@@ -24,13 +195,16 @@ First Release. Compatibility and Stability.
 ### Fixed
 -	Worker thread for communication would sometimes fail to close when Unity crashes. These threads are now marked as background tasks.
 
+-------------------------------------------------------------------------------------------------------
+
+
 ## [v0.20] - 2018-09-24
 New Kinematics and Calibration, DK1 compatibility.
 This is one of the last versions of the SDK before v1.0. A few scripts will need to be re-worked in order to increase readability and maintance.
 
 ### Added
 -	SenseGlove_AR Prefab and SenseGlove_ARGlove Script, that controls only the fingertip positions based on the glove hardware.
-	It allows one to create force feedback with the Sense Glove without the need for a Virtual Hand Model or -Calibration.
+	It allows one to create force feedback with the SenseGlove without the need for a Virtual Hand Model or -Calibration.
 -	SenseGlove_PhysDebug; a visual debugger for the SenseGlove_PhysGrab script. 
 	It was once built into the SenseGlove_Physgrab, but is now a more intuitive script on its own.
 -	Examples/ShowAngles script, which shows the calculated handAngles of the thumb and index finger.
@@ -43,7 +217,7 @@ This is one of the last versions of the SDK before v1.0. A few scripts will need
 -	The SenseGlove_Physgrab no longer has any of its debugMode or DebugColliderColor properties; these have been moved to the SenseGlove_PhysDebug script
 -	SolveType enumerator has been renamed to Solver, and the 'experimental' kinematics options have been removed untill they are re-validated.
 -	StartCalibration function now takes two arguments; A CalibrateVariable, indicating what to calibrate, and a CollectionMethod, which indicated how the points are collected.
--	Output GloveData of the DLL has a more easy to read format. The SenseGlove_Data of the SDk remains unchanged (for now).
+-	Output GloveData of the DLL has a more easy to read format. The SG_SenseGloveData of the SDk remains unchanged (for now).
 -	Most of the SenseGlove_Interactable and _Grabable methods, especially the Monobehaviour, have been marked as 'virtual', making them overrideable.
 -	SenseGlove_Grabable has additional methods, which are called during the Awake() method.
 
@@ -52,8 +226,13 @@ This is one of the last versions of the SDK before v1.0. A few scripts will need
 -	A bug where the default solver was set to Custom; which meant the handModel would not Update.
 -	Bug where the WireFrame prefab was not properly exported, creating a missing prefab error.
 
+
+-------------------------------------------------------------------------------------------------------
+
+
 ## [v0.19] - 2018-05-15
 Bug and interactables fixes
+
 ### Added
 -	SenseGlove_Dial; a new script that allows one to manipulate a rotating dial button, with appropriate parameters.  
 
@@ -73,6 +252,8 @@ Bug and interactables fixes
 -	A temporary fix to pick up objects using PhysicsJoint connections with out mirrored left hand model.
 
 
+-------------------------------------------------------------------------------------------------------
+
 ## [v0.18] - 2018-03-19
 Debugging and VR components
 
@@ -81,7 +262,7 @@ Debugging and VR components
 	to deform objects even if they do not have a material attached, and saves processing power on materials that do not deform.
 -	SenseGlove_FingerDetector script, that can tell which fingers of a SenseGlove_Handmodel are within its collider(s). Can be used for rudimentary gesture recognition.
 -	SenseGlove_Teleport, that uses a _FingerDetector script to activate a pointer and teleport the player around the (VR Play) area.
--	SenseGlove_Trigger, A SenseGlove_Detector that can activate a number of effects (Play sound, particles, show gameObject(s)) when it detects a Sense Glove.
+-	SenseGlove_Trigger, A SenseGlove_Detector that can activate a number of effects (Play sound, particles, show gameObject(s)) when it detects a SenseGlove.
 -	SenseGlove_Profile, An optional script to attach to a SenseGlove_Object, so that the user's calibration data is stored in between sessions.
 -	Example scenes for the new SenseGlove_Material, SenseGlove_Breakable scripts and the SenseGlove_Profiles.
 
@@ -101,6 +282,7 @@ Debugging and VR components
 ### Fixed
 -	A Rare bug where the SenseGlove could receive its constants before the GloveData has finsihed initialization, resulting in a nullptr error.
 
+-------------------------------------------------------------------------------------------------------
 
 ## [v0.17] - 2018-02-14
 
@@ -113,9 +295,11 @@ Debugging and VR components
 -	SenseGlove_Wireframe is now a subclass of the SenseGlove_HandModel.
 
 ### Fixed
--	Issue where the fingers of left-handed Sense Gloves would be shown incorrectly in the Wireframe only (though their internal positioning was still correct). 
+-	Issue where the fingers of left-handed SenseGloves would be shown incorrectly in the Wireframe only (though their internal positioning was still correct). 
 -	Issue where it was not possible to take an object from one SenseGloe_HandModel with another _HandModel.
 -	Issue where the events from the SenseGlove_HandModel script would not fire.
+
+-------------------------------------------------------------------------------------------------------
 
 ## [v0.16] - 2018-02-06
 Haptics, Bug Fixes and Example Scenes
@@ -125,43 +309,46 @@ Haptics, Bug Fixes and Example Scenes
 	Optionally replaces a broken object with broken model(s), and can play a sound or particle effect upon breaking.
 -	SenseGlove_HandModel: Added the option to show the motor levels of each feedback collider via the debugMotorLevels variable.
 -	The SenseGlove_VirtualHand script, where one can assign the desired joint transforms via the inspector
--	The "hologram" hand model now uses a SenseGlove_VirtualHand script to assign its joint transforms
--    Solver option for the SenseGlove_Object, which determines how the joint angles are calculated. At the moment, only __Kinematics3D__ and __Interpolate as IMU__ are reccomended.
+-	The "hologram" hand model now uses a SenseGlove_VirtualHand script to assign its joint transforms.
 
 ### Changed
 -	Restructured the Scripts folder to be more intuitive: The three main scripts (object, data, handmodel) are in the root folder, the rest have been divided into
-	Controls (Logic using the Sense Glove), Feedback (Material properties), Handmodel (for grabscripts, etc), Interactions (Doors, Drawers), and Util (Debuggers, Conversions).
+	Controls (Logic using the SenseGlove), Feedback (Material properties), Handmodel (for grabscripts, etc), Interactions (Doors, Drawers), and Util (Debuggers, Conversions).
 	
 -	Several scripts now have #region statements, allowing one to collapse / expand sections of code for easier navigation.
--	Values to interpolate the thumb twist are now retrieved from the Sense Glove during startup (Backwards-Compatible).
+-	Values to interpolate the thumb twist are now retrieved from the SenseGlove during startup (Backwards-Compatible).
 -	SenseGlove_Handmodel: The motorlevels variable (which indicates the force feedback levels per finger) are now public and therefore visible in the Inspector (for debugging)
 -	ForceFeedback example scene now lets one switch between objects / materials in the hand using the A and D Keys.
 -	SenseGlove_Material now has a maxForce and MaxForceDist function, which creates a ramp response of the material.
 -	SenseGlove Material now supports simple mesh deformation, as though one squishes it with a pane of glass.
 
--	SenseGlove_Grabable now have a pickupReference property, which is the actual object picked up the grabscript. This way, one can pick up an interactable by one of its children.
--	SenseGlove_Physgrab's colliders are also assigned a kinematic rigidbody, allowing the Sense Glove to pick up objects that do not have rigidBodies (although they still need to be assigned a SenseGlove_Interactable).
--	SenseGlove_Hinge; an abstract class that allows one to rotate objects around a specified axis using the Sense Glove.
+-	SenseGlove_Grabable now have a pickupReference property, which is the actual object picked up the grabscript. 
+	This way, one can pick up an interactable by one of its children.
+-	SenseGlove_Physgrab's colliders are also assigned a kinematic rigidbody, allowing the SenseGlove to pick up objects that do not have rigidBodies 
+	(although they still need to be assigned a SenseGlove_Interactable).
+-	SenseGlove_Hinge; an abstract class that allows one to rotate objects around a specified axis using the SenseGlove.
 -	SenseGlove_Door; A _Hinge that be combined with Unity's HingeJoints to create an openeable door.
 -	SenseGlove_Lever: An experimental _Hinge that can raise events when pulled up or down.
 
 -	Internal DLL: The IMU correction is now be hard coded into the glove.
--	Internal DLL: Communication protocol is now compatible with Sense Gloves using firmware versions v2 (protoboards) and v3 (our custom PCB).
+-	Internal DLL: Communication protocol is now compatible with SenseGloves using firmware versions v2 (protoboards) and v3 (our custom PCB).
 
 ### Fixed
 -	A bug where the Material-Based Force feedback would use absolute coordinates instead of local coordinates to determine the depth in the collider(s)
--	A bug where the Sense Glove communication thread would crash if we disconnected while sending commands.
--	A bug where multiple SenseGlove_Objects connected to the same Sense Glove, even though two are connected.
+-	A bug where the SenseGlove communication thread would crash if we disconnected while sending commands.
+-	A bug where multiple SenseGlove_Objects connected to the same SenseGlove, even though two are connected.
+
+-------------------------------------------------------------------------------------------------------
 
 ## [v0.15] - 2017-10-09
 Grabscript, Hand Model and Force Feedback Overhaul.
 
 ### Added
--	"Number Of Sensors", "Current Calibration Step" and "Total Calibration Steps" variables for the SenseGlove_Data.
+-	"Number Of Sensors", "Current Calibration Step" and "Total Calibration Steps" variables for the SG_SenseGloveData.
 -	SenseGlove_Grabscript class, a superclass for both Physics- and Gesture based grabscripts.
--	SenseGlove_HandModel scrips; abstract script which should make it a lot easier to set up your own hand model.
+-	SenseGlove_HandModel scripts; abstract script which should make it a lot easier to set up your own hand model.
 -	SenseGlove "Hologram" Hand Model, courtesy of The Virtual Dutch Men.
--	SenseGlove_Feedback script, which determines the Sense Glove motor levels based on the desired colliders and force feedback type.
+-	SenseGlove_Feedback script, which determines the SenseGlove motor levels based on the desired colliders and force feedback type.
 -	SenseGlove_Material script, which is added to SenseGlove_Interactables to calculate the force feedback.
 -	SenseGlove_HandModel now takes the motor levels of the fingertip SenseGlove_Feedback scripts and sends these to the SenseGlove_Object. 
 -	SenseGlove_DropZone; detects (and optionally snaps) SenseGlove_Grabables in its area.
@@ -171,13 +358,17 @@ Grabscript, Hand Model and Force Feedback Overhaul.
 -	SenseGlove_StaticObject, which cannot be interacted with, but provides force feedback only.
 
 ### Changed
--	The WireFrame "preview" model is now destroyed when the Sense Glove is connected, rather than on StartUp.
+-	The WireFrame "preview" model is now destroyed when the SenseGlove is connected, rather than on StartUp.
 -	SenseGlove_Detector now has an optional activationTime variable, which controls how long the glove should be inside the detector before the event fires. 
 	Set this variable to 0 to ignore it.
 -	ForceFeedback option for SenseGlove_Interactables, which determines whether or not they activate the SenseGlove_Feedback.
 -	SenseGlove_Physgrab now has a bunch of collider options that can be changed via the Inspector, making them easier to integrate into custom hand model(s).
 -	HandModel Folder now contains all scripts that have to do with virtual hand models, such as the SenseGlove_HandModel and SenseGlove_Wireframe script.
 -	It is now possible to pick up a SenseGlove_Grabable from another Grabscript if its "CanTransfer" property is set to true.
+
+
+-------------------------------------------------------------------------------------------------------
+
 
 ## [v0.14] - 2017-09-08
 Calibration Upgrades and Bug Fixes
@@ -199,6 +390,10 @@ Calibration Upgrades and Bug Fixes
 -	Bug where calling the CalibrateThumb() function would actually calibrate the fingers instead.
 -	Bug where picking up objects with the SenseGlove_WireFrame anchor set to Wrist would misplace the object outside of the user's reach. 
 
+
+-------------------------------------------------------------------------------------------------------
+
+
 ## [v0.13] - 2017-08-24
 Major Calibration Upgrades
 (https://github.com/Adjuvo/SenseGlove-Unity/wiki/Calibration)
@@ -214,6 +409,9 @@ Major Calibration Upgrades
 -	SenseGlove_Object.AutoCalibrateFingers() now starts an automated calibration sequence. It is possible to specify parameters.	
 -	SenseGlove_Object.CalibrateThumb() method now calls a Semi-Automatic calibration, similar to that of the fingers, the steps for which can be found on the Wiki.
 -	SenseGlove_KeyBinds calibrateFingersKey (default LeftShift) now starts a Semi-Automatic calibration sequence.
+
+
+-------------------------------------------------------------------------------------------------------
 
 ## [v0.12] - 2017-08-14
 SenseGlove_Detector Fixes
@@ -233,6 +431,11 @@ SenseGlove_Detector Fixes
 -	Bug where the palm collider did not have a reference to its GrabScript, causing the SenseGlove_Detector to fire its events twice.
 -	Bug where a SenseGlove_Detector with activationthresholds > 1 would trigger multiple GloveDetected events.
 
+
+-------------------------------------------------------------------------------------------------------
+
+
+
 ## [v0.11] - 2017-08-09
 Finger Precision and Bug Fixing
 
@@ -244,20 +447,24 @@ Finger Precision and Bug Fixing
 
 ### Changed
 -	The Kinematic models now take into account the distal transversal arches of the MCP joints and the hand.
--	The twist of the thumb is now dependant on an experimentally determined function, rather than linear interpolation.
+-	The twist of the thumb is now dependent on an experimentally determined function, rather than linear interpolation.
 -	SenseGlove_Touch now has a reference to its grabscript.
 
 ### Fixed
 -	Removed the System.Management dependency of the SenseGloveCs library, which would cause build errors in Unity.
 	Since this System.Management is not available in MonoDevelop anyway, there are no changes to the Unity Scripts.
 
+
+-------------------------------------------------------------------------------------------------------
+
+
 ## [v0.10] - 2017-07-27
 GloveData and Calibration Upgrades
 
 ### Added
--	SenseGlove_Data class, which is a wrapper for the SenseGlove's GloveData. Autmatically converts to Unity Quaternions / Vector3 positions.
+-	SG_SenseGloveData class, which is a wrapper for the SenseGlove's GloveData. Autmatically converts to Unity Quaternions / Vector3 positions.
 -	ToUnityEuler() method to SenseGlove_Util, which converts Euler angles from the SenseGlove's right handed coordinate system to Unity's left handed one.
--	The number of 'sensor packets' per second recieved from the Sense Glove (+/- 100) is now available through SenseGlove_Data.
+-	The number of 'sensor packets' per second recieved from the SenseGlove (+/- 100) is now available through SG_SenseGloveData.
 -	limitFingers and limitWrist options to SenseGlove_Object, which allows one to limit the joint angles of the fingers within realistic contraints.
 	However, the wrist limits are not fully functional due to a Gimball lock when converting between Euler and Quaternion angles...
 -	UpdateGloveData() method in the SenseGlove_Object to retrieve the latest glove data, which can be moved to the FixedUpdate() if a fixed update rate is desired.
@@ -267,7 +474,7 @@ GloveData and Calibration Upgrades
 -	Renamed Kinematics enumerator to UpdateLevel to allow room for the Kinematics namespace within the DLL.
 -	Added GetData() function to SenseGlove_Object, which returns the new GloveData wrapper.
 -	Added a warning to scripts using the GetGloveData() method, telling them that a Unity wrapper is available.
--	SenseGlove_Wireframe now makes use of the new SenseGlove_Data wrapper.
+-	SenseGlove_Wireframe now makes use of the new SG_SenseGloveData wrapper.
 -	New way to handle calibration within the DLL, which is called the same way, but does not get stuck.
 -	Newly calibrated finger lengths are automatically limited between those of 5th percentile females and 95th percentile males. 
 -	To pervent breaking the joint positions, newly calibrated joint positions can now only move a limited amount (20mm) from their previous location.
@@ -278,6 +485,8 @@ GloveData and Calibration Upgrades
 -	Bug where the calibration steps were not properly reset from the Unity Side.
 -	Unity crashing because the calibration thread was relying on a while loop.
 
+
+-------------------------------------------------------------------------------------------------------
 
 
 ## [v0.9] - 2017-07-17
@@ -304,6 +513,7 @@ Connection overhaul!
 -	SenseGlove_Wireframe can now only run its setup methods once.
 -	SenseGlove_Object will now connect to new gloves after StartUp.
 
+-------------------------------------------------------------------------------------------------------
 
 
 ## [v0.8] - 2017-07-11
@@ -349,6 +559,8 @@ Events and Usability improvements.
 	popular toolkit VRTK.
 	These features are planned for release before 17-06-017.
 
+--------------------------------------------------------------------------
+
 
 ## [v0.6] - 2017-06-22
 Bug Fixes and GrabScript improvements.
@@ -363,6 +575,9 @@ Bug Fixes and GrabScript improvements.
 -	Inverted the Unity z-coordinate of the hand palm model in case of a left hand. This corresponds with the y-coordinate in the SenseGloveCs DLL.
 
 
+--------------------------------------------------------------------------
+
+
 ## [v0.5] - 2017-06-20
 Improvements after first Demo feedback.
 
@@ -370,6 +585,9 @@ Improvements after first Demo feedback.
 -	ManualRelease() on the SenseGlove_Physgrab, which will cause it to let go of any object it is holding. The script will no longer pick up any new items for a specified time.
 -	The CalibrateWrist method in the SenseGlove_Wireframe() now uses the foreArm model as a reference point.
 -	SenseGlove_Physgrab now contains OnGrab and OnRelease events, which can be delegated by other classes.
+
+
+--------------------------------------------------------------------------
 
 
 ## [v0.4] - 2017-06-15
@@ -391,6 +609,9 @@ Physics-Based Grab Script
 -	The Pickup / Tracking script would fail if trackedObject and WireFrame prefab were not facing the same orientation on Setup(). 	
 
 
+--------------------------------------------------------------------------
+
+
 ## [v0.3] - 2017-06-13
 Improved Tracking
 
@@ -400,6 +621,9 @@ Improved Tracking
 
 ### Removed
 -	BuildScene, since it will be used to create the prefabs. Separate Scenes showing off each functionality will be added in the future.
+
+
+--------------------------------------------------------------------------
 
 
 ## [v0.2] - 2017-06-13
@@ -416,6 +640,9 @@ Experimental GameObject tracking of the wireframe model.
 	All children of the Prefab are assumed to be part of the preview and destroyed on StartUp() except for the Wrist and Lower Arm.
 -	SenseGlove_WireFrame now has a public GameObject trackedObject. Its wrist or lower arm will will attempt to follow this object. Still a work in progress.
 -	SenseGloveCs.dll now has a defaultValue for GloveStartPosition.
+
+
+--------------------------------------------------------------------------
 
 
 ## [v0.1] - 2017-06-12
